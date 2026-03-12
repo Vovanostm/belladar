@@ -9,21 +9,69 @@
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test": "playwright test",
+		"test:visual": "playwright test tests/visual/sections tests/visual/pages tests/visual/components",
+		"test:visual:update": "UPDATE_SNAPSHOTS=1 playwright test tests/visual/sections tests/visual/pages tests/visual/components",
+		"test:report": "playwright show-report playwright-report",
+		"test:extract": "playwright test extract-screenshots --project=mobile --project=desktop",
+		"figma:download": "node scripts/download-figma-fixtures.mjs",
+		"figma:download:mcp": "node scripts/download-figma-via-mcp.mjs",
+		"figma:download:curl": "./scripts/download-figma-via-curl.sh",
+		"figma:replace": "node scripts/replace-fixtures-from-figma-exports.mjs",
+		"figma:resize-fixtures": "node scripts/resize-fixtures.mjs",
+		"figma:sync": "node scripts/download-figma-fixtures.mjs && node scripts/replace-fixtures-from-figma-exports.mjs",
+		"storybook": "storybook dev -p 6006",
+		"build-storybook": "storybook build"
 	},
 	"devDependencies": {
+		"@chromatic-com/storybook": "^5.0.1",
+		"@eslint/js": "^10.0.1",
+		"@playwright/test": "^1.58.2",
+		"@storybook/addon-a11y": "^10.2.17",
+		"@storybook/addon-docs": "^10.2.17",
+		"@storybook/addon-svelte-csf": "^5.0.11",
+		"@storybook/addon-vitest": "^10.2.17",
+		"@storybook/sveltekit": "^10.2.17",
 		"@sveltejs/adapter-auto": "^7.0.0",
 		"@sveltejs/kit": "^2.50.2",
 		"@sveltejs/vite-plugin-svelte": "^6.2.4",
 		"@tailwindcss/postcss": "^4.2.1",
 		"@tailwindcss/typography": "^0.5.19",
+		"@types/node": "^25.4.0",
+		"@typescript-eslint/eslint-plugin": "^8.57.0",
+		"@typescript-eslint/parser": "^8.57.0",
+		"@vitest/browser-playwright": "4.0.18",
 		"autoprefixer": "^10.4.27",
+		"eslint": "^10.0.3",
+		"eslint-plugin-svelte": "^3.15.2",
+		"globals": "^17.4.0",
+		"husky": "^9.1.7",
+		"lint-staged": "^16.3.3",
+		"pixelmatch": "^7.1.0",
+		"playwright": "^1.58.2",
+		"pngjs": "^7.0.0",
 		"postcss": "^8.5.8",
+		"prettier": "^3.8.1",
+		"prettier-plugin-svelte": "^3.5.1",
+		"sharp": "^0.34.5",
+		"storybook": "^10.2.17",
 		"svelte": "^5.51.0",
 		"svelte-check": "^4.4.2",
 		"tailwindcss": "^4.2.1",
 		"typescript": "^5.9.3",
-		"vite": "^7.3.1"
+		"typescript-eslint": "^8.57.0",
+		"vite": "^7.3.1",
+		"vitest": "4.0.18"
+	},
+	"lint-staged": {
+		"*.{js,ts,svelte}": [
+			"eslint --fix",
+			"prettier --write"
+		],
+		"*.{css,json,md}": [
+			"prettier --write"
+		]
 	},
 	"pnpm": {
 		"onlyBuiltDependencies": [
