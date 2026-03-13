@@ -1,0 +1,89 @@
+{
+  "catalogOrder": [
+    "Тумбы",
+    "Столы",
+    "Диваны",
+    "Шкафы",
+    "Стулья",
+    "Кресла",
+    "Кровати",
+    "Для ванной",
+    "Прочее"
+  ],
+  "catalogImages": {
+    "tilesWithImages": 4,
+    "total": 9,
+    "byLabel": [
+      {
+        "label": "Тумбы",
+        "hasImage": true,
+        "src": "http://localhost:5674/images/catalog-ladder.png"
+      },
+      {
+        "label": "Столы",
+        "hasImage": true,
+        "src": "http://localhost:5674/images/catalog-desk.png"
+      },
+      {
+        "label": "Диваны",
+        "hasImage": true,
+        "src": "http://localhost:5674/images/catalog-sofa.png"
+      },
+      {
+        "label": "Шкафы",
+        "hasImage": false
+      },
+      {
+        "label": "Стулья",
+        "hasImage": true,
+        "src": "http://localhost:5674/images/catalog-chair.png"
+      },
+      {
+        "label": "Кресла",
+        "hasImage": false
+      },
+      {
+        "label": "Кровати",
+        "hasImage": false
+      },
+      {
+        "label": "Для ванной",
+        "hasImage": false
+      },
+      {
+        "label": "Прочее",
+        "hasImage": false
+      }
+    ]
+  },
+  "catalogBlendMode": {
+    "mixBlendMode": "multiply",
+    "opacity": "0.8"
+  },
+  "catalogLabelSize": {
+    "fontSize": "32px"
+  },
+  "topBarColor": "rgb(34, 34, 34)",
+  "heroTracking": "-1.2px",
+  "heroPromo": "Зарегистрируйтесь на сайте и получите скидку 10% на первую покупку!",
+  "footerPhone": "+7 921 123 13 12",
+  "footerMenu": [
+    "Главная",
+    "Каталог",
+    "Проекты",
+    "О нас",
+    "Блог",
+    "Контакты"
+  ],
+  "aboutUsAlign": "center",
+  "blogAlign": "right",
+  "newArrivalsBrand": {
+    "fontSize": "32px",
+    "color": "rgb(211, 211, 211)"
+  },
+  "newDecorFilter": {
+    "fontSize": "32px",
+    "color": "rgb(211, 211, 211)"
+  },
+  "portfolioCta": "20px"
+}

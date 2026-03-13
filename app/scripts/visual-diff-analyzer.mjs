@@ -8,9 +8,15 @@ import { join } from 'path';
 import { PNG } from 'pngjs';
 
 const SECTIONS = [
-	{ name: 'catalog', selector: '[data-testid="catalog"]', figmaNodeId: '35:1617' },
-	{ name: 'about', selector: '[data-testid="about"]', figmaNodeId: '1:691' },
 	{ name: 'hero', selector: '[data-testid="hero"]', figmaNodeId: '1:921' },
+	{ name: 'about', selector: '[data-testid="about"]', figmaNodeId: '1:691' },
+	{ name: 'catalog', selector: '[data-testid="catalog"]', figmaNodeId: '35:1617' },
+	{ name: 'portfolio', selector: '[data-testid="portfolio"]', figmaNodeId: '1:647' },
+	{ name: 'contacts', selector: '[data-testid="contacts"]', figmaNodeId: '1:798' },
+	{ name: 'blog', selector: '[data-testid="blog"]', figmaNodeId: '1:946' },
+	// Note: novinki and decor sections exist but no Figma fixtures yet
+	// { name: 'novinki', selector: '[data-testid="novinki"]', figmaNodeId: '1:717' },
+	// { name: 'decor', selector: '[data-testid="new-decor"]', figmaNodeId: '1:753' },
 ];
 
 const VIEWPORTS = [
@@ -223,6 +229,14 @@ async function analyzeAll() {
 
 			// Get implementation metrics
 			const locator = page.locator(section.selector).first();
+			
+			// Scroll into view if needed (for sections below fold)
+			try {
+				await locator.scrollIntoViewIfNeeded({ timeout: 5000 });
+			} catch (e) {
+				console.log(`  ⚠️ Could not scroll into view: ${e.message}`);
+			}
+			
 			await locator.waitFor({ state: 'visible', timeout: 10_000 });
 
 			const styles = await getComputedStyles(page, section.selector);

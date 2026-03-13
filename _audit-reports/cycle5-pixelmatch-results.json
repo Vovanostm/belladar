@@ -1,0 +1,77 @@
+{
+  "results": [
+    {
+      "section": "hero",
+      "error": "Missing image",
+      "diffPixels": 0,
+      "totalPixels": 0,
+      "percentDiff": 0,
+      "status": "SKIP"
+    },
+    {
+      "section": "aboutus",
+      "error": "Missing image",
+      "diffPixels": 0,
+      "totalPixels": 0,
+      "percentDiff": 0,
+      "status": "SKIP"
+    },
+    {
+      "section": "catalog",
+      "error": "Missing image",
+      "diffPixels": 0,
+      "totalPixels": 0,
+      "percentDiff": 0,
+      "status": "SKIP"
+    },
+    {
+      "section": "newarrivals",
+      "error": "Missing image",
+      "diffPixels": 0,
+      "totalPixels": 0,
+      "percentDiff": 0,
+      "status": "SKIP"
+    },
+    {
+      "section": "newdecor",
+      "error": "Missing image",
+      "diffPixels": 0,
+      "totalPixels": 0,
+      "percentDiff": 0,
+      "status": "SKIP"
+    },
+    {
+      "section": "portfolio",
+      "error": "Missing image",
+      "diffPixels": 0,
+      "totalPixels": 0,
+      "percentDiff": 0,
+      "status": "SKIP"
+    },
+    {
+      "section": "contacts",
+      "error": "Missing image",
+      "diffPixels": 0,
+      "totalPixels": 0,
+      "percentDiff": 0,
+      "status": "SKIP"
+    },
+    {
+      "section": "blog",
+      "error": "Missing image",
+      "diffPixels": 0,
+      "totalPixels": 0,
+      "percentDiff": 0,
+      "status": "SKIP"
+    },
+    {
+      "section": "footer",
+      "error": "Missing image",
+      "diffPixels": 0,
+      "totalPixels": 0,
+      "percentDiff": 0,
+      "status": "SKIP"
+    }
+  ],
+  "timestamp": "2026-03-13T09:42:32.516Z"
+}

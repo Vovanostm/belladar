@@ -42,7 +42,7 @@
 	}: Props = $props();
 </script>
 
-<Section class="new-decor-section {className}">
+<Section class="new-decor-section {className}" data-testid="new-decor" data-node-id="1:753">
 	<Container>
 		<div class="new-decor-section__header">
 			<SectionHeader {title} showDivider={false} layout="row" align="left" />

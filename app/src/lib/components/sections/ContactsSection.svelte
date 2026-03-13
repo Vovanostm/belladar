@@ -50,7 +50,7 @@
 	}: Props = $props();
 </script>
 
-<Section class="contacts-section {className}" as="section">
+<Section class="contacts-section {className}" as="section" data-testid="contacts">
 	<Container>
 		<ResponsiveGrid preset="content">
 			<div class="contacts-section__info">
@@ -68,7 +68,12 @@
 						</a>
 					{/each}
 				</div>
-				<LinkWithArrow href={ctaHref} label={ctaLabel} variant="dark" />
+				<LinkWithArrow
+					href={ctaHref}
+					label={ctaLabel}
+					variant="dark"
+					class="text-[var(--color-primary-dark)] hover:text-accent"
+				/>
 			</div>
 			<div class="contacts-section__map">
 				<img
@@ -105,10 +110,10 @@
 
 	.contacts-section__company {
 		font-family: var(--font-family-secondary);
-		font-size: var(--font-size-16);
-		font-weight: var(--font-weight-regular);
+		font-size: var(--text-xl);
+		font-weight: var(--font-regular);
 		color: var(--color-mid-gray);
-		letter-spacing: var(--letter-spacing-32);
+		letter-spacing: var(--tracking-4xl);
 		line-height: var(--leading-none);
 		margin: 0;
 	}
@@ -126,22 +131,26 @@
 
 	.contacts-section__phones {
 		display: flex;
-		flex-direction: column;
+		flex-direction: row;
+		flex-wrap: wrap;
 		gap: var(--space-5);
+		align-items: center;
 	}
 
 	.contacts-section__phone {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-1);
+		gap: 5px;
 		font-family: var(--font-family-secondary);
 		font-size: var(--text-md);
-		font-weight: var(--font-weight-regular);
+		font-weight: var(--font-regular);
 		color: var(--color-primary-dark);
+		letter-spacing: var(--tracking-2xl-alt);
+		line-height: var(--leading-none);
 		text-decoration: none;
 		transition: color var(--duration-normal) var(--ease-default);
 		min-height: 44px;
-		padding: var(--space-2) 0;
+		padding: var(--space-2-5) 0;
 	}
 
 	.contacts-section__phone:hover {

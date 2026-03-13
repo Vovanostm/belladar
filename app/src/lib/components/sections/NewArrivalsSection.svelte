@@ -36,13 +36,13 @@
 	let {
 		title = 'Новинки',
 		linkLabel = 'Мебель VITTORIO GRIFONI',
-		linkHref = '/catalog/vittorio-grifoni',
+		linkHref = '/brands/vittorio-grifoni',
 		products,
 		class: className = ''
 	}: Props = $props();
 </script>
 
-<Section class="new-arrivals-section {className}">
+<Section class="new-arrivals-section {className}" data-testid="novinki">
 	<Container>
 		<div class="new-arrivals-section__header">
 			{#if linkLabel}
@@ -51,7 +51,7 @@
 			<SectionHeader {title} showDivider={false} layout="row" align="right" />
 		</div>
 		<div class="new-arrivals-section__divider"></div>
-		<ResponsiveGrid preset="products-3" class="new-arrivals-section__grid">
+		<ResponsiveGrid preset="decor-novinky" class="new-arrivals-section__grid">
 			{#each products as product (product.name)}
 				<a href={product.href ?? '#'} class="block">
 					<ProductCard

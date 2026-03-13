@@ -40,11 +40,11 @@
 	}: Props = $props();
 </script>
 
-<Section class="blog-section {className}">
+<Section class="blog-section {className}" data-testid="blog">
 	<Container>
 		<div class="blog-section__header">
 			{#if linkLabel}
-				<LinkWithArrow href={linkHref} label={linkLabel} variant="dark" />
+				<LinkWithArrow href={linkHref} label={linkLabel} variant="brand" />
 			{/if}
 			<SectionHeader {title} showDivider={false} layout="row" align="right" />
 		</div>

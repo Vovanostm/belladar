@@ -36,9 +36,11 @@
 	}: Props = $props();
 </script>
 
-<Section class="portfolio-section {className}">
+<Section class="portfolio-section {className}" data-testid="portfolio">
 	<Container>
-		<SectionHeader {title} {sublabel} layout="row-reverse" />
+		<div class="portfolio-section__header">
+			<SectionHeader {title} {sublabel} layout="row-reverse" />
+		</div>
 		<div class="portfolio-section__list">
 			{#each projects as project (project.title)}
 				<div class="portfolio-section__item">
@@ -70,7 +72,7 @@
 
 	.portfolio-section__item {
 		border-bottom: 1px solid var(--color-divider);
-		padding: var(--space-8) 0;
+		padding: var(--space-6) 0;
 	}
 
 	.portfolio-section__item:first-child {
@@ -81,9 +83,29 @@
 		border-bottom: none;
 	}
 
-	@media (min-width: 768px) {
+	/* Mobile (<1024px): reduce height to match Figma 375×1841px */
+	@media (max-width: 1023px) {
+		.portfolio-section {
+			padding-top: 20px;
+			padding-bottom: 20px;
+		}
+
+		.portfolio-section__header :global(.section-header__divider) {
+			margin-bottom: 16px;
+		}
+
 		.portfolio-section__item {
-			padding: var(--space-12) 0;
+			padding: var(--space-4) 0;
+		}
+
+		.portfolio-section__item:first-child {
+			padding-top: 0;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.portfolio-section__item {
+			padding: var(--space-6) 0;
 		}
 	}
 </style>
