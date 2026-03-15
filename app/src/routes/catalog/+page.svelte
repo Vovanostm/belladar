@@ -1,0 +1,25 @@
+<script lang="ts">
+	import type { PageData } from './$types';
+	import ProductCard from '$lib/components/ProductCard.svelte';
+	import CategoryTile from '$lib/components/CategoryTile.svelte';
+
+	let { data }: { data: PageData } = $props();
+</script>
+
+<div class="min-h-screen bg-white">
+	<h1 class="text-4xl font-bold mb-8">Каталог</h1>
+
+	<!-- Category carousel (will be positioned in Task 8) -->
+	<div class="flex gap-2.5 overflow-x-auto mb-8">
+		{#each data.categories as category (category.id)}
+			<CategoryTile {category} active={data.filters.categoryId === category.id} />
+		{/each}
+	</div>
+
+	<!-- Product grid (will be positioned in Task 8) -->
+	<div class="grid grid-cols-3 gap-x-[70px] gap-y-10">
+		{#each data.products as product (product.id)}
+			<ProductCard {product} />
+		{/each}
+	</div>
+</div>
