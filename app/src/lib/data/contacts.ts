@@ -1,7 +1,15 @@
-export const contactData = {
+interface ContactData {
+	phones: { display: string; tel: string }[];
+	email: string;
+	address: { full: string; city: string; street: string };
+	hours: string;
+	company: string;
+}
+
+export const contactData: ContactData = {
 	phones: [
-		{ number: '8 (985) 923 90 39', display: '8 (985) 923 90 39' },
-		{ number: '8 (495) 923 90 39', display: '8 (495) 923 90 39' }
+		{ display: '8 (985) 923 90 39', tel: '+79859239039' },
+		{ display: '8 (495) 923 90 39', tel: '+74959239039' }
 	],
 	email: 'mail@mail.ru',
 	address: {
