@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
@@ -18,34 +17,53 @@
 
 <Header />
 
-<main class="min-h-screen bg-white" data-testid="catalog-page">
-	<h1 class="text-4xl font-bold mb-8">Каталог</h1>
+<main
+	class="w-[1440px] h-[1941px] mx-auto relative bg-white overflow-hidden"
+	data-testid="catalog-page"
+>
+	<!-- Title (centered at 624px) -->
+	<h1
+		class="absolute left-[624px] top-[176px] text-slate-800 text-5xl font-normal font-['Zen_Antique'] leading-[50px]"
+	>
+		Каталог
+	</h1>
 
-	<!-- Breadcrumb (will be positioned in Task 8) -->
-	<nav class="mb-4">
-		<a href={resolve('/')} class="text-sm text-neutral-400 hover:text-slate-800">Главная</a>
-		<span class="text-sm text-neutral-400 mx-2">/</span>
-		<span class="text-sm text-slate-800">{getCategoryBreadcrumb()}</span>
-	</nav>
+	<!-- Breadcrumb -->
+	<div
+		class="absolute left-[20px] top-[238px] text-slate-800/50 text-base font-normal font-['Inter'] leading-4"
+	>
+		{getCategoryBreadcrumb()}
+	</div>
 
-	<!-- Category carousel (will be positioned in Task 8) -->
-	<div class="flex gap-2.5 overflow-x-auto mb-8">
-		{#each data.categories as category (category.id)}
-			<CategoryTile {category} active={data.activeFilters.category === category.id} />
+	<!-- Category Carousel (scrollable) -->
+	<div class="absolute left-0 top-[281px] w-full overflow-x-auto">
+		<div class="inline-flex gap-5 px-[20px]">
+			{#each data.categories as category (category.id)}
+				<CategoryTile {category} active={category.id === data.activeFilters.category} />
+			{/each}
+		</div>
+	</div>
+
+	<!-- Filters Bar -->
+	<div class="absolute left-[20px] top-[419px]">
+		<CatalogFilters
+			activeFilters={data.activeFilters}
+			brands={data.brands}
+			colors={data.colors}
+			tagsList={data.tagsList}
+		/>
+	</div>
+
+	<!-- Product Grid Row 1 -->
+	<div class="absolute left-[20px] top-[501px] inline-flex gap-5">
+		{#each data.products.slice(0, 4) as product (product.id)}
+			<ProductCard {product} />
 		{/each}
 	</div>
 
-	<!-- Filter dropdowns -->
-	<CatalogFilters
-		activeFilters={data.activeFilters}
-		brands={data.brands}
-		colors={data.colors}
-		tagsList={data.tagsList}
-	/>
-
-	<!-- Product grid (will be positioned in Task 8) -->
-	<div class="grid grid-cols-3 gap-x-[70px] gap-y-10 mt-8">
-		{#each data.products as product (product.id)}
+	<!-- Product Grid Row 2 -->
+	<div class="absolute left-[20px] top-[970px] inline-flex gap-5">
+		{#each data.products.slice(4, 8) as product (product.id)}
 			<ProductCard {product} />
 		{/each}
 	</div>
