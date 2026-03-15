@@ -1,85 +1,170 @@
 <script lang="ts">
-	import Phone from './icons/Phone.svelte';
-	import Search from './icons/Search.svelte';
-	import Person from './icons/Person.svelte';
-	import Heart from './icons/Heart.svelte';
-	import Cart from './icons/Cart.svelte';
+	import Logo from '$lib/components/ui/Logo.svelte';
+	import Search from '$lib/components/icons/Search.svelte';
+	import PersonOutline from '$lib/components/icons/PersonOutline.svelte';
+	import FavoriteBorder from '$lib/components/icons/FavoriteBorder.svelte';
+	import ShoppingCart from '$lib/components/icons/ShoppingCart.svelte';
+	import Hamburger from '$lib/components/icons/Hamburger.svelte';
+	import Phone from '$lib/components/icons/Phone.svelte';
+	import MobileMenu from '$lib/components/MobileMenu.svelte';
+
+	interface Props {
+		/** Theme variant for light/dark backgrounds. */
+		theme?: 'light' | 'dark' | 'transparent';
+		/** Additional CSS classes. */
+		class?: string;
+	}
+
+	let { theme = 'transparent', class: className = '' }: Props = $props();
+
+	let mobileMenuOpen = $state(false);
+
+	function toggleMobileMenu() {
+		mobileMenuOpen = !mobileMenuOpen;
+	}
+
+	function closeMobileMenu() {
+		mobileMenuOpen = false;
+	}
+
+	const navItems = [
+		{ label: 'Каталог', href: '/catalog' },
+		{ label: 'Бренды', href: '/brands' },
+		{ label: 'Комплектация', href: '/complectation' },
+		{ label: 'Проекты', href: '/projects' },
+		{ label: 'О нас', href: '/about' },
+		{ label: 'Контакты', href: '/contacts' }
+	];
+
+	const textColor = $derived(theme === 'light' ? 'text-[var(--color-primary)]' : 'text-white');
+	const linkColor = $derived(
+		theme === 'light' ? 'text-[var(--color-primary)]/70' : 'text-white/70'
+	);
+	const bgClass = $derived(
+		theme === 'light'
+			? 'bg-white'
+			: theme === 'transparent'
+				? 'bg-header-dark'
+				: 'bg-[var(--color-primary-dark)]'
+	);
 </script>
 
-<header class="w-full">
-	<!-- Top bar with phones and links -->
-	<div class="bg-[#222] h-11 flex items-center px-5">
-		<div class="flex gap-2.5">
-			<div class="flex gap-1.5 items-center px-5 py-2.5 rounded-[50px]">
-				<Phone class="w-4 h-4 text-[#b4b4b4]" />
-				<p class="text-[#b4b4b4] text-xs font-normal tracking-[-0.24px] whitespace-nowrap">
-					8 (985) 923 90 39
-				</p>
+<!-- Frame 1093: header_01 (top bar) + line-34 + header_02 (main nav) -->
+<header
+	class="absolute left-0 top-0 w-full max-w-[var(--max-width-screen)] flex flex-col z-30 {className}"
+	data-testid="header"
+	data-layer="Frame 1093"
+>
+	<!-- header_01: Top bar (44px) - phones + utility links -->
+	<div
+		data-layer="header"
+		class="header_01 h-11 px-5 overflow-hidden inline-flex justify-start items-center {bgClass}"
+	>
+		<!-- Frame 1040: Phone numbers -->
+		<div data-layer="Frame 1040" class="frame-1040_01 flex justify-start items-center gap-[10px]">
+			<div class="frame-21_01 flex items-center gap-2">
+				<Phone class="w-4 h-4 shrink-0 opacity-70" />
+				<span class="text-xs font-[Inter] font-normal leading-3 {linkColor}">8 (985) 923 90 39</span
+				>
 			</div>
-			<div class="flex gap-1.5 items-center px-5 py-2.5 rounded-[50px]">
-				<Phone class="w-4 h-4 text-[#b4b4b4]" />
-				<p class="text-[#b4b4b4] text-xs font-normal tracking-[-0.24px] whitespace-nowrap">
-					8 (495) 923 90 39
-				</p>
+			<div class="frame-22_01 flex items-center gap-2">
+				<Phone class="w-4 h-4 shrink-0 opacity-70" />
+				<span class="text-xs font-[Inter] font-normal leading-3 {linkColor}">8 (495) 923 90 39</span
+				>
 			</div>
 		</div>
-		<div class="flex-1 flex gap-5 items-center justify-end text-[#b4b4b4] text-xs font-normal tracking-[-0.24px]">
-			<a href="/delivery" class="hover:text-white transition-colors">Доставка</a>
-			<a href="/payment" class="hover:text-white transition-colors">Оплата</a>
-			<a href="/blog" class="hover:text-white transition-colors">Блог</a>
+		<!-- Frame 1041: Utility links (flex-1, justify-end, gap 20px) -->
+		<div data-layer="Frame 1041" class="frame-1041 flex-1 flex justify-end items-center gap-5">
+			<a
+				href="/delivery"
+				class="text-xs font-[Inter] font-normal leading-3 {linkColor} hover:text-accent transition-colors no-underline"
+				>Доставка</a
+			>
+			<a
+				href="/payment"
+				class="text-xs font-[Inter] font-normal leading-3 {linkColor} hover:text-accent transition-colors no-underline"
+				>Оплата</a
+			>
+			<a
+				href="/blog"
+				class="text-xs font-[Inter] font-normal leading-3 {linkColor} hover:text-accent transition-colors no-underline"
+				>Блог</a
+			>
 		</div>
 	</div>
 
-	<!-- Main navigation bar -->
-	<div class="h-[88px] flex items-center justify-between px-5 border-b border-gray-100">
-		<!-- Logo -->
-		<div class="h-[46px] w-[162px] flex items-center">
-			<a href="/" class="text-2xl font-semibold text-[#1c1c1c]">BELLEDAR</a>
+	<!-- Line 34: Divider (HTML: height 0, outline 1px rgba(255,255,255,0.2)) -->
+	<div data-layer="Line 34" class="line-34 self-stretch h-0 border-t border-white/20"></div>
+
+	<!-- header_02: Main nav (88px) - logo, nav, icons -->
+	<div
+		data-layer="header"
+		class="header_02 h-[88px] px-5 overflow-hidden inline-flex justify-between items-center bg-transparent"
+	>
+		<div class="flex items-center gap-4">
+			<!-- Mobile menu toggle -->
+			<button
+				type="button"
+				onclick={toggleMobileMenu}
+				class="lg:hidden flex items-center justify-center w-10 h-10 bg-transparent border-none cursor-pointer {textColor} hover:text-accent transition-colors"
+				aria-label="Открыть меню"
+				aria-expanded={mobileMenuOpen}
+			>
+				<Hamburger class="w-6 h-6" />
+			</button>
+			<a href="/" class="shrink-0 flex items-center no-underline" aria-label="Belledar - Home">
+				<Logo
+					variant={theme === 'light' ? 'dark' : 'light'}
+					size="header"
+					class="w-[162px] h-[46px]"
+				/>
+			</a>
 		</div>
 
-		<!-- Search bar -->
-		<div class="bg-[#f5f5f5] rounded-lg flex items-center gap-4 px-6 py-4 w-[423px]">
-			<Search class="w-4 h-4 text-[#848484]" />
-			<input
-				type="text"
-				placeholder="Поиск по каталогу"
-				class="bg-transparent border-none outline-none text-[#848484] text-base tracking-[-0.34px] w-full placeholder:text-[#848484]"
-			/>
-		</div>
+		<!-- Desktop nav -->
+		<nav class="hidden lg:flex items-center gap-5">
+			{#each navItems as item (item.href)}
+				<a
+					href={item.href}
+					class="text-[16px] font-[Inter] font-normal leading-4 no-underline hover:text-accent transition-colors {textColor}"
+				>
+					{item.label}
+				</a>
+			{/each}
+		</nav>
 
-		<!-- Navigation and icons -->
-		<div class="flex gap-10 items-center">
-			<nav class="flex gap-5 items-center text-[#1c1c1c] text-base tracking-[-0.34px] font-normal">
-				<a href="/catalog" class="hover:text-[#c78c55] transition-colors">Каталог</a>
-				<a href="/furnishing" class="hover:text-[#c78c55] transition-colors">Комплектация</a>
-				<a href="/projects" class="hover:text-[#c78c55] transition-colors">Проекты</a>
-				<a href="/about" class="hover:text-[#c78c55] transition-colors">О нас</a>
-				<a href="/contacts" class="hover:text-[#c78c55] transition-colors">Контакты</a>
-			</nav>
-			<div class="flex gap-2.5 items-center">
-				<button class="w-6 h-6 text-[#1c1c1c] hover:text-[#c78c55] transition-colors" aria-label="Account">
-					<Person class="w-full h-full" />
-				</button>
-				<button class="w-6 h-6 text-[#1c1c1c] hover:text-[#c78c55] transition-colors" aria-label="Favorites">
-					<Heart class="w-full h-full" />
-				</button>
-				<button class="w-6 h-6 text-[#1c1c1c] hover:text-[#c78c55] transition-colors" aria-label="Cart">
-					<Cart class="w-full h-full" />
-				</button>
-			</div>
+		<!-- Action icons -->
+		<div class="flex items-center gap-5 {textColor}">
+			<button
+				type="button"
+				class="flex items-center justify-center w-6 h-6 bg-transparent border-none cursor-pointer hover:text-accent transition-colors"
+				aria-label="Поиск"
+			>
+				<Search class="w-6 h-6" />
+			</button>
+			<button
+				type="button"
+				class="flex items-center justify-center w-6 h-6 bg-transparent border-none cursor-pointer hover:text-accent transition-colors"
+				aria-label="Аккаунт"
+			>
+				<PersonOutline class="w-6 h-6" />
+			</button>
+			<button
+				type="button"
+				class="flex items-center justify-center w-6 h-6 bg-transparent border-none cursor-pointer hover:text-accent transition-colors"
+				aria-label="Избранное"
+			>
+				<FavoriteBorder class="w-6 h-6" />
+			</button>
+			<button
+				type="button"
+				class="flex items-center justify-center w-6 h-6 bg-transparent border-none cursor-pointer hover:text-accent transition-colors"
+				aria-label="Корзина"
+			>
+				<ShoppingCart class="w-6 h-6" />
+			</button>
 		</div>
-	</div>
-
-	<!-- Promo banner -->
-	<div class="bg-[#c78c55] h-11 flex items-center justify-center px-5">
-		<p class="text-white text-xs font-normal tracking-[-0.24px] whitespace-nowrap">
-			ЗАРЕГИСТРИРУЙТЕСЬ НА САЙТЕ И ПОЛУЧИТЕ СКИДКУ 10% НА ПЕРВУЮ ПОКУПКУ!
-		</p>
 	</div>
 </header>
 
-<style>
-	:global(body) {
-		font-family: 'Onest', sans-serif;
-	}
-</style>
+<MobileMenu open={mobileMenuOpen} onClose={closeMobileMenu} />
