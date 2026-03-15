@@ -1,75 +1,74 @@
 <script lang="ts">
-	const products = [
-		{ id: 1, category: 'Комоды', article: 'арт.2061', name: 'Комод фабрика Vittorio Grifoni', price: '400 000 ₽' },
-		{ id: 2, category: 'Комоды', article: 'арт.2061', name: 'Комод фабрика Vittorio Grifoni', price: '400 000 ₽' },
-		{ id: 3, category: 'Комоды', article: 'арт.2061', name: 'Комод фабрика Vittorio Grifoni', price: '400 000 ₽' }
+	import ArrowUpRight from '$lib/components/icons/ArrowUpRight.svelte';
+
+	/** Category tile item. */
+	interface CategoryTile {
+		name: string;
+		slug: string;
+		imageSrc: string;
+	}
+
+	interface Props {
+		title?: string;
+		subtitle?: string;
+		categories?: CategoryTile[];
+	}
+
+	const defaultCategories: CategoryTile[] = [
+		{ name: 'Тумбы', slug: 'tumby', imageSrc: '/images/catalog/product-1.png' },
+		{ name: 'Столы', slug: 'stoly', imageSrc: '/images/catalog/product-3.png' },
+		{ name: 'Диваны', slug: 'divany', imageSrc: '/images/catalog/product-5.png' },
+		{ name: 'Шкафы', slug: 'shkafy', imageSrc: '/images/catalog/product-1.png' },
+		{ name: 'Стулья', slug: 'stulya', imageSrc: '/images/catalog/product-9.png' },
+		{ name: 'Кресла', slug: 'kresla', imageSrc: '/images/catalog/product-9.png' },
+		{ name: 'Кровати', slug: 'krovati', imageSrc: '/images/catalog/product-9.png' },
+		{ name: 'Для ванной', slug: 'dlya-vannoy', imageSrc: '/images/catalog/product-3.png' },
+		{ name: 'Прочее', slug: 'prochee', imageSrc: '/images/catalog/product-5.png' }
 	];
 
-	const categories = [
-		'Тумбы', 'Столы', 'Диваны', 'Шкафы', 'Стулья',
-		'Кресла', 'Кровати', 'Для ванной', 'Прочее'
-	];
+	let { title = 'Каталог', subtitle = 'категории', categories = defaultCategories }: Props = $props();
 </script>
 
-<section class="py-20 px-5 max-w-[1440px] mx-auto">
-	<!-- Section header -->
-	<div class="mb-12">
-		<div class="flex justify-between items-start mb-6">
-			<h2 class="text-[#1c1c1c] text-[80px] font-normal tracking-[-1.6px] leading-none">
-				Каталог
-			</h2>
-			<p class="text-[#d3d3d3] text-[32px] font-normal tracking-[-1.28px]">категории</p>
-		</div>
-		<div class="w-full h-px bg-[#e5e5e5]"></div>
+<section
+	class="w-full max-w-[1451px] mx-auto pl-[30px] pr-[30px] py-[var(--section-padding-y-fluid)]"
+	data-testid="catalog"
+>
+	<!-- Header: Каталог (left) + категории (right) -->
+	<div class="flex justify-between items-start mb-8">
+		<h2 class="text-[80px] font-display text-primary-dark leading-[80px]">
+			{title}
+		</h2>
+		<p class="text-mid-gray text-[32px] font-secondary font-normal leading-8">
+			{subtitle}
+		</p>
 	</div>
 
-	<!-- Categories grid -->
-	<div class="mb-16">
-		<p class="text-[#d3d3d3] text-[32px] font-normal tracking-[-1.28px] mb-8">категории</p>
-		<div class="grid grid-cols-5 gap-8">
-			{#each categories as category}
-				<a
-					href="/catalog/{category.toLowerCase()}"
-					class="text-[#d3d3d3] text-[32px] font-normal tracking-[-1.28px] hover:text-[#1c1c1c] transition-colors"
-				>
-					{category}
-				</a>
-			{/each}
-		</div>
-	</div>
+	<!-- Divider -->
+	<div class="w-full h-px bg-divider mb-8"></div>
 
-	<!-- Products grid -->
-	<div class="mb-16">
-		<div class="flex items-center gap-5 mb-8">
-			<p class="text-[#d3d3d3] text-[32px] font-normal tracking-[-1.28px]">
-				Мебель VITTORIO GRIFONI
-			</p>
-			<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-				<path d="M9 6L15 12L9 18" stroke="#d3d3d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-			</svg>
-		</div>
-		<div class="w-full h-px bg-[#e5e5e5] mb-12"></div>
-
-		<div class="grid grid-cols-3 gap-5">
-			{#each products as product}
-				<a href="/product/{product.id}" class="group">
-					<div class="space-y-2.5">
-						<div class="bg-[#ececec] h-[454px] w-full group-hover:bg-[#e0e0e0] transition-colors"></div>
-						<div class="space-y-4">
-							<div class="flex justify-between items-center text-xs tracking-[-0.36px] leading-[1.1]">
-								<p class="text-[#1c1c1c]">{product.category}</p>
-								<p class="text-[#a5a5a5]">{product.article}</p>
-							</div>
-							<p class="text-[#1c1c1c] text-base font-semibold tracking-[-0.48px] leading-[1.1]">
-								{product.name}
-							</p>
-							<p class="text-[#1c1c1c] text-base font-normal tracking-[-0.48px] leading-[1.1]">
-								{product.price}
-							</p>
-						</div>
-					</div>
-				</a>
-			{/each}
-		</div>
+	<!-- Category grid: 5 per row (desktop), last tile is orange CTA -->
+	<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+		{#each categories as category}
+			<a href="/catalog/{category.slug}" class="flex flex-col gap-4 group">
+				<div class="aspect-square bg-gray-200 rounded overflow-hidden">
+					<img
+						src={category.imageSrc}
+						alt={category.name}
+						class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+						loading="lazy"
+					/>
+				</div>
+				<span class="text-mid-gray text-base font-secondary">{category.name}</span>
+			</a>
+		{/each}
+		
+		<!-- Orange CTA tile (10th position) -->
+		<a
+			href="/catalog"
+			class="aspect-square bg-accent rounded flex flex-col items-center justify-center gap-2 hover:bg-accent/90 transition-colors"
+		>
+			<span class="text-white text-xl font-secondary">Каталог</span>
+			<ArrowUpRight class="w-6 h-6 text-white" />
+		</a>
 	</div>
 </section>
