@@ -19,6 +19,9 @@
 			alt={product.name}
 			class="w-full h-full object-cover group-hover:scale-105 transition-transform"
 			loading="lazy"
+			onerror={(e) => {
+				(e.currentTarget as HTMLImageElement).src = '/images/placeholder.jpg';
+			}}
 		/>
 	</div>
 	<div class="flex flex-col gap-4">
