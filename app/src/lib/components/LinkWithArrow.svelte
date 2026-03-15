@@ -14,6 +14,7 @@
 {#if href}
 	<a
 		{href}
+		data-testid="link-with-arrow"
 		class="inline-flex items-center gap-[10px] text-white text-[16.643px] font-[Onest] font-normal leading-[1.1] tracking-[-0.4993px] no-underline hover:opacity-80 transition-opacity {className}"
 	>
 		<span>{text}</span>
@@ -23,6 +24,7 @@
 	<button
 		type="button"
 		{onclick}
+		data-testid="link-with-arrow"
 		class="inline-flex items-center gap-[10px] text-white text-[16.643px] font-[Onest] font-normal leading-[1.1] tracking-[-0.4993px] bg-transparent border-none cursor-pointer hover:opacity-80 transition-opacity {className}"
 	>
 		<span>{text}</span>
