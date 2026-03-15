@@ -20,7 +20,11 @@ function transformProduct(bitrixProduct: BitrixProduct): Product {
 		active: bitrixProduct.ACTIVE === 'Y',
 		slug: slugify(bitrixProduct.NAME),
 		description: bitrixProduct.DETAIL_TEXT,
-		quantity: bitrixProduct.QUANTITY ? parseInt(bitrixProduct.QUANTITY) : undefined
+		quantity: bitrixProduct.QUANTITY ? parseInt(bitrixProduct.QUANTITY) : undefined,
+		brand: bitrixProduct.PROPERTY_BRAND,
+		color: bitrixProduct.PROPERTY_COLOR,
+		tags: bitrixProduct.PROPERTY_TAGS,
+		article: `арт.${bitrixProduct.ID}`
 	};
 }
 
@@ -38,8 +42,12 @@ export async function getProducts(params: {
 	page?: number;
 	limit?: number;
 	categoryId?: string | null;
+	brand?: string | null;
+	color?: string | null;
+	tags?: string | null;
+	sort?: string;
 }): Promise<Product[]> {
-	const { page = 1, limit = 50, categoryId } = params;
+	const { page = 1, limit = 50, categoryId, brand, color, tags, sort = 'popularity' } = params;
 	const cacheKey = CACHE_KEYS.products.list(page, limit, categoryId || undefined);
 
 	return getCached(
@@ -47,15 +55,28 @@ export async function getProducts(params: {
 		async () => {
 			const start = (page - 1) * limit;
 			const filter: Record<string, string> = { ACTIVE: 'Y' };
-			if (categoryId) {
-				filter.SECTION_ID = categoryId;
-			}
+			if (categoryId) filter.SECTION_ID = categoryId;
+			if (brand) filter.PROPERTY_BRAND = brand;
+			if (color) filter.PROPERTY_COLOR = color;
+			if (tags) filter.PROPERTY_TAGS = tags;
 
 			const response = (await callMethod('catalog.product.list', {
-				select: ['ID', 'NAME', 'PRICE', 'DETAIL_PICTURE', 'SECTION_ID', 'ACTIVE', 'QUANTITY'],
+				select: [
+					'ID',
+					'NAME',
+					'PRICE',
+					'DETAIL_PICTURE',
+					'SECTION_ID',
+					'ACTIVE',
+					'QUANTITY',
+					'PROPERTY_BRAND',
+					'PROPERTY_COLOR',
+					'PROPERTY_TAGS'
+				],
 				filter,
 				start,
-				limit
+				limit,
+				sort
 			})) as unknown as BitrixApiResponse<BitrixProduct[]>;
 
 			return response.result.map(transformProduct);
