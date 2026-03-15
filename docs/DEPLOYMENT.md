@@ -21,7 +21,8 @@ Vercel dashboard → your project → Settings → Environment Variables
 Add:
 - `BITRIX24_WEBHOOK_URL`
 - `BITRIX24_WEBHOOK_SECRET`
-- `REDIS_URL` (or use Vercel KV)
+- `REDIS_URL` (e.g. Upstash Redis, Railway Redis, or self-hosted)
+  - Note: Vercel KV requires code changes (uses REST API instead of Redis protocol)
 - `BITRIX24_RATE_LIMIT_MS`
 
 ### 4. Deploy
