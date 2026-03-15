@@ -23,6 +23,7 @@ export const load: PageServerLoad = async ({ url }) => {
 			getCategories()
 		]);
 
+		// Extract filter options from currently filtered products (cascading filters)
 		const brands = Array.from(new Set(products.map((p) => p.brand).filter(Boolean))) as string[];
 		const colors = Array.from(new Set(products.map((p) => p.color).filter(Boolean))) as string[];
 		const tagsList = Array.from(

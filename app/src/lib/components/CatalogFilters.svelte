@@ -31,7 +31,8 @@
 		} else {
 			params.delete(key);
 		}
-		window.location.href = `${base}/catalog?${params.toString()}`;
+		const qs = params.toString();
+		window.location.href = qs ? `${base}/catalog?${qs}` : `${base}/catalog`;
 	};
 
 	const clearFilters = () => {
