@@ -40,7 +40,7 @@ export async function getProducts(params: {
 	categoryId?: string | null;
 }): Promise<Product[]> {
 	const { page = 1, limit = 50, categoryId } = params;
-	const cacheKey = CACHE_KEYS.products.list(page, categoryId || undefined);
+	const cacheKey = CACHE_KEYS.products.list(page, limit, categoryId || undefined);
 
 	return getCached(
 		cacheKey,

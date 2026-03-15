@@ -37,6 +37,42 @@ describe('Catalog service', () => {
 			expect(products[0].name).toBe('Chair');
 		});
 
+		it('uses different cache keys for different limits', async () => {
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => {
+				if (key.includes('limit:10'))
+					return [
+						{
+							id: '1',
+							name: 'A',
+							price: 0,
+							image: '',
+							categoryId: '',
+							active: true,
+							slug: 'a'
+						}
+					];
+				if (key.includes('limit:50'))
+					return [
+						{
+							id: '2',
+							name: 'B',
+							price: 0,
+							image: '',
+							categoryId: '',
+							active: true,
+							slug: 'b'
+						}
+					];
+				return fetcher();
+			});
+
+			const products10 = await getProducts({ page: 1, limit: 10 });
+			const products50 = await getProducts({ page: 1, limit: 50 });
+
+			expect(products10[0].name).toBe('A');
+			expect(products50[0].name).toBe('B');
+		});
+
 		it('fetches from Bitrix24 on cache miss', async () => {
 			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 			vi.mocked(client.callMethod).mockResolvedValue({

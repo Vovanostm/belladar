@@ -1,7 +1,7 @@
 export const CACHE_KEYS = {
 	products: {
-		list: (page: number, categoryId?: string) =>
-			`products:list:page:${page}:category:${categoryId || 'all'}`,
+		list: (page: number, limit: number, categoryId?: string) =>
+			`products:list:page:${page}:limit:${limit}:category:${categoryId || 'all'}`,
 		detail: (id: string) => `product:${id}`,
 		allLists: () => 'products:*'
 	},
