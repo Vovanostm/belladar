@@ -1,6 +1,9 @@
 import { B24Hook } from '@bitrix24/b24jssdk';
 
 const webhookUrl = process.env.BITRIX24_WEBHOOK_URL ?? '';
+if (!webhookUrl) {
+	throw new Error('BITRIX24_WEBHOOK_URL environment variable is required');
+}
 const sdk = B24Hook.fromWebhookUrl(webhookUrl);
 
 const RATE_LIMIT_MS = parseInt(process.env.BITRIX24_RATE_LIMIT_MS || '500', 10);

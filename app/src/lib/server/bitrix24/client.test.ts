@@ -1,4 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
+
+vi.hoisted(() => {
+	process.env.BITRIX24_WEBHOOK_URL =
+		process.env.BITRIX24_WEBHOOK_URL || 'https://test.bitrix24.com/rest/1/xxx';
+});
+
 import { callWithRetry } from './client';
 
 vi.mock('@bitrix24/b24jssdk', () => ({
@@ -14,6 +20,18 @@ describe('Bitrix24 client', () => {
 		const result = await callWithRetry(mockCall, 'catalog.product.list', {});
 
 		expect(result).toEqual({ result: [{ id: 1 }] });
+	});
+
+	it('retries once on 5xx server error', async () => {
+		const mockCall = vi
+			.fn()
+			.mockRejectedValueOnce({ status: 500 })
+			.mockResolvedValue({ result: [] });
+
+		const result = await callWithRetry(mockCall, 'catalog.product.list', {});
+
+		expect(mockCall).toHaveBeenCalledTimes(2);
+		expect(result).toEqual({ result: [] });
 	});
 
 	it('retries on 429 rate limit', async () => {
