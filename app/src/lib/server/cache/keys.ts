@@ -1,0 +1,18 @@
+export const CACHE_KEYS = {
+	products: {
+		list: (page: number, categoryId?: string) =>
+			`products:list:page:${page}:category:${categoryId || 'all'}`,
+		detail: (id: string) => `product:${id}`,
+		allLists: () => 'products:*'
+	},
+	categories: {
+		tree: () => 'categories:tree',
+		all: () => 'categories:*'
+	}
+} as const;
+
+export const CACHE_TTL = {
+	PRODUCTS_LIST: 900, // 15 minutes
+	PRODUCT_DETAIL: 1800, // 30 minutes
+	CATEGORIES: 3600 // 60 minutes
+} as const;
