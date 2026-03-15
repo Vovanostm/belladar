@@ -6,18 +6,24 @@
 	import CategoryTile from '$lib/components/CategoryTile.svelte';
 
 	let { data }: { data: PageData } = $props();
+
+	const getCategoryBreadcrumb = (): string => {
+		if (!data.activeFilters.category) return 'Каталог';
+		const category = data.categories.find((c) => c.id === data.activeFilters.category);
+		return category ? `Каталог / ${category.name}` : 'Каталог';
+	};
 </script>
 
 <Header />
 
-<main class="min-h-screen bg-white">
-	<h1 class="text-4xl font-bold mb-8">Каталог</h1>
+<main class="min-h-screen bg-white" data-testid="catalog-page">
+	<h1 class="text-4xl font-bold mb-8">{getCategoryBreadcrumb()}</h1>
 
 	<!-- Breadcrumb (will be positioned in Task 8) -->
 	<nav class="mb-4">
 		<a href="/" class="text-sm text-neutral-400 hover:text-slate-800">Главная</a>
 		<span class="text-sm text-neutral-400 mx-2">/</span>
-		<span class="text-sm text-slate-800">Каталог</span>
+		<span class="text-sm text-slate-800">{getCategoryBreadcrumb()}</span>
 	</nav>
 
 	<!-- Category carousel (will be positioned in Task 8) -->

@@ -12,6 +12,8 @@ export const load: PageServerLoad = async ({ url }) => {
 	try {
 		const [products, categories] = await Promise.all([
 			getProducts({
+				page: 1,
+				limit: 50,
 				categoryId,
 				brand,
 				color,
@@ -27,8 +29,7 @@ export const load: PageServerLoad = async ({ url }) => {
 			activeFilters: { category: categoryId, brand, color, tags, sort }
 		};
 	} catch (err: unknown) {
-		const message = err instanceof Error ? err.message : 'Failed to load catalog';
 		console.error('Catalog load error:', err);
-		throw error(500, message);
+		throw error(500, 'Не удалось загрузить каталог');
 	}
 };
