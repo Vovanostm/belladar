@@ -48,7 +48,15 @@ export async function getProducts(params: {
 	sort?: string;
 }): Promise<Product[]> {
 	const { page = 1, limit = 50, categoryId, brand, color, tags, sort = 'popularity' } = params;
-	const cacheKey = CACHE_KEYS.products.list(page, limit, categoryId || undefined);
+	const cacheKey = CACHE_KEYS.products.list(
+		page,
+		limit,
+		categoryId || undefined,
+		brand || undefined,
+		color || undefined,
+		tags || undefined,
+		sort
+	);
 
 	return getCached(
 		cacheKey,

@@ -43,7 +43,7 @@ function handleProductList(params: Record<string, any>): BitrixApiResponse<any[]
 		if (filter.SECTION_ID && p.SECTION_ID !== filter.SECTION_ID) return false;
 		if (filter.PROPERTY_BRAND && p.PROPERTY_BRAND !== filter.PROPERTY_BRAND) return false;
 		if (filter.PROPERTY_COLOR && p.PROPERTY_COLOR !== filter.PROPERTY_COLOR) return false;
-		if (filter.PROPERTY_TAGS && p.PROPERTY_TAGS && !p.PROPERTY_TAGS.includes(filter.PROPERTY_TAGS))
+		if (filter.PROPERTY_TAGS && (!p.PROPERTY_TAGS || !p.PROPERTY_TAGS.includes(filter.PROPERTY_TAGS)))
 			return false;
 		return true;
 	});
