@@ -1,7 +1,30 @@
-@import "tailwindcss";
+/* Load fonts first - Inter, Onest, and Zen Antique from Fontsource */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/onest/400.css';
+@import '@fontsource/zen-antique/400.css';
+
+@import 'tailwindcss';
+@import './lib/styles/tokens.css';
+@import './lib/design-system.css';
+@config "../tailwind.config.js";
+
+html,
+body {
+	overflow-x: hidden;
+}
 
 body {
-	background-color: white;
-	color: #111827;
-	font-family: 'Onest', system-ui, sans-serif;
+	background-color: var(--color-white);
+	color: var(--color-primary);
+	font-family: var(--font-family-primary);
+}
+
+@layer utilities {
+	.scrollbar-hide::-webkit-scrollbar {
+		display: none;
+	}
+	.scrollbar-hide {
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+	}
 }

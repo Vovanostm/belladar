@@ -50,7 +50,7 @@
 	</div>
 
 	<!-- Category Carousel (scrollable) -->
-	<div class="absolute left-0 top-[281px] w-full overflow-x-auto">
+	<div class="absolute left-0 top-[281px] w-full overflow-x-auto scrollbar-hide">
 		<div class="inline-flex gap-5 px-[20px]">
 			{#each data.categories as category (category.id)}
 				<CategoryTile {category} active={category.id === data.activeFilters.category} />
