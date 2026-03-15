@@ -42,7 +42,7 @@ export async function invalidate(pattern: string): Promise<void> {
 		if (pattern.endsWith('*')) {
 			const keys = await redis.keys(pattern);
 			if (keys.length > 0) {
-				await redis.del(...keys);
+				await redis.del(keys);
 				console.log(`Deleted ${keys.length} keys matching ${pattern}`);
 			}
 		} else {
