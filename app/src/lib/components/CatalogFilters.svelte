@@ -34,10 +34,6 @@
 		const qs = params.toString();
 		window.location.href = qs ? `${base}/catalog?${qs}` : `${base}/catalog`;
 	};
-
-	const clearFilters = () => {
-		window.location.href = `${base}/catalog`;
-	};
 </script>
 
 <div class="flex gap-2.5 items-center">
@@ -97,12 +93,12 @@
 		{/each}
 	</select>
 
-	<!-- Clear filters button -->
-	<button
+	<!-- Clear filters link (progressive enhancement: works without JS) -->
+	<a
+		href={`${base}/catalog`}
 		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded inline-flex items-center justify-center gap-2.5 hover:bg-stone-100 transition-colors"
-		onclick={clearFilters}
 	>
 		<FilterAlt class="w-6 h-6 text-slate-800" />
 		<span class="text-slate-800 text-base font-normal font-['Inter']">Очистить фильтры</span>
-	</button>
+	</a>
 </div>
