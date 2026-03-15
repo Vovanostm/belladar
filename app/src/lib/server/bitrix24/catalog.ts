@@ -2,6 +2,7 @@ import { callMethod } from './client';
 import { getCached } from '../cache/redis';
 import { CACHE_KEYS, CACHE_TTL } from '../cache/keys';
 import type { Product, Category, BitrixProduct, BitrixSection, BitrixApiResponse } from './types';
+import { PRODUCT_IMAGE_PLACEHOLDER_SVG } from '$lib/utils/placeholders';
 
 function slugify(text: string): string {
 	return text
@@ -15,9 +16,7 @@ function transformProduct(bitrixProduct: BitrixProduct): Product {
 		id: bitrixProduct.ID,
 		name: bitrixProduct.NAME,
 		price: parseFloat(bitrixProduct.PRICE || '0'),
-		image:
-			bitrixProduct.DETAIL_PICTURE?.SRC ||
-			'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="335" height="335"%3E%3Crect fill="%23e4e4e7" width="335" height="335"/%3E%3C/svg%3E',
+		image: bitrixProduct.DETAIL_PICTURE?.SRC || PRODUCT_IMAGE_PLACEHOLDER_SVG,
 		categoryId: bitrixProduct.SECTION_ID,
 		active: bitrixProduct.ACTIVE === 'Y',
 		slug: slugify(bitrixProduct.NAME),
