@@ -24,6 +24,11 @@
 	};
 </script>
 
+<svelte:head>
+	<title>Каталог - Belledar</title>
+	<meta name="description" content="Каталог товаров Belledar - мебель, декор, освещение" />
+</svelte:head>
+
 <Header />
 
 <main
