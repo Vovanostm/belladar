@@ -1,9 +1,11 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import CategoryTile from '$lib/components/CategoryTile.svelte';
+	import CatalogFilters from '$lib/components/CatalogFilters.svelte';
 
 	let { data }: { data: PageData } = $props();
 
@@ -21,7 +23,7 @@
 
 	<!-- Breadcrumb (will be positioned in Task 8) -->
 	<nav class="mb-4">
-		<a href="/" class="text-sm text-neutral-400 hover:text-slate-800">Главная</a>
+		<a href={resolve('/')} class="text-sm text-neutral-400 hover:text-slate-800">Главная</a>
 		<span class="text-sm text-neutral-400 mx-2">/</span>
 		<span class="text-sm text-slate-800">{getCategoryBreadcrumb()}</span>
 	</nav>
@@ -33,8 +35,16 @@
 		{/each}
 	</div>
 
+	<!-- Filter dropdowns -->
+	<CatalogFilters
+		activeFilters={data.activeFilters}
+		brands={data.brands}
+		colors={data.colors}
+		tagsList={data.tagsList}
+	/>
+
 	<!-- Product grid (will be positioned in Task 8) -->
-	<div class="grid grid-cols-3 gap-x-[70px] gap-y-10">
+	<div class="grid grid-cols-3 gap-x-[70px] gap-y-10 mt-8">
 		{#each data.products as product (product.id)}
 			<ProductCard {product} />
 		{/each}

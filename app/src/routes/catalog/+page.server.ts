@@ -23,10 +23,19 @@ export const load: PageServerLoad = async ({ url }) => {
 			getCategories()
 		]);
 
+		const brands = Array.from(new Set(products.map((p) => p.brand).filter(Boolean))) as string[];
+		const colors = Array.from(new Set(products.map((p) => p.color).filter(Boolean))) as string[];
+		const tagsList = Array.from(
+			new Set(products.flatMap((p) => p.tags || []).filter(Boolean))
+		) as string[];
+
 		return {
 			products,
 			categories,
-			activeFilters: { category: categoryId, brand, color, tags, sort }
+			activeFilters: { category: categoryId, brand, color, tags, sort },
+			brands,
+			colors,
+			tagsList
 		};
 	} catch (err: unknown) {
 		console.error('Catalog load error:', err);
