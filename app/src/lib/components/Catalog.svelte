@@ -58,7 +58,7 @@
 						loading="lazy"
 					/>
 				</div>
-				<span class="text-mid-gray text-base font-secondary">{category.name}</span>
+				<span class="text-[#d3d3d3] text-[32px] font-secondary">{category.name}</span>
 			</a>
 		{/each}
 		
