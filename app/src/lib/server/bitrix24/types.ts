@@ -1,3 +1,5 @@
+export type { Product } from '$lib/types/product';
+
 /** Bitrix24 REST API response shape (SDK returns this; types may not declare it) */
 export interface BitrixApiResponse<T> {
 	result: T;
@@ -19,22 +21,6 @@ export interface BitrixProduct {
 	PROPERTY_COLOR?: string;
 	PROPERTY_TAGS?: string[];
 	SORT?: number;
-}
-
-export interface Product {
-	id: string;
-	name: string;
-	price: number;
-	image: string;
-	categoryId: string;
-	active: boolean;
-	slug: string;
-	description?: string;
-	quantity?: number;
-	brand?: string;
-	color?: string;
-	tags?: string[];
-	article?: string;
 }
 
 export interface BitrixSection {

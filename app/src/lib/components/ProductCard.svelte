@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Product } from '$lib/server/bitrix24/types';
+	import type { Product } from '$lib/types/product';
 
 	interface Props {
 		product: Product;
