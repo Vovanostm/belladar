@@ -1,3 +1,8 @@
+/** Bitrix24 REST API response shape (SDK returns this; types may not declare it) */
+export interface BitrixApiResponse<T> {
+	result: T;
+}
+
 export interface BitrixProduct {
 	ID: string;
 	NAME: string;

@@ -1,0 +1,97 @@
+import { callMethod } from './client';
+import { getCached } from '../cache/redis';
+import { CACHE_KEYS, CACHE_TTL } from '../cache/keys';
+import type { Product, Category, BitrixProduct, BitrixSection, BitrixApiResponse } from './types';
+
+function slugify(text: string): string {
+	return text
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '');
+}
+
+function transformProduct(bitrixProduct: BitrixProduct): Product {
+	return {
+		id: bitrixProduct.ID,
+		name: bitrixProduct.NAME,
+		price: parseFloat(bitrixProduct.PRICE || '0'),
+		image: bitrixProduct.DETAIL_PICTURE?.SRC || '/images/placeholder.jpg',
+		categoryId: bitrixProduct.SECTION_ID,
+		active: bitrixProduct.ACTIVE === 'Y',
+		slug: slugify(bitrixProduct.NAME),
+		description: bitrixProduct.DETAIL_TEXT,
+		quantity: bitrixProduct.QUANTITY ? parseInt(bitrixProduct.QUANTITY) : undefined
+	};
+}
+
+function transformCategory(bitrixSection: BitrixSection): Category {
+	return {
+		id: bitrixSection.ID,
+		name: bitrixSection.NAME,
+		parentId: bitrixSection.IBLOCK_SECTION_ID,
+		slug: slugify(bitrixSection.NAME),
+		active: bitrixSection.ACTIVE === 'Y'
+	};
+}
+
+export async function getProducts(params: {
+	page?: number;
+	limit?: number;
+	categoryId?: string | null;
+}): Promise<Product[]> {
+	const { page = 1, limit = 50, categoryId } = params;
+	const cacheKey = CACHE_KEYS.products.list(page, categoryId || undefined);
+
+	return getCached(
+		cacheKey,
+		async () => {
+			const start = (page - 1) * limit;
+			const filter: Record<string, string> = { ACTIVE: 'Y' };
+			if (categoryId) {
+				filter.SECTION_ID = categoryId;
+			}
+
+			const response = (await callMethod('catalog.product.list', {
+				select: ['ID', 'NAME', 'PRICE', 'DETAIL_PICTURE', 'SECTION_ID', 'ACTIVE', 'QUANTITY'],
+				filter,
+				start,
+				limit
+			})) as unknown as BitrixApiResponse<BitrixProduct[]>;
+
+			return response.result.map(transformProduct);
+		},
+		CACHE_TTL.PRODUCTS_LIST
+	);
+}
+
+export async function getProductById(id: string): Promise<Product> {
+	const cacheKey = CACHE_KEYS.products.detail(id);
+
+	return getCached(
+		cacheKey,
+		async () => {
+			const response = (await callMethod('catalog.product.get', {
+				id
+			})) as unknown as BitrixApiResponse<BitrixProduct>;
+			return transformProduct(response.result);
+		},
+		CACHE_TTL.PRODUCT_DETAIL
+	);
+}
+
+export async function getCategories(): Promise<Category[]> {
+	const cacheKey = CACHE_KEYS.categories.tree();
+
+	return getCached(
+		cacheKey,
+		async () => {
+			const response = (await callMethod('catalog.section.list', {
+				select: ['ID', 'NAME', 'IBLOCK_SECTION_ID', 'ACTIVE'],
+				filter: { ACTIVE: 'Y' }
+			})) as unknown as BitrixApiResponse<BitrixSection[]>;
+
+			return response.result.map(transformCategory);
+		},
+		CACHE_TTL.CATEGORIES
+	);
+}

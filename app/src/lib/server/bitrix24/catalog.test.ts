@@ -1,0 +1,79 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+
+vi.hoisted(() => {
+	process.env.BITRIX24_WEBHOOK_URL =
+		process.env.BITRIX24_WEBHOOK_URL || 'https://test.bitrix24.com/rest/1/xxx';
+});
+
+import { getProducts, getCategories } from './catalog';
+import * as cache from '../cache/redis';
+import * as client from './client';
+
+vi.mock('../cache/redis');
+vi.mock('./client');
+
+describe('Catalog service', () => {
+	beforeEach(() => {
+		vi.clearAllMocks();
+	});
+
+	describe('getProducts', () => {
+		it('returns cached products if available', async () => {
+			vi.mocked(cache.getCached).mockResolvedValue([
+				{
+					id: '1',
+					name: 'Chair',
+					price: 299,
+					image: '/test.jpg',
+					categoryId: '10',
+					active: true,
+					slug: 'chair'
+				}
+			]);
+
+			const products = await getProducts({ page: 1 });
+
+			expect(products).toHaveLength(1);
+			expect(products[0].name).toBe('Chair');
+		});
+
+		it('fetches from Bitrix24 on cache miss', async () => {
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
+			vi.mocked(client.callMethod).mockResolvedValue({
+				result: [
+					{
+						ID: '1',
+						NAME: 'Chair',
+						PRICE: '299.99',
+						SECTION_ID: '10',
+						ACTIVE: 'Y'
+					}
+				]
+			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+
+			const products = await getProducts({ page: 1 });
+
+			expect(client.callMethod).toHaveBeenCalledWith('catalog.product.list', expect.any(Object));
+			expect(products[0].price).toBe(299.99);
+		});
+	});
+
+	describe('getCategories', () => {
+		it('returns cached categories if available', async () => {
+			vi.mocked(cache.getCached).mockResolvedValue([
+				{
+					id: '1',
+					name: 'Furniture',
+					parentId: null,
+					slug: 'furniture',
+					active: true
+				}
+			]);
+
+			const categories = await getCategories();
+
+			expect(categories).toHaveLength(1);
+			expect(categories[0].name).toBe('Furniture');
+		});
+	});
+});
