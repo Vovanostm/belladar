@@ -11,6 +11,8 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test": "playwright test",
+		"test:unit": "vitest run",
+		"test:unit:watch": "vitest",
 		"test:regression": "playwright test --project=regression-desktop --project=regression-mobile",
 		"test:figma-validation": "playwright test --project=figma-validation-desktop --project=figma-validation-mobile",
 		"test:visual": "pnpm run test:regression && pnpm run test:figma-validation",

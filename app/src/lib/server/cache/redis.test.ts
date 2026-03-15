@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { getCached } from './redis';
+import { getCached, invalidate } from './redis';
 
 const mockGet = vi.hoisted(() => vi.fn());
 const mockSetex = vi.hoisted(() => vi.fn());
@@ -50,5 +50,35 @@ describe('Redis cache', () => {
 		const result = await getCached('test:key', fetcher);
 
 		expect(result).toEqual({ id: 3 });
+	});
+});
+
+describe('invalidate', () => {
+	beforeEach(() => {
+		vi.clearAllMocks();
+	});
+
+	it('deletes exact key', async () => {
+		mockDel.mockResolvedValue(1);
+
+		await invalidate('product:123');
+
+		expect(mockDel).toHaveBeenCalledWith('product:123');
+	});
+
+	it('deletes keys matching wildcard', async () => {
+		mockKeys.mockResolvedValue(['products:1', 'products:2']);
+		mockDel.mockResolvedValue(2);
+
+		await invalidate('products:*');
+
+		expect(mockKeys).toHaveBeenCalledWith('products:*');
+		expect(mockDel).toHaveBeenCalledWith('products:1', 'products:2');
+	});
+
+	it('handles Redis errors gracefully', async () => {
+		mockDel.mockRejectedValue(new Error('Redis down'));
+
+		await expect(invalidate('test')).resolves.toBeUndefined();
 	});
 });
