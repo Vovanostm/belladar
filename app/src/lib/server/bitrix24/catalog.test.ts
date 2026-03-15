@@ -5,7 +5,7 @@ vi.hoisted(() => {
 		process.env.BITRIX24_WEBHOOK_URL || 'https://test.bitrix24.com/rest/1/xxx';
 });
 
-import { getProducts, getCategories } from './catalog';
+import { getProducts, getProductById, getCategories } from './catalog';
 import * as cache from '../cache/redis';
 import * as client from './client';
 
@@ -91,6 +91,44 @@ describe('Catalog service', () => {
 
 			expect(client.callMethod).toHaveBeenCalledWith('catalog.product.list', expect.any(Object));
 			expect(products[0].price).toBe(299.99);
+		});
+	});
+
+	describe('getProductById', () => {
+		it('returns cached product if available', async () => {
+			vi.mocked(cache.getCached).mockResolvedValue({
+				id: '123',
+				name: 'Test Chair',
+				price: 299.99,
+				image: '/test.jpg',
+				categoryId: '10',
+				active: true,
+				slug: 'test-chair'
+			});
+
+			const product = await getProductById('123');
+
+			expect(product.name).toBe('Test Chair');
+			expect(product.price).toBe(299.99);
+		});
+
+		it('fetches from Bitrix24 on cache miss', async () => {
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
+			vi.mocked(client.callMethod).mockResolvedValue({
+				result: {
+					ID: '123',
+					NAME: 'Sofa',
+					PRICE: '1499.00',
+					SECTION_ID: '5',
+					ACTIVE: 'Y'
+				}
+			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+
+			const product = await getProductById('123');
+
+			expect(client.callMethod).toHaveBeenCalledWith('catalog.product.get', { id: '123' });
+			expect(product.name).toBe('Sofa');
+			expect(product.price).toBe(1499);
 		});
 	});
 

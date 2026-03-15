@@ -64,6 +64,14 @@ export async function getProducts(params: {
 	);
 }
 
+/**
+ * Fetch single product by ID.
+ *
+ * ⚠️ TODO: Bitrix24 API may return different format:
+ * - Response: `result.product` (nested) with camelCase fields
+ * - Price: May need separate `catalog.price.*` call
+ * - Verify format with real Bitrix24 instance (see Task 9 test script)
+ */
 export async function getProductById(id: string): Promise<Product> {
 	const cacheKey = CACHE_KEYS.products.detail(id);
 
