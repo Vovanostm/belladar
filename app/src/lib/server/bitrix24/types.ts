@@ -15,6 +15,10 @@ export interface BitrixProduct {
 	ACTIVE: 'Y' | 'N';
 	DETAIL_TEXT?: string;
 	QUANTITY?: string;
+	PROPERTY_BRAND?: string;
+	PROPERTY_COLOR?: string;
+	PROPERTY_TAGS?: string[];
+	SORT?: number;
 }
 
 export interface Product {
@@ -27,6 +31,10 @@ export interface Product {
 	slug: string;
 	description?: string;
 	quantity?: number;
+	brand?: string;
+	color?: string;
+	tags?: string[];
+	article?: string;
 }
 
 export interface BitrixSection {
