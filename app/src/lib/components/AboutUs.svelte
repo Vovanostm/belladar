@@ -1,85 +1,108 @@
-<section class="py-20 px-5 max-w-[1440px] mx-auto">
-	<div class="relative">
-		<!-- Section label -->
-		<p class="text-[#d3d3d3] text-[32px] font-normal tracking-[-1.28px] mb-6">о нас</p>
+<script lang="ts">
+	// Asset manifest: about-image-1.jpg, about-image-2.jpg, about-pattern.png
+	const imgAbout1 = '/images/about-image-1.jpg';
+	const imgAbout2 = '/images/about-image-2.jpg';
 
-		<!-- Main title -->
-		<h2 class="text-[#1c1c1c] text-[50px] font-normal tracking-[-1.5px] leading-none mb-12 max-w-[807px] ml-auto">
-			Белледар — студия мебели, декора и дизайна.
-		</h2>
+	const steps = [
+		{
+			id: '01',
+			title: 'Знакомство и вдохновение',
+			description:
+				'Узнаём, что вам нравится, как вы живёте и о чём мечтаете. Вы можете приехать в нашу студию, полистать каталоги, потрогать ткани, увидеть материалы вживую. Именно здесь рождается концепция вашего будущего пространства.'
+		},
+		{
+			id: '02',
+			title: 'Проект и подбор',
+			description:
+				'Наши дизайнеры создают визуальное решение, подбирают мебель, декор и освещение, чтобы всё выглядело гармонично. Мы подскажем лучшие сочетания, предложим готовые идеи и покажем, как ваш интерьер будет выглядеть до начала работ.'
+		},
+		{
+			id: '03',
+			title: 'Реализация и забота',
+			description:
+				'Мы берём на себя комплектацию, доставку и монтаж — от первых эскизов до финальной расстановки подушек. Вы просто наслаждаетесь процессом и результатом. Красиво, спокойно, по-настоящему.'
+		}
+	];
+</script>
 
-		<!-- Content grid -->
-		<div class="grid grid-cols-2 gap-20">
-			<!-- Left column with image -->
-			<div class="relative">
-				<img
-					src="/images/about-image-1.jpg"
-					alt="Interior design"
-					class="w-full h-[612px] object-cover"
-				/>
+<section
+	data-testid="about-us"
+	data-layer="Frame 1073"
+	class="relative w-full max-w-[1402px] mx-auto px-[var(--container-padding-x)] py-[var(--section-padding-y-fluid)]"
+>
+	<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+		<!-- Left: Large image -->
+		<img
+			src={imgAbout1}
+			alt="О студии Белледар"
+			class="w-full h-auto object-cover rounded-[var(--radius-card)]"
+			loading="lazy"
+			fetchpriority="low"
+		/>
+
+		<!-- Right: Content column -->
+		<div class="flex flex-col gap-8">
+			<!-- Section label and heading -->
+			<div class="flex flex-col gap-2">
+				<span
+					class="text-[var(--color-mid-gray)] text-[var(--text-xl)] font-[var(--font-family-secondary)] font-normal leading-8"
+				>
+					о нас
+				</span>
+				<h2
+					class="text-[var(--color-primary-dark)] text-[var(--text-4xl)] lg:text-[50px] font-[var(--font-family-display)] font-normal leading-[50px]"
+				>
+					Белледар — студия мебели, декора и дизайна.
+				</h2>
 			</div>
 
-			<!-- Right column with steps -->
-			<div class="space-y-12 pt-12">
-				<!-- Step 1 -->
-				<div class="space-y-6">
-					<div class="flex gap-6 items-start">
-						<p class="text-[#d3d3d3] text-[20px] font-normal tracking-[-0.6px] leading-none whitespace-nowrap">/01</p>
-						<h3 class="text-[#1c1c1c] text-[20px] font-normal tracking-[-0.6px] leading-none">
-							Знакомство и вдохновение
-						</h3>
+			<!-- Three columns of steps (horizontal on desktop) -->
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+				{#each steps as step (step.id)}
+					<div class="flex flex-col gap-3">
+						<div class="flex items-start gap-2">
+							<span
+								class="text-[var(--color-mid-gray)] text-[var(--text-lg)] font-[var(--font-family-display)] font-normal leading-5 shrink-0"
+							>
+								{step.id}
+							</span>
+							<h3
+								class="text-[var(--color-primary-dark)] text-[var(--text-lg)] font-[var(--font-family-display)] font-normal leading-5"
+							>
+								{step.title}
+							</h3>
+						</div>
+						<p
+							class="text-[var(--color-primary-dark)] text-[var(--text-base)] font-[var(--font-family-secondary)] font-normal leading-[19.6px]"
+						>
+							{step.description}
+						</p>
 					</div>
-					<p class="text-[#1c1c1c] text-base font-normal tracking-[-0.48px] leading-[1.1]">
-						Узнаём, что вам нравится, как вы живёте и о чём мечтаете. Вы можете приехать в нашу студию, полистать каталоги, потрогать ткани, увидеть материалы вживую. Именно здесь рождается концепция вашего будущего пространства.
-					</p>
-				</div>
-
-				<!-- Step 2 -->
-				<div class="space-y-6">
-					<div class="flex gap-6 items-start">
-						<p class="text-[#d3d3d3] text-[20px] font-normal tracking-[-0.6px] leading-none whitespace-nowrap">/02</p>
-						<h3 class="text-[#1c1c1c] text-[20px] font-normal tracking-[-0.6px] leading-none">
-							Проект и подбор
-						</h3>
-					</div>
-					<p class="text-[#1c1c1c] text-base font-normal tracking-[-0.48px] leading-[1.1]">
-						Наши дизайнеры создают визуальное решение, подбирают мебель, декор и освещение, чтобы всё выглядело гармонично.<br />
-						Мы подскажем лучшие сочетания, предложим готовые идеи и покажем, как ваш интерьер будет выглядеть до начала работ.
-					</p>
-				</div>
-
-				<!-- Step 3 -->
-				<div class="space-y-6">
-					<div class="flex gap-6 items-start">
-						<p class="text-[#d3d3d3] text-[20px] font-normal tracking-[-0.6px] leading-none whitespace-nowrap">/03</p>
-						<h3 class="text-[#1c1c1c] text-[20px] font-normal tracking-[-0.6px] leading-none">
-							Реализация и забота
-						</h3>
-					</div>
-					<p class="text-[#1c1c1c] text-base font-normal tracking-[-0.48px] leading-[1.1]">
-						Мы берём на себя комплектацию, доставку и монтаж — от первых эскизов до финальной расстановки подушек.<br />
-						Вы просто наслаждаетесь процессом и результатом.<br />
-						Красиво, спокойно, по-настоящему.
-					</p>
-				</div>
-
-				<!-- CTA link -->
-				<a href="/about" class="inline-flex items-center gap-2 text-[#1c1c1c] text-[20px] font-normal tracking-[-0.6px] leading-[1.1] hover:text-[#c78c55] transition-colors">
-					Узнать подробнее о студии
-					<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-					</svg>
-				</a>
+				{/each}
 			</div>
-		</div>
 
-		<!-- Small image in bottom right -->
-		<div class="absolute right-0 bottom-0 w-[229px] h-[247px]">
-			<img
-				src="/images/about-image-2.jpg"
-				alt="Interior detail"
-				class="w-full h-full object-cover"
-			/>
+			<!-- CTA -->
+			<a
+				href="/about"
+				class="inline-flex items-center gap-5 text-[var(--color-primary-dark)] text-[var(--text-lg)] font-[var(--font-family-secondary)] font-normal leading-[22px] hover:opacity-80 transition-opacity w-fit"
+			>
+				<span>Узнать подробнее о студии</span>
+				<span
+					class="w-4 h-4 border-2 border-[var(--color-primary-dark)] rounded-sm shrink-0"
+					aria-hidden="true"
+				></span>
+			</a>
 		</div>
+	</div>
+
+	<!-- Bottom row: second image (desktop only) -->
+	<div class="hidden lg:block mt-8">
+		<img
+			src={imgAbout2}
+			alt="Интерьер студии"
+			class="w-full max-w-[453px] h-auto object-cover rounded-[var(--radius-card)]"
+			loading="lazy"
+			fetchpriority="low"
+		/>
 	</div>
 </section>

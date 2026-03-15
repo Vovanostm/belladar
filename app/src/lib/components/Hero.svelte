@@ -15,7 +15,7 @@
 	let {
 		backgroundImage = '/images/hero-background.jpg',
 		subtitle = 'Студия мебели, декора и дизайна',
-		promoText = 'Зарегистрируйтесь на сайте и получите скидку 10% на первую покупку!'
+		promoText = 'Закажи консультацию на сайте и получи 10% на первую покупку.'
 	}: Props = $props();
 
 	let promoVisible = $state(true);
