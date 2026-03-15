@@ -14,16 +14,18 @@
 <Header theme="light" />
 
 <main class="min-h-screen">
-	<section class="max-w-[1165px] mx-auto px-[var(--container-padding-x)] pt-12 pb-16">
+	<section
+		class="bg-white max-w-[1165px] mx-auto px-[var(--container-padding-x)] pt-[183px] pb-[98px]"
+	>
 		<h1
-			class="text-slate-800 text-4xl font-normal leading-10"
+			class="text-slate-800 text-4xl font-normal leading-10 mb-[67px]"
 			style="font-family: 'Zen Antique', serif"
 		>
 			О нас
 		</h1>
 
 		<p
-			class="mt-6 max-w-[1164px] text-slate-800 text-sm font-normal leading-5"
+			class="max-w-[1164px] text-slate-800 text-sm font-normal leading-5"
 			style="font-family: 'Inter', system-ui, sans-serif"
 		>
 			Узнаём, что вам нравится, как вы живёте и о чём мечтаете. Вы можете приехать в нашу студию,
@@ -38,7 +40,7 @@
 
 		<a
 			href={resolve('/catalog')}
-			class="mt-12 inline-flex items-center gap-2.5 px-5 py-4 bg-orange-500 text-white text-base font-normal leading-5 hover:bg-orange-600 transition-colors"
+			class="mt-[98px] inline-flex items-center gap-2.5 px-5 py-4 bg-orange-500 text-white text-base font-normal leading-5 hover:bg-orange-600 transition-colors"
 			style="font-family: 'Onest', system-ui, sans-serif"
 		>
 			Перейти в каталог
@@ -46,9 +48,11 @@
 		</a>
 	</section>
 
-	<section class="max-w-[1165px] mx-auto px-[var(--container-padding-x)] pb-20">
-		<div class="grid grid-cols-1 lg:grid-cols-[572px_573px] gap-y-10 lg:gap-5 w-full">
-			<div class="flex flex-col gap-10 w-full lg:w-[572px] lg:max-w-[572px]">
+	<section
+		class="bg-white max-w-[1165px] mx-auto px-[var(--container-padding-x)] pt-[80px] pb-[100px]"
+	>
+		<div class="flex flex-col lg:flex-row gap-[27px] w-full">
+			<div class="flex flex-col gap-10 w-full lg:w-[572px] lg:shrink-0">
 				<h2
 					class="text-slate-800 text-7xl font-normal leading-[80px]"
 					style="font-family: 'Zen Antique', serif"
@@ -100,9 +104,7 @@
 				</a>
 			</div>
 
-			<div
-				class="relative w-full h-[250px] sm:h-[320px] lg:w-[573px] lg:h-[333px] lg:max-w-[573px]"
-			>
+			<div class="relative w-full h-[250px] sm:h-[320px] lg:w-[573px] lg:h-[333px] lg:shrink-0">
 				<img
 					src="https://placehold.co/573x333"
 					alt="Студия BELLEDAR"
