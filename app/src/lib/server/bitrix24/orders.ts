@@ -50,7 +50,7 @@ export async function createOrder(params: CreateOrderParams) {
 
 export async function getOrderStatus(orderId: string) {
 	const response = (await callMethod('sale.order.get', {
-		id: orderId
+		ID: orderId
 	})) as unknown as {
 		result: {
 			ID: string;
