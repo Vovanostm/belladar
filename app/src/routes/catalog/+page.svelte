@@ -11,7 +11,16 @@
 	const getCategoryBreadcrumb = (): string => {
 		if (!data.activeFilters.category) return 'Каталог';
 		const category = data.categories.find((c) => c.id === data.activeFilters.category);
-		return category ? `Каталог / ${category.name}` : 'Каталог';
+		if (!category) return 'Каталог';
+
+		const parent = category.parentId
+			? data.categories.find((c) => c.id === category.parentId)
+			: null;
+
+		if (parent) {
+			return `Каталог / ${parent.name} / ${category.name}`;
+		}
+		return `Каталог / ${category.name}`;
 	};
 </script>
 
