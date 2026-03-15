@@ -41,7 +41,7 @@
 <div class="flex gap-2.5 items-center">
 	<!-- Brand filter -->
 	<select
-		class="w-[266px] h-12 px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
+		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
 		value={activeFilters.brand || ''}
 		onchange={(e) => updateFilter('brand', (e.currentTarget as HTMLSelectElement).value || null)}
 	>
@@ -53,7 +53,7 @@
 
 	<!-- Category filter (placeholder, actual categories in carousel) -->
 	<select
-		class="w-[266px] h-12 px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
+		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
 		disabled
 		aria-label={activeFilters.category ?? 'Мебель'}
 	>
@@ -62,7 +62,7 @@
 
 	<!-- Color filter -->
 	<select
-		class="w-[266px] h-12 px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
+		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
 		value={activeFilters.color || ''}
 		onchange={(e) => updateFilter('color', (e.currentTarget as HTMLSelectElement).value || null)}
 	>
@@ -74,7 +74,7 @@
 
 	<!-- Tags filter -->
 	<select
-		class="w-[266px] h-12 px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
+		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
 		value={activeFilters.tags || ''}
 		onchange={(e) => updateFilter('tags', (e.currentTarget as HTMLSelectElement).value || null)}
 	>
@@ -86,7 +86,7 @@
 
 	<!-- Sort dropdown -->
 	<select
-		class="w-[266px] h-12 px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
+		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
 		value={activeFilters.sort}
 		onchange={(e) => updateFilter('sort', (e.currentTarget as HTMLSelectElement).value)}
 	>
@@ -97,7 +97,7 @@
 
 	<!-- Clear filters button -->
 	<button
-		class="w-[266px] h-12 px-5 bg-stone-50 rounded inline-flex items-center justify-center gap-2.5 hover:bg-stone-100 transition-colors"
+		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded inline-flex items-center justify-center gap-2.5 hover:bg-stone-100 transition-colors"
 		onclick={clearFilters}
 	>
 		<FilterAlt class="w-6 h-6 text-slate-800" />
