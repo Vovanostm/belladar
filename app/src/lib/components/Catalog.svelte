@@ -34,7 +34,7 @@
 	data-testid="catalog"
 >
 	<!-- Header: Каталог (left) + категории (right) -->
-	<div class="flex justify-between items-start mb-8">
+	<div class="flex justify-between items-start mb-[62px]">
 		<h2 class="text-[80px] font-display text-primary-dark leading-[80px]">
 			{title}
 		</h2>
@@ -44,10 +44,10 @@
 	</div>
 
 	<!-- Divider -->
-	<div class="w-full h-px bg-divider mb-8"></div>
+	<div class="w-full h-px bg-divider mb-[62px]"></div>
 
 	<!-- Category grid: 5 per row (desktop), last tile is orange CTA -->
-	<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+	<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-5 gap-y-[100px]">
 		{#each categories as category}
 			<a href="/catalog/{category.slug}" class="flex flex-col gap-4 group">
 				<div class="aspect-square bg-gray-200 rounded overflow-hidden">
