@@ -119,9 +119,12 @@
 							<span>{phone.display}</span>
 						</a>
 					{/each}
-					<p class="text-[rgba(255,255,255,0.5)] text-[12px] font-secondary leading-[15.6px]">
+					<a
+						href={`mailto:${contactData.email}`}
+						class="text-[rgba(255,255,255,0.5)] text-[12px] font-secondary leading-[15.6px] hover:text-white transition-colors"
+					>
 						{contactData.email}
-					</p>
+					</a>
 					<p class="text-[rgba(255,255,255,0.5)] text-[12px] font-secondary leading-[15.6px]">
 						{contactData.address.full}
 					</p>
