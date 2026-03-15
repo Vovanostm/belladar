@@ -53,17 +53,21 @@ export async function getOrderStatus(orderId: string) {
 		ID: orderId
 	})) as unknown as {
 		result: {
-			ID: string;
-			STATUS_ID: string;
-			PRICE: string;
-			DATE_INSERT: string;
+			order: {
+				ID: string;
+				STATUS_ID: string;
+				PRICE: string;
+				DATE_INSERT: string;
+			};
 		};
 	};
 
+	const order = response.result.order;
+
 	return {
-		id: response.result.ID,
-		status: response.result.STATUS_ID,
-		price: parseFloat(response.result.PRICE),
-		dateInsert: response.result.DATE_INSERT
+		id: order.ID,
+		status: order.STATUS_ID,
+		price: parseFloat(order.PRICE),
+		dateInsert: order.DATE_INSERT
 	};
 }

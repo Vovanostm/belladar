@@ -5,7 +5,7 @@ vi.hoisted(() => {
 		process.env.BITRIX24_WEBHOOK_URL || 'https://test.bitrix24.com/rest/1/xxx';
 });
 
-import { createOrder } from './orders';
+import { createOrder, getOrderStatus } from './orders';
 import * as client from './client';
 
 vi.mock('./client');
@@ -31,5 +31,25 @@ describe('Orders service', () => {
 
 		expect(order.id).toBe('789');
 		expect(client.callMethod).toHaveBeenCalledWith('sale.order.add', expect.any(Object));
+	});
+
+	it('gets order status from Bitrix24', async () => {
+		vi.mocked(client.callMethod).mockResolvedValue({
+			result: {
+				order: {
+					ID: '456',
+					STATUS_ID: 'P',
+					PRICE: '599.99',
+					DATE_INSERT: '2026-03-15T11:00:00'
+				}
+			}
+		} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+
+		const status = await getOrderStatus('456');
+
+		expect(status.id).toBe('456');
+		expect(status.status).toBe('P');
+		expect(status.price).toBe(599.99);
+		expect(client.callMethod).toHaveBeenCalledWith('sale.order.get', { ID: '456' });
 	});
 });
