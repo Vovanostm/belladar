@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import FilterAlt from './icons/FilterAlt.svelte';
 
 	interface Props {
@@ -34,7 +35,7 @@
 	};
 
 	const clearFilters = () => {
-		window.location.href = '/catalog';
+		window.location.href = `${base}/catalog`;
 	};
 </script>
 
