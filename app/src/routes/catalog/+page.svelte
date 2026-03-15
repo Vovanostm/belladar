@@ -17,7 +17,7 @@
 <Header />
 
 <main class="min-h-screen bg-white" data-testid="catalog-page">
-	<h1 class="text-4xl font-bold mb-8">{getCategoryBreadcrumb()}</h1>
+	<h1 class="text-4xl font-bold mb-8">Каталог</h1>
 
 	<!-- Breadcrumb (will be positioned in Task 8) -->
 	<nav class="mb-4">
