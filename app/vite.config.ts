@@ -40,7 +40,8 @@ export default defineConfig({
 				test: {
 					name: 'unit',
 					include: ['src/**/*.test.{ts,js}'],
-					environment: 'node'
+					environment: 'node',
+					env: { REDIS_URL: process.env.REDIS_URL ?? 'redis://localhost:6379' }
 				}
 			}
 		]

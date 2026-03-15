@@ -73,7 +73,7 @@ describe('invalidate', () => {
 		await invalidate('products:*');
 
 		expect(mockKeys).toHaveBeenCalledWith('products:*');
-		expect(mockDel).toHaveBeenCalledWith(['products:1', 'products:2']);
+		expect(mockDel).toHaveBeenCalledWith('products:1', 'products:2');
 	});
 
 	it('handles Redis errors gracefully', async () => {

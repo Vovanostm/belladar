@@ -1,6 +1,11 @@
 import Redis from 'ioredis';
 
-const redis = new Redis(process.env.REDIS_URL ?? '', {
+const redisUrl = process.env.REDIS_URL;
+if (!redisUrl) {
+	throw new Error('REDIS_URL environment variable is required');
+}
+
+const redis = new Redis(redisUrl, {
 	maxRetriesPerRequest: 3,
 	retryStrategy(times) {
 		const delay = Math.min(times * 50, 2000);
@@ -42,7 +47,7 @@ export async function invalidate(pattern: string): Promise<void> {
 		if (pattern.endsWith('*')) {
 			const keys = await redis.keys(pattern);
 			if (keys.length > 0) {
-				await redis.del(keys);
+				await redis.del(...keys);
 				console.log(`Deleted ${keys.length} keys matching ${pattern}`);
 			}
 		} else {

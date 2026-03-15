@@ -16,7 +16,7 @@ async function clearCache() {
 
 		const keys = await redis.keys('*');
 		if (keys.length > 0) {
-			await redis.del(keys);
+			await redis.del(...keys);
 			console.log(`✅ Cleared ${keys.length} cache keys`);
 		} else {
 			console.log('ℹ️  Cache is already empty');
