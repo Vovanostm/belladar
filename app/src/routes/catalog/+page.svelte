@@ -1,18 +1,29 @@
 <script lang="ts">
 	import type { PageData } from './$types';
+	import Header from '$lib/components/Header.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import CategoryTile from '$lib/components/CategoryTile.svelte';
 
 	let { data }: { data: PageData } = $props();
 </script>
 
-<div class="min-h-screen bg-white">
+<Header />
+
+<main class="min-h-screen bg-white">
 	<h1 class="text-4xl font-bold mb-8">Каталог</h1>
+
+	<!-- Breadcrumb (will be positioned in Task 8) -->
+	<nav class="mb-4">
+		<a href="/" class="text-sm text-neutral-400 hover:text-slate-800">Главная</a>
+		<span class="text-sm text-neutral-400 mx-2">/</span>
+		<span class="text-sm text-slate-800">Каталог</span>
+	</nav>
 
 	<!-- Category carousel (will be positioned in Task 8) -->
 	<div class="flex gap-2.5 overflow-x-auto mb-8">
 		{#each data.categories as category (category.id)}
-			<CategoryTile {category} active={data.filters.categoryId === category.id} />
+			<CategoryTile {category} active={data.activeFilters.category === category.id} />
 		{/each}
 	</div>
 
@@ -22,4 +33,6 @@
 			<ProductCard {product} />
 		{/each}
 	</div>
-</div>
+</main>
+
+<Footer />
