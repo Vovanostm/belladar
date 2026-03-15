@@ -11,8 +11,16 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test": "playwright test",
-		"test:visual": "playwright test tests/visual/sections tests/visual/pages tests/visual/components",
+		"test:regression": "playwright test --project=regression-desktop --project=regression-mobile",
+		"test:figma-validation": "playwright test --project=figma-validation-desktop --project=figma-validation-mobile",
+		"test:visual": "pnpm run test:regression && pnpm run test:figma-validation",
 		"test:visual:update": "UPDATE_SNAPSHOTS=1 playwright test tests/visual/sections tests/visual/pages tests/visual/components",
+		"verify:components": "node scripts/verify-all-components.mjs",
+		"test:components": "playwright test tests/visual-regression/components --project=components-desktop",
+		"test:pixel-perfect": "playwright test tests/visual-regression/figma-pixel-perfect.spec.ts",
+		"test:pixel-perfect:update": "playwright test tests/visual-regression/figma-pixel-perfect.spec.ts --update-snapshots",
+		"correction-loop": "node scripts/component-correction-loop.mjs",
+		"orchestrate:components": "node scripts/orchestrate-component-validation.mjs",
 		"test:report": "playwright show-report playwright-report",
 		"test:extract": "playwright test extract-screenshots --project=mobile --project=desktop",
 		"figma:download": "node scripts/download-figma-fixtures.mjs",
@@ -21,8 +29,23 @@
 		"figma:replace": "node scripts/replace-fixtures-from-figma-exports.mjs",
 		"figma:resize-fixtures": "node scripts/resize-fixtures.mjs",
 		"figma:sync": "node scripts/download-figma-fixtures.mjs && node scripts/replace-fixtures-from-figma-exports.mjs",
+		"figma:sync-sections": "node scripts/download-figma-sections.mjs",
+		"figma:fresh-baselines": "node scripts/download-figma-fresh-baselines.mjs",
+		"figma:generate-baselines": "node scripts/generate-figma-baselines.mjs",
+		"figma:analyze-tree": "node scripts/analyze-figma-tree.mjs",
+		"figma:component-screenshots": "node scripts/generate-component-screenshots.mjs",
+		"figma:map-components": "node scripts/map-components.mjs",
+		"figma:generate-component-tests": "node scripts/generate-component-tests.mjs",
 		"storybook": "storybook dev -p 6006",
-		"build-storybook": "storybook build"
+		"build-storybook": "storybook build",
+		"test:storybook": "playwright test -c playwright-storybook.config.ts",
+		"test:storybook:update": "playwright test -c playwright-storybook.config.ts --update-snapshots",
+		"figma:resize-to-implementation-height": "node scripts/resize-figma-baselines-to-implementation-height.mjs",
+		"figma:analyze-html-export": "node scripts/analyze-figma-html-export.mjs ../index.html",
+		"visual:validate-html-export": "node scripts/visual-validator-html-export.mjs",
+		"asset-pipeline": "node scripts/asset-pipeline.mjs ../index.html",
+		"asset-pipeline:dry-run": "node scripts/asset-pipeline.mjs ../index.html --dry-run",
+		"audit:pixel-responsive": "node scripts/run-pixel-responsive-audit.mjs"
 	},
 	"devDependencies": {
 		"@chromatic-com/storybook": "^5.0.1",
@@ -38,6 +61,7 @@
 		"@sveltejs/vite-plugin-svelte": "^6.2.4",
 		"@tailwindcss/postcss": "^4.2.1",
 		"@tailwindcss/typography": "^0.5.19",
+		"@types/ioredis": "^5.0.0",
 		"@types/node": "^25.4.0",
 		"@typescript-eslint/eslint-plugin": "^8.57.0",
 		"@typescript-eslint/parser": "^8.57.0",
@@ -47,6 +71,7 @@
 		"eslint-plugin-svelte": "^3.15.2",
 		"globals": "^17.4.0",
 		"husky": "^9.1.7",
+		"jsdom": "^28.1.0",
 		"lint-staged": "^16.3.3",
 		"pixelmatch": "^7.1.0",
 		"playwright": "^1.58.2",
@@ -77,5 +102,12 @@
 		"onlyBuiltDependencies": [
 			"esbuild"
 		]
+	},
+	"dependencies": {
+		"@bitrix24/b24jssdk": "^1.0.4",
+		"@fontsource/inter": "^5.2.8",
+		"@fontsource/onest": "^5.2.11",
+		"@fontsource/zen-antique": "^5.2.8",
+		"ioredis": "^5.10.0"
 	}
 }
