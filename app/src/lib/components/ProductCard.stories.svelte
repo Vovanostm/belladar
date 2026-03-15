@@ -3,11 +3,14 @@
 	import type { Product } from '$lib/types/product';
 	import ProductCard from './ProductCard.svelte';
 
+	const placeholderSvg =
+		'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="335" height="335"%3E%3Crect fill="%23e4e4e7" width="335" height="335"/%3E%3C/svg%3E';
+
 	const defaultProduct: Product = {
 		id: '101',
 		name: 'Кресло фабрика Vittorio Grifoni',
 		price: 40_000,
-		image: '/images/product-chair-vittorio.jpg',
+		image: placeholderSvg,
 		categoryId: '11',
 		active: true,
 		slug: 'kreslo-fabrika-vittorio-grifoni',
@@ -19,7 +22,7 @@
 		id: '2061',
 		name: 'Подсвечник Vittorio Grifoni',
 		price: 20_000,
-		image: '/images/product-candle-deer.jpg',
+		image: placeholderSvg,
 		slug: 'podsvechnik-vittorio-grifoni',
 		article: 'арт.2061'
 	};
