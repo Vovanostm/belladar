@@ -23,11 +23,13 @@
 		{#if data.brand.logo}
 			<img src={data.brand.logo} alt={data.brand.name} class="w-[200px] h-[120px] object-contain" />
 		{/if}
-		<h1 class="text-slate-800 text-5xl font-normal font-['Zen_Antique'] leading-[50px] mt-6">
+		<h1 class="text-orange-500 text-xl font-normal font-['Zen_Antique'] leading-[24px] mt-6">
 			{data.brand.name}
 		</h1>
+		<div class="w-24 h-0.5 bg-orange-500 mt-4"></div>
+
 		{#if data.brand.description}
-			<p class="text-slate-800 text-base font-normal font-['Inter'] leading-6 mt-4 max-w-[600px]">
+			<p class="text-slate-800 text-base font-normal font-['Onest'] leading-6 mt-4 max-w-[600px]">
 				{data.brand.description}
 			</p>
 		{/if}
@@ -53,7 +55,7 @@
 		<h2 class="text-slate-800 text-2xl font-normal font-['Zen_Antique'] mb-6">
 			Товары бренда ({data.products.length})
 		</h2>
-		<div class="flex flex-wrap gap-5">
+		<div class="grid grid-cols-4 gap-5 w-[1400px]">
 			{#each data.products as product (product.id)}
 				<ProductCard {product} />
 			{/each}
