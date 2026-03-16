@@ -66,7 +66,7 @@ export async function getProducts(params: {
 		cacheKey,
 		async () => {
 			const start = (page - 1) * limit;
-			const filter: Record<string, string> = { ACTIVE: 'Y' };
+			const filter: Record<string, string | number> = { iblockId: 14, ACTIVE: 'Y' };
 			if (categoryId) filter.SECTION_ID = categoryId;
 			if (brand) filter.PROPERTY_BRAND = brand;
 			if (color) filter.PROPERTY_COLOR = color;
@@ -74,6 +74,8 @@ export async function getProducts(params: {
 
 			const response = (await callMethod('catalog.product.list', {
 				select: [
+					'id',
+					'iblockId',
 					'ID',
 					'NAME',
 					'PRICE',
@@ -126,12 +128,27 @@ export async function getCategories(): Promise<Category[]> {
 	return getCached(
 		cacheKey,
 		async () => {
+			interface SectionListItem {
+				id?: string;
+				name?: string;
+				iblockSectionId?: string | number | null;
+				active?: string;
+			}
 			const response = (await callMethod('catalog.section.list', {
-				select: ['ID', 'NAME', 'IBLOCK_SECTION_ID', 'ACTIVE'],
-				filter: { ACTIVE: 'Y' }
-			})) as unknown as BitrixApiResponse<BitrixSection[]>;
+				select: ['id', 'name', 'iblockSectionId', 'active', 'iblockId'],
+				filter: { iblockId: 14, active: 'Y' }
+			})) as unknown as { result?: { sections?: SectionListItem[] } };
 
-			return response.result.map(transformCategory);
+			const sections = response.result?.sections || [];
+			return sections.map((section: SectionListItem) =>
+				transformCategory({
+					ID: String(section.id ?? ''),
+					NAME: section.name ?? '',
+					IBLOCK_SECTION_ID:
+						section.iblockSectionId != null ? String(section.iblockSectionId) : null,
+					ACTIVE: (section.active ?? 'Y') as 'Y' | 'N'
+				})
+			);
 		},
 		CACHE_TTL.CATEGORIES
 	);

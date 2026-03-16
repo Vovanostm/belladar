@@ -374,4 +374,19 @@ Task(generalPurpose, "Extract Figma tokens")
 ### Use user-context7 MCP
 - `get-docs` (latest Svelte, SvelteKit, Tailwind)
 
+### Use Memory MCP
+- `create_entities` (store user info, preferences)
+- `create_relations` (connect entities)
+- `add_observations` (add facts to entities)
+- `read_graph` (retrieve stored knowledge)
+- `search_nodes` (search knowledge graph)
+- Storage: `.cursor/memory.json`
+
+### Use Think Tool MCP
+- `think` (structured reasoning scratchpad)
+- `get_thoughts` (retrieve recorded thoughts)
+- `clear_thoughts` (reset thinking process)
+- `get_thought_stats` (analyze patterns)
+- Use before complex decisions, multi-step tasks, policy checks
+
 **Priority**: Codebase patterns > user-context7 > WebSearch > Assumptions

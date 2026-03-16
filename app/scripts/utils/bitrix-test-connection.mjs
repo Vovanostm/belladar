@@ -16,14 +16,16 @@ async function testConnection() {
 		console.log('Webhook URL:', webhookUrl.substring(0, 40) + '...');
 
 		const response = await sdk.callMethod('catalog.product.list', {
+			filter: { iblockId: 14 },
+			select: ['id', 'name', 'iblockId'],
 			start: 0,
 			limit: 1
 		});
 
 		console.log('✅ Connection successful!');
-		console.log('Products found:', response.total || 0);
-		if (response.result?.[0]) {
-			console.log('Sample product:', response.result[0].NAME);
+		console.log('Products found:', response.result?.products?.length || 0);
+		if (response.result?.products?.[0]) {
+			console.log('Sample product:', response.result.products[0].name);
 		}
 	} catch (error) {
 		console.error('❌ Connection failed:', error.message);
