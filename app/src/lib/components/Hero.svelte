@@ -25,9 +25,9 @@
 	}
 </script>
 
-<CanvasSection height={805} bgColor="bg-black">
+<CanvasSection class="h-[var(--hero-height-mobile)] lg:h-[var(--hero-height)]">
 	<section data-testid="hero" class="relative w-full h-full overflow-hidden">
-		<!-- Background image with overlay (HTML: linear-gradient 0deg rgba(0,0,0,0.20)) -->
+		<!-- Background image with overlay -->
 		<div class="absolute inset-0">
 			<img
 				src={backgroundImage}
@@ -36,49 +36,101 @@
 				loading="eager"
 				fetchpriority="high"
 			/>
-			<div
-				class="absolute inset-0"
-				style="background: linear-gradient(0deg, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.20) 100%);"
-				aria-hidden="true"
-			></div>
+			<div class="absolute inset-0 bg-black/20" aria-hidden="true"></div>
 		</div>
 
-		<!-- Promo banner (HTML: .header left 137px, top 514px, h 44px, padding 20px, gap 20px, rounded 50px, outline 1px rgba(255,255,255,0.2), f0_span: 12px Inter line-height 12px) -->
-		{#if promoVisible}
-			<div
-				class="absolute left-[137px] top-[514px] h-11 px-5 overflow-hidden rounded-[50px] inline-flex justify-center items-center gap-5 z-10"
-				style="outline: 1px rgba(255, 255, 255, 0.20) solid; outline-offset: -1px;"
-			>
-				<span
-					class="text-white text-[12px] font-[Inter] font-normal leading-none tracking-[-0.24px] text-right"
-					>{promoText}</span
+		<!-- Content: Mobile centered, Desktop right-aligned -->
+		<div
+			class="
+      absolute
+      inset-x-5 bottom-20
+      lg:inset-x-0 lg:right-20 lg:left-auto lg:bottom-[200px]
+      flex flex-col
+      items-center lg:items-end
+      gap-4 lg:gap-8
+      z-10
+      max-w-[335px] lg:max-w-[635px]
+      mx-auto lg:mx-0
+    "
+		>
+			<!-- Promo banner -->
+			{#if promoVisible}
+				<div
+					class="
+          w-full lg:w-auto
+          h-11 px-5
+          rounded-[50px]
+          inline-flex items-center justify-between lg:justify-center
+          gap-3 lg:gap-5
+          border border-white/20
+        "
 				>
-				<button
-					type="button"
-					onclick={dismissPromo}
-					class="w-6 h-6 flex items-center justify-center bg-transparent border-none cursor-pointer hover:opacity-80 transition-opacity shrink-0"
-					aria-label="Закрыть"
-				>
-					<Close class="w-6 h-6 text-white" />
-				</button>
-			</div>
-		{/if}
+					<span
+						class="
+            text-white
+            text-xs lg:text-sm
+            font-[Inter]
+            leading-none
+            tracking-tight
+            text-center lg:text-right
+            flex-1 lg:flex-none
+          "
+					>
+						{promoText}
+					</span>
+					<button
+						type="button"
+						onclick={dismissPromo}
+						class="
+              w-6 h-6
+              flex items-center justify-center
+              bg-transparent border-none cursor-pointer
+              hover:opacity-80 transition-opacity
+              shrink-0
+            "
+						aria-label="Закрыть"
+					>
+						<Close class="w-6 h-6 text-white" />
+					</button>
+				</div>
+			{/if}
 
-		<!-- Subtitle (HTML: .text--_21 left 137px top 580px, .fspan_39: 40px Inter line-height 40px) -->
-		<div class="absolute left-[137px] top-[580px] w-[635px] z-10">
+			<!-- Subtitle: Fluid typography -->
 			<p
-				class="text-white text-[40px] font-[Inter] font-normal leading-none tracking-[-1.2px] text-right"
+				class="
+        text-white
+        text-center lg:text-right
+        text-[clamp(20px,5vw,40px)] lg:text-[40px]
+        font-[Inter]
+        font-normal
+        leading-tight
+        tracking-[-1.2px]
+        w-full
+      "
 			>
 				{subtitle}
 			</p>
-		</div>
 
-		<!-- CTAs (HTML: .frame-1079 left 138px top 642px gap 34px, .fspan_40/41: 16.64px Onest line-height 18.31px) -->
-		<div
-			class="absolute left-[138px] top-[642px] inline-flex justify-start items-center gap-[34px] z-10"
-		>
-			<LinkWithArrow text="Перейти в каталог" href="/catalog" />
-			<LinkWithArrow text="Заказать дизайн" href="/design-order" />
+			<!-- CTAs: Stack mobile, Row desktop -->
+			<div
+				class="
+        flex flex-col lg:flex-row
+        items-stretch lg:items-center
+        gap-3 lg:gap-[34px]
+        w-full lg:w-auto
+      "
+			>
+				<LinkWithArrow
+					text="Перейти в каталог"
+					href="/catalog"
+					class="justify-center lg:justify-start"
+				/>
+				<LinkWithArrow
+					text="Заказать дизайн"
+					href="/design-order"
+					class="justify-center lg:justify-start"
+				/>
+			</div>
 		</div>
 	</section>
 </CanvasSection>
