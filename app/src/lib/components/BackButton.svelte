@@ -16,7 +16,8 @@
 >
 	<a
 		{href}
-		class="inline-flex items-center gap-2.5 px-5 py-4 bg-[#d9812b] text-white text-[16px] font-normal font-['Onest'] leading-[20px] hover:bg-[#c77424] transition-colors"
+		class="inline-flex items-center gap-2.5 px-5 py-4 bg-[#d9812b] text-white hover:bg-[#c77424] transition-colors"
+		style="font-size: 16px; font-family: Onest; font-weight: 400; line-height: 20px;"
 		data-layer="back-button"
 		data-testid="back-button"
 	>

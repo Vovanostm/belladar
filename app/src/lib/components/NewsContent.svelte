@@ -20,21 +20,24 @@
 	data-testid="news-content"
 >
 	<p
-		class="text-sm font-normal font-['Inter'] text-[#1c1c1c] mb-[27px]"
+		class="mb-[27px]"
+		style="font-size: 14px; font-family: Inter; font-weight: 400; color: #1c1c1c; line-height: 16px;"
 		data-layer="date"
 	>
 		{formatDate(date)}
 	</p>
 
 	<h1
-		class="text-[36px] font-normal font-['Zen_Antique'] leading-[40px] text-[#1c1c1c] mb-[123px]"
+		class="mb-[123px]"
+		style="font-size: 36px; font-family: 'Zen Antique'; font-weight: 400; color: #1c1c1c; line-height: 40px;"
 		data-layer="title"
 	>
 		{title}
 	</h1>
 
 	<div
-		class="text-[14px] font-normal font-['Inter'] leading-[20px] text-[#1c1c1c] whitespace-pre-line"
+		class="whitespace-pre-line"
+		style="font-size: 14px; font-family: Inter; font-weight: 400; color: #1c1c1c; line-height: 20px;"
 		data-layer="body"
 	>
 		{content}

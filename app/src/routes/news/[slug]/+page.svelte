@@ -30,7 +30,8 @@
 			data-testid="popular-products"
 		>
 			<h2
-				class="text-[48px] font-normal font-['Zen_Antique'] leading-[50px] text-[#1c1c1c] mb-[86px]"
+				class="mb-[86px]"
+				style="font-size: 48px; font-family: 'Zen Antique'; font-weight: 400; color: #1c1c1c; line-height: 50px;"
 				data-layer="section-title"
 			>
 				Популярные товары
