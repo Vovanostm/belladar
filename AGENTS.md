@@ -193,7 +193,6 @@ Process one Figma node completely:
 ### Assets
 28 assets in `app/static/images/` (~134MB)
 - Organized: hero/, about/, portfolio/, products/, blog/, icons/
-- Manifest: `ASSET_MANIFEST.md`
 - Re-download: `node scripts/download-figma-all-assets.mjs`
 - ⚠️ Compress to 2-3MB before production
 
