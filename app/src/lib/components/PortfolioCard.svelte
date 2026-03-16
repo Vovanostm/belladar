@@ -18,7 +18,7 @@
 	<img
 		src={imageSrc}
 		alt={title}
-		class="w-full max-w-[690px] h-[400px] object-cover bg-[var(--color-image-placeholder)]"
+		class="w-full h-auto aspect-[690/400] object-cover bg-[var(--color-image-placeholder)]"
 		loading="lazy"
 		fetchpriority="low"
 	/>
@@ -26,7 +26,9 @@
 		<h3 class="text-primary-dark text-xl font-secondary font-normal leading-8">
 			{title}
 		</h3>
-		<p class="text-primary-dark text-base font-secondary font-normal leading-[22.40px] self-stretch">
+		<p
+			class="text-primary-dark text-base font-secondary font-normal leading-[22.40px] self-stretch"
+		>
 			{description}
 		</p>
 		{#if link}

@@ -39,7 +39,7 @@
 		<!-- Section headings: Figma 1:648 title right, 1:649 label left -->
 		<div class="mb-12 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
 			<p
-				class="text-[32px] font-[Inter] font-normal leading-[1] text-[var(--color-mid-gray)]"
+				class="text-base lg:text-[32px] font-[Inter] font-normal leading-[1] text-[var(--color-mid-gray)]"
 			>
 				портфолио
 			</p>
@@ -54,7 +54,7 @@
 		<div class="flex flex-col">
 			<!-- Divider above first card: Figma 1:665, 24px gap -->
 			<div class="h-px w-full border-b border-[var(--color-divider)] mb-6" aria-hidden="true"></div>
-			
+
 			{#each portfolioItems as item, idx (item.title)}
 				<!-- Horizontal divider: Figma 1:665-1:668, 24px gap -->
 				{#if idx > 0}
@@ -62,7 +62,12 @@
 				{/if}
 
 				<!-- Project row: Figma absolute positioning - Card 3 text is 506px! -->
-				<div class="relative grid grid-cols-1 gap-6 items-start py-6 first:pt-0" class:xl:grid-cols-[690px_458px]={idx !== 2} class:xl:grid-cols-[690px_506px]={idx === 2} class:xl:gap-[30px]={true}>
+				<div
+					class="relative grid grid-cols-1 gap-6 items-start py-6 first:pt-0"
+					class:xl:grid-cols-[690px_458px]={idx !== 2}
+					class:xl:grid-cols-[690px_506px]={idx === 2}
+					class:xl:gap-[30px]={true}
+				>
 					<!-- Column 1: Image - Figma 1:662, 1:663, 1:664 -->
 					<img
 						src={item.imageSrc}
@@ -74,16 +79,18 @@
 					<!-- Column 2: Text block with arrow - Figma 1:650, 1:653, 1:656 -->
 					<div class="relative flex flex-col gap-6">
 						<!-- Title: Figma 1:651 (447px), 1:654 (500px), 1:657 (471px→473px for rendering) - 32px Inter, leading-none -->
-						<h3 
-							class="text-[32px] font-[Inter] font-normal leading-[1] text-[var(--color-primary-dark)]"
-							class:w-[447px]={idx === 0}
-							class:w-[500px]={idx === 1}
-							class:w-[473px]={idx === 2}
+						<h3
+							class="text-xl lg:text-[32px] font-[Inter] font-normal leading-[1] text-[var(--color-primary-dark)] w-full"
+							class:xl:w-[447px]={idx === 0}
+							class:xl:w-[500px]={idx === 1}
+							class:xl:w-[473px]={idx === 2}
 						>
 							{item.title}
 						</h3>
 						<!-- Description: Figma 1:652, 1:655, 1:658 - 16px, tracking -0.48px, leading 1.4 -->
-						<p class="text-[16px] font-[Inter] font-normal leading-[1.4] tracking-[-0.48px] text-[var(--color-primary-dark)]">
+						<p
+							class="text-[16px] font-[Inter] font-normal leading-[1.4] tracking-[-0.48px] text-[var(--color-primary-dark)]"
+						>
 							{item.description}
 						</p>
 						<!-- CTA text: Figma 1:659-1:661 - 20px, x=721px (left-aligned in text column) -->
@@ -95,7 +102,7 @@
 								Посмотреть проект
 							</a>
 						{/if}
-						
+
 						<!-- Arrow icon: Figma 1:669, 1:672, 1:675 - diagonal arrow (↗) 60×60px -->
 						{#if item.link}
 							<a
@@ -109,15 +116,27 @@
 									fill="none"
 									xmlns="http://www.w3.org/2000/svg"
 								>
-									<path d="M1 1L61.1667 61.1667" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-									<path d="M61.1667 1V61.1667H1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+									<path
+										d="M1 1L61.1667 61.1667"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+									<path
+										d="M61.1667 1V61.1667H1"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
 								</svg>
 							</a>
 						{/if}
 					</div>
 				</div>
 			{/each}
-			
+
 			<!-- Divider below last card: Figma 1:668 at y=1437 -->
 			<div class="h-px w-full border-b border-[var(--color-divider)] mt-6" aria-hidden="true"></div>
 		</div>

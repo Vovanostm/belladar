@@ -26,19 +26,20 @@
 		{ name: 'Прочее', slug: 'prochee', imageSrc: '/images/catalog/product-5.png' }
 	];
 
-	let { title = 'Каталог', subtitle = 'категории', categories = defaultCategories }: Props = $props();
+	let {
+		title = 'Каталог',
+		subtitle = 'категории',
+		categories = defaultCategories
+	}: Props = $props();
 </script>
 
-<section
-	class="w-full max-w-[1451px] mx-auto pl-[30px] pr-[30px] py-5"
-	data-testid="catalog"
->
+<section class="w-full max-w-[1451px] mx-auto px-5 lg:px-[30px] py-5" data-testid="catalog">
 	<!-- Header: Каталог (left) + категории (right) -->
-	<div class="flex justify-between items-start mb-8">
-		<h2 class="text-[80px] font-display text-primary-dark leading-[80px]">
+	<div class="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-2 mb-8">
+		<h2 class="text-[clamp(40px,10vw,80px)] font-display text-primary-dark leading-tight">
 			{title}
 		</h2>
-		<p class="text-mid-gray text-[32px] font-secondary font-normal leading-8">
+		<p class="text-mid-gray text-base lg:text-[32px] font-secondary font-normal leading-tight">
 			{subtitle}
 		</p>
 	</div>
@@ -58,10 +59,10 @@
 						loading="lazy"
 					/>
 				</div>
-				<span class="text-[#d3d3d3] text-[32px] font-secondary">{category.name}</span>
+				<span class="text-[#d3d3d3] text-base lg:text-[32px] font-secondary">{category.name}</span>
 			</a>
 		{/each}
-		
+
 		<!-- Orange CTA tile (10th position) - Figma #ff7e2a -->
 		<a
 			href="/catalog"

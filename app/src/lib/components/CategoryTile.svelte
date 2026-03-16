@@ -11,7 +11,7 @@
 
 <a
 	href="/catalog?category={category.id}"
-	class="w-[266px] h-[100px] rounded flex items-center justify-center transition-all shrink-0"
+	class="w-full h-[100px] rounded flex items-center justify-center transition-all"
 	class:bg-stone-50={!active}
 	class:bg-neutral-800={active}
 >

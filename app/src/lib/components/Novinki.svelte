@@ -35,20 +35,20 @@
 
 <!-- Figma Frame 1099: 1400×812px, max-w 1400px, NO padding (positioned at page left:20px in Figma) -->
 <section
-	class="py-[var(--section-padding-y-fluid)] w-[1400px] max-w-full mx-auto"
+	class="py-[var(--section-padding-y-fluid)] px-5 w-full max-w-[1400px] mx-auto"
 	data-testid="novinki"
 >
 	<!-- Header: Figma 1:718–720 — brand left, title right, gap 20px between cards row -->
 	<div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-6">
 		<a
 			href="/brand/vittorio-grifoni"
-			class="flex items-end gap-5 text-mid-gray text-[32px] font-secondary font-normal leading-[32px] hover:text-primary transition-colors"
+			class="flex items-end gap-5 text-mid-gray text-base lg:text-[32px] font-secondary font-normal leading-tight hover:text-primary transition-colors"
 		>
 			<span>Мебель VITTORIO GRIFONI</span>
 			<ArrowUpRight class="w-[26px] h-[26px] shrink-0" />
 		</a>
 		<h2
-			class="font-display text-primary-dark text-[80px] font-normal leading-[80px] tracking-[-1.6px]"
+			class="font-display text-primary-dark text-[clamp(40px,10vw,80px)] font-normal leading-tight tracking-[-1.6px]"
 		>
 			Новинки
 		</h2>

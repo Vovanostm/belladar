@@ -16,7 +16,7 @@
 		<div class="flex flex-col gap-10 w-full lg:w-[572px] lg:max-w-[572px]" data-layer="Frame 1068">
 			<!-- Контакты: fspan_18 - Zen Antique 80px, #191E39, line-height 80px -->
 			<h2
-				class="font-display text-[#191E39] text-[80px] font-normal leading-[80px] tracking-[-1.6px]"
+				class="font-display text-[#191E39] text-[clamp(40px,10vw,80px)] font-normal leading-tight tracking-[-1.6px]"
 				data-layer="Контакты"
 			>
 				Контакты
@@ -25,7 +25,7 @@
 			<!-- Frame 1067: 269px, flex column, gap 20px -->
 			<div class="flex flex-col gap-5 w-full max-w-[269px]" data-layer="Frame 1067">
 				<!-- BELLEDAR: belledar_span - Inter 32px, #D3D3D3 -->
-				<p class="font-secondary text-[#D3D3D3] text-[32px] font-normal leading-[32px]">
+				<p class="font-secondary text-[#D3D3D3] text-base lg:text-[32px] font-normal leading-tight">
 					{contactData.company}
 				</p>
 				<!-- Москва: f3_span_01 - Inter 16px 600, #191E39, line-height 17.60px -->
