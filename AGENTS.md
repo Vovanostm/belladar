@@ -12,6 +12,7 @@ SvelteKit 2, Svelte 5 Runes, TypeScript 5.7, Tailwind v4, Vite 7
 3. Svelte 5 Runes: `$state()`, `$props()`, `$derived()`, `$effect()`
 4. Tailwind v4: `@import "tailwindcss";` with `@tailwindcss/postcss`
 5. TypeScript strict mode, all `.svelte` files use `<script lang="ts">`
+6. Repository must always be clean: commit useful changes, delete garbage immediately
 
 ## Bitrix24 Mock Server
 
