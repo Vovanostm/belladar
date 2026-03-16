@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
@@ -24,7 +25,9 @@ export default defineConfig({
 		{
 			name: 'integration',
 			testDir: './tests/integration',
-			use: { baseURL: 'http://localhost:5674' }
+			use: {
+				baseURL: `http://localhost:${process.env.PORT || 5674}`
+			}
 		},
 		// Legacy projects for backward compatibility
 		{
@@ -117,9 +120,13 @@ export default defineConfig({
 		}
 	],
 	webServer: {
-		command: 'pnpm run dev',
-		url: 'http://localhost:5674',
-		reuseExistingServer: !process.env.CI,
-		timeout: 120000
+		command: process.env.PORT ? `pnpm exec vite dev --port ${process.env.PORT}` : 'pnpm run dev',
+		url: `http://localhost:${process.env.PORT || 5674}`,
+		reuseExistingServer: !process.env.INTEGRATION_TEST,
+		timeout: 120000,
+		env: {
+			...process.env,
+			...(process.env.INTEGRATION_TEST ? { BITRIX24_MODE: 'mock' } : {})
+		}
 	}
 });

@@ -30,10 +30,10 @@ const createProduct = (
 	PROPERTY_COLOR: color,
 	PROPERTY_TAGS: tags,
 	PROPERTY_SPECS: {
-		'Ширина': '800 мм',
-		'Глубина': '600 мм',
-		'Высота': '750 мм',
-		'Материал': 'Массив дуба'
+		Ширина: '800 мм',
+		Глубина: '600 мм',
+		Высота: '750 мм',
+		Материал: 'Массив дуба'
 	},
 	PROPERTY_COLORS: [
 		{ name: 'Американский орех', value: '#654321' },
@@ -113,6 +113,14 @@ export const mockProducts: BitrixProduct[] = [
 	createProduct('113', 'Кресло директора кожаное', '45000', '11', 'chair-13', 'Vittorio Grifoni'),
 	createProduct('114', 'Стул с мягкой спинкой серый', '9800', '11', 'chair-14', 'H&M Home'),
 	createProduct('115', 'Табурет деревянный круглый', '2500', '11', 'chair-15', 'Generic'),
+	createProduct(
+		'123',
+		'Тестовый товар для интеграционных тестов',
+		'9999',
+		'11',
+		'chair-01',
+		'IKEA'
+	),
 
 	// Tables (SECTION_ID: 12) - 12 items
 	createProduct('201', 'Обеденный стол из дуба', '45000', '12', 'table-01', 'Vittorio Grifoni'),
