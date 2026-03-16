@@ -38,6 +38,21 @@ echo "BITRIX24_WEBHOOK_URL=https://company.bitrix24.com/rest/1/xxx/" >> app/.env
 
 **Implementation**: [`app/src/lib/server/bitrix24/client.ts`](app/src/lib/server/bitrix24/client.ts) lines 60-62
 
+## Redis Cache
+
+**Required for**: Production, integration tests
+**Optional for**: Development (has fallback)
+
+**Installation**:
+```bash
+brew install redis
+brew services start redis
+```
+
+**Configuration**: Set `REDIS_URL=redis://localhost:6379` in `app/.env`
+
+**Fallback**: If Redis unavailable, app calls Bitrix24 API directly without caching.
+
 ## File Structure
 ```
 app/src/
