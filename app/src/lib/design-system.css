@@ -175,6 +175,7 @@
 
 	/* Hero */
 	--hero-height: 805px;
+	--hero-height-mobile: 600px;
 	--hero-content-padding-x-desktop: 138px;
 	--dim-hero-h: 805px;
 	--padding-hero-content-x: 138px;
