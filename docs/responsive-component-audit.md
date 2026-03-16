@@ -22,7 +22,7 @@
 
 | Component | Status | Mobile Layout | Desktop Layout | Effort |
 |-----------|--------|---------------|----------------|--------|
-| ProductCard.svelte | ❌ | Fixed w-[335px] (line 16) | Fixed w-[335px] | 2h |
+| ProductCard.svelte | ❌ | Fixed w-[335px], size-[335px] image, static text sizes | Need w-full, aspect-square, clamp() | 2h |
 | Catalog.svelte | ✅ | grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 | Already responsive | 0h |
 | AboutUs.svelte | ❌ | Absolute positioning throughout | Absolute positioning | 3h |
 | Portfolio.svelte | ✅ | md:flex-row, xl:grid-cols | Already responsive | 0h |
