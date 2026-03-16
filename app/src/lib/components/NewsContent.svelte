@@ -14,8 +14,8 @@
 </script>
 
 <article
-	class="w-[1166px] mx-auto"
-	style="padding-left: 116px;"
+	class="w-[1166px] relative"
+	style="margin-left: 136px; margin-top: 70px;"
 	data-layer="article-content"
 	data-testid="news-content"
 >
@@ -27,14 +27,14 @@
 	</p>
 
 	<h1
-		class="text-4xl font-normal font-['Zen_Antique'] leading-10 text-[#1c1c1c] mb-[123px]"
+		class="text-[36px] font-normal font-['Zen_Antique'] leading-[40px] text-[#1c1c1c] mb-[123px]"
 		data-layer="title"
 	>
 		{title}
 	</h1>
 
 	<div
-		class="text-sm font-normal font-['Inter'] leading-5 text-[#1c1c1c] whitespace-pre-line"
+		class="text-[14px] font-normal font-['Inter'] leading-[20px] text-[#1c1c1c] whitespace-pre-line"
 		data-layer="body"
 	>
 		{content}

@@ -24,23 +24,23 @@
 		<BackButton />
 
 		<section
-			class="px-5 mt-[176px] mb-[175px]"
+			class="relative"
+			style="margin-left: 20px; margin-top: 176px; margin-bottom: 175px;"
 			data-layer="popular-products"
 			data-testid="popular-products"
 		>
 			<h2
-				class="text-5xl font-normal font-['Zen_Antique'] leading-[50px] text-[#1c1c1c] mb-[86px]"
+				class="text-[48px] font-normal font-['Zen_Antique'] leading-[50px] text-[#1c1c1c] mb-[86px]"
 				data-layer="section-title"
 			>
 				Популярные товары
 			</h2>
 
-			<div
-				class="grid grid-cols-4 gap-5"
-				data-layer="products-grid"
-			>
+			<div class="flex gap-5" data-layer="products-grid">
 				{#each data.popularProducts as product}
-					<ProductCard {product} />
+					<div class="w-[335px]">
+						<ProductCard {product} />
+					</div>
 				{/each}
 			</div>
 		</section>
