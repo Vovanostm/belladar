@@ -69,3 +69,4 @@ export { sdk };
 export const isMockMode = MODE === 'mock';
 
 export { getBrands, getBrandBySlug, getProductsByBrand } from './brands';
+export { getBlogPosts, getBlogPostBySlug } from './blog';
