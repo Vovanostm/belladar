@@ -13,6 +13,12 @@ brew services start redis
 redis-cli ping  # Should return PONG
 ```
 
+## Cache Management
+
+```bash
+cd app && node scripts/utils/cache-clear.mjs
+```
+
 ## Configuration
 
 Add to `app/.env`:

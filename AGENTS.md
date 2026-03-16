@@ -43,13 +43,11 @@ echo "BITRIX24_WEBHOOK_URL=https://company.bitrix24.com/rest/1/xxx/" >> app/.env
 **Required for**: Production, integration tests
 **Optional for**: Development (has fallback)
 
-**Installation**:
-```bash
-brew install redis
-brew services start redis
-```
+**Installation**: See [docs/setup/redis-installation.md](docs/setup/redis-installation.md)
 
 **Configuration**: Set `REDIS_URL=redis://localhost:6379` in `app/.env`
+
+**Implementation**: [`app/src/lib/server/cache/redis.ts`](app/src/lib/server/cache/redis.ts)
 
 **Fallback**: If Redis unavailable, app calls Bitrix24 API directly without caching.
 
@@ -366,8 +364,8 @@ Task(generalPurpose, "Extract Figma tokens")
 - [app/src/lib/components/AGENTS.md](app/src/lib/components/AGENTS.md) - Component patterns
 
 ### Agents
-- [.cursor/agents/](. cursor/agents/) - Agent definitions (figma-analyzer, component-builder, etc.)
-- [.cursor/commands/](. cursor/commands/) - Custom commands (orchestrate-figma, rebuild-from-export)
+- [.cursor/agents/](.cursor/agents/) - Agent definitions (figma-analyzer, component-builder, etc.)
+- [.cursor/commands/](.cursor/commands/) - Custom commands (orchestrate-figma, rebuild-from-export)
 
 ### Docs
 - [Svelte 5 Migration](https://svelte.dev/docs/svelte/v5-migration-guide)
