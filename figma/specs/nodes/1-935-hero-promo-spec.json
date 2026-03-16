@@ -1,0 +1,62 @@
+{
+  "nodeId": "1:935",
+  "name": "header (Hero Promo Bar)",
+  "type": "frame",
+  "parent": "1:921 (Frame 1044 - Hero)",
+  "position": {
+    "x": 137,
+    "y": 514,
+    "note": "514px from top of hero frame (805px tall)"
+  },
+  "dimensions": {
+    "width": 497,
+    "height": 44
+  },
+  "layout": {
+    "display": "flex",
+    "gap": 20,
+    "alignItems": "center",
+    "justifyContent": "center",
+    "padding": {
+      "horizontal": 21,
+      "vertical": 1
+    }
+  },
+  "styling": {
+    "border": "1px solid rgba(255,255,255,0.2)",
+    "borderRadius": "50px",
+    "overflow": "clip"
+  },
+  "content": {
+    "text": "Зарегистрируйтесь на сайте и получите скидку 10% на первую покупку!",
+    "textNodeId": "1:936",
+    "typography": {
+      "fontFamily": "Inter",
+      "fontWeight": 400,
+      "fontSize": 12,
+      "tracking": -0.24,
+      "lineHeight": "none",
+      "color": "white",
+      "textAlign": "right",
+      "whiteSpace": "nowrap"
+    }
+  },
+  "icon": {
+    "nodeId": "1:937",
+    "name": "Icons / Cancel",
+    "size": 24,
+    "url": "https://www.figma.com/api/mcp/asset/c187826d-9164-4e74-8f22-172fb33d59c1"
+  },
+  "implementation_issues": [
+    {
+      "severity": "P0",
+      "issue": "Position is top: 24px instead of top: 514px",
+      "fix": "Change .hero__promo { top: 24px; } to top: 514px;"
+    },
+    {
+      "severity": "P0",
+      "issue": "Default text is 'на первый заказ' instead of correct Figma text",
+      "fix": "Update default promoMessage in Hero.svelte"
+    }
+  ]
+}

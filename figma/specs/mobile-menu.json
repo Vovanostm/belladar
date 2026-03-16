@@ -1,0 +1,37 @@
+{
+  "nodeId": "1-5658",
+  "page": "mobile-menu",
+  "viewport": "mobile",
+  "figmaFileKey": "DJBC63r2JueF1NbN1TxFzK",
+  "extractedAt": "2026-03-13",
+  "designTokens": {
+    "colors": {
+      "menuBackground": "#191e39",
+      "headerBackground": "#ffffff",
+      "textOnDark": "#ffffff",
+      "textSecondary": "#a5a5a5",
+      "textMuted": "rgba(255,255,255,0.7)",
+      "primary": "#1c1c1c"
+    },
+    "typography": {
+      "fontFamily": "Inter, sans-serif",
+      "navLinks": { "size": "20px", "weight": "normal", "letterSpacing": "-0.4px" },
+      "body": { "size": "16px", "weight": "normal" }
+    },
+    "spacing": {
+      "menuWidth": "402px",
+      "headerPadding": "20px",
+      "sectionGap": "40px",
+      "itemGap": "20px",
+      "contentPadding": "60px 20px 40px"
+    },
+    "layout": {
+      "headerHeight": "88px",
+      "iconSize": "24px"
+    },
+    "components": ["MHeader", "NavLinks", "UserActions", "UtilityLinks", "ContactInfo"]
+  },
+  "navItems": ["Каталог", "Бренды", "Комплектация", "Проекты", "О нас", "Контакты"],
+  "userActions": ["Личный кабинет", "Избранное", "Корзина"],
+  "utilityLinks": ["Доставка", "Оплата", "Блог"]
+}

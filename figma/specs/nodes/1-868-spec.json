@@ -1,0 +1,1493 @@
+{
+  "id": "1:868",
+  "name": "w160nb5k5tmh7i5hjj 2",
+  "type": "FRAME",
+  "bounds": {
+    "x": -19097,
+    "y": -2863,
+    "width": 216,
+    "height": 61.71428680419922
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.104Z",
+  "screenshot_path": "../../screenshots/components/1-868.png",
+  "node": {
+    "id": "1:868",
+    "name": "w160nb5k5tmh7i5hjj 2",
+    "type": "FRAME",
+    "scrollBehavior": "SCROLLS",
+    "children": [
+      {
+        "id": "1:869",
+        "name": "Layer 1",
+        "type": "GROUP",
+        "scrollBehavior": "SCROLLS",
+        "children": [
+          {
+            "id": "1:870",
+            "name": "<Group>",
+            "type": "GROUP",
+            "scrollBehavior": "SCROLLS",
+            "children": [
+              {
+                "id": "1:871",
+                "name": "<Group>",
+                "type": "GROUP",
+                "scrollBehavior": "SCROLLS",
+                "children": [
+                  {
+                    "id": "1:872",
+                    "name": "<Path>",
+                    "type": "VECTOR",
+                    "scrollBehavior": "SCROLLS",
+                    "blendMode": "PASS_THROUGH",
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1,
+                          "g": 1,
+                          "b": 1,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1.9080746173858643,
+                    "strokeAlign": "INSIDE",
+                    "absoluteBoundingBox": {
+                      "x": -19084.7890625,
+                      "y": -2854.09228515625,
+                      "width": 39.654354095458984,
+                      "height": 47.64414596557617
+                    },
+                    "absoluteRenderBounds": {
+                      "x": -19084.7890625,
+                      "y": -2854.09228515625,
+                      "width": 39.654296875,
+                      "height": 47.64404296875
+                    },
+                    "constraints": {
+                      "vertical": "SCALE",
+                      "horizontal": "SCALE"
+                    },
+                    "effects": [],
+                    "interactions": [],
+                    "complexStrokeProperties": {
+                      "strokeType": "BASIC"
+                    }
+                  },
+                  {
+                    "id": "1:873",
+                    "name": "<Path>",
+                    "type": "VECTOR",
+                    "scrollBehavior": "SCROLLS",
+                    "blendMode": "PASS_THROUGH",
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1,
+                          "g": 1,
+                          "b": 1,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1.9080746173858643,
+                    "strokeAlign": "INSIDE",
+                    "absoluteBoundingBox": {
+                      "x": -19089.0703125,
+                      "y": -2842.709228515625,
+                      "width": 8.612658500671387,
+                      "height": 10.834287643432617
+                    },
+                    "absoluteRenderBounds": {
+                      "x": -19089.0703125,
+                      "y": -2842.709228515625,
+                      "width": 8.61328125,
+                      "height": 10.834228515625
+                    },
+                    "constraints": {
+                      "vertical": "SCALE",
+                      "horizontal": "SCALE"
+                    },
+                    "effects": [],
+                    "interactions": [],
+                    "complexStrokeProperties": {
+                      "strokeType": "BASIC"
+                    }
+                  }
+                ],
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": false,
+                "background": [],
+                "fills": [],
+                "strokes": [],
+                "strokeWeight": 1.9080746173858643,
+                "strokeAlign": "INSIDE",
+                "backgroundColor": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 0
+                },
+                "absoluteBoundingBox": {
+                  "x": -19089.0703125,
+                  "y": -2854.09228515625,
+                  "width": 43.935604095458984,
+                  "height": 47.64414596557617
+                },
+                "absoluteRenderBounds": {
+                  "x": -19089.0703125,
+                  "y": -2854.09228515625,
+                  "width": 43.935604095458984,
+                  "height": 47.64414596557617
+                },
+                "constraints": {
+                  "vertical": "SCALE",
+                  "horizontal": "SCALE"
+                },
+                "effects": [],
+                "interactions": [],
+                "complexStrokeProperties": {
+                  "strokeType": "BASIC"
+                }
+              },
+              {
+                "id": "1:874",
+                "name": "<Group>",
+                "type": "GROUP",
+                "scrollBehavior": "SCROLLS",
+                "children": [
+                  {
+                    "id": "1:875",
+                    "name": "<Group>",
+                    "type": "GROUP",
+                    "scrollBehavior": "SCROLLS",
+                    "children": [
+                      {
+                        "id": "1:876",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -19025.08984375,
+                          "y": -2851.4912109375,
+                          "width": 21.053165435791016,
+                          "height": 25.371429443359375
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -19025.08984375,
+                          "y": -2851.4912109375,
+                          "width": 21.052734375,
+                          "height": 25.371337890625
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:877",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -19001.302734375,
+                          "y": -2845.1806640625,
+                          "width": 17.36202049255371,
+                          "height": 19.474287033081055
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -19001.302734375,
+                          "y": -2845.1806640625,
+                          "width": 17.361328125,
+                          "height": 19.474365234375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:878",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18962.615234375,
+                          "y": -2845.1806640625,
+                          "width": 17.225313186645508,
+                          "height": 19.474287033081055
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18962.615234375,
+                          "y": -2845.1806640625,
+                          "width": 17.224609375,
+                          "height": 19.474365234375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:879",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18922.1484375,
+                          "y": -2845.1806640625,
+                          "width": 17.08859634399414,
+                          "height": 19.474287033081055
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18922.1484375,
+                          "y": -2845.1806640625,
+                          "width": 17.087890625,
+                          "height": 19.474365234375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:880",
+                        "name": "<Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18901.779296875,
+                          "y": -2845.1806640625,
+                          "width": 10.936708450317383,
+                          "height": 19.062856674194336
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18901.779296875,
+                          "y": -2845.1806640625,
+                          "width": 10.9375,
+                          "height": 19.062744140625
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:881",
+                        "name": "<Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18970.953125,
+                          "y": -2851.4912109375,
+                          "width": 5.878485202789307,
+                          "height": 25.371429443359375
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18970.953125,
+                          "y": -2851.4912109375,
+                          "width": 5.87890625,
+                          "height": 25.371337890625
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:882",
+                        "name": "<Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18980.5234375,
+                          "y": -2851.4912109375,
+                          "width": 5.878485202789307,
+                          "height": 25.371429443359375
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18980.5234375,
+                          "y": -2851.4912109375,
+                          "width": 5.87890625,
+                          "height": 25.371337890625
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:883",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18943.201171875,
+                          "y": -2851.4912109375,
+                          "width": 18.865827560424805,
+                          "height": 25.782861709594727
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18943.201171875,
+                          "y": -2851.4912109375,
+                          "width": 18.865234375,
+                          "height": 25.782958984375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      }
+                    ],
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "background": [],
+                    "fills": [],
+                    "strokes": [],
+                    "strokeWeight": 1.9080746173858643,
+                    "strokeAlign": "INSIDE",
+                    "backgroundColor": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "absoluteBoundingBox": {
+                      "x": -19025.08984375,
+                      "y": -2851.4912109375,
+                      "width": 134.24725341796875,
+                      "height": 25.784833908081055
+                    },
+                    "absoluteRenderBounds": {
+                      "x": -19025.08984375,
+                      "y": -2851.4912109375,
+                      "width": 134.248046875,
+                      "height": 25.784912109375
+                    },
+                    "constraints": {
+                      "vertical": "SCALE",
+                      "horizontal": "SCALE"
+                    },
+                    "effects": [],
+                    "interactions": [],
+                    "complexStrokeProperties": {
+                      "strokeType": "BASIC"
+                    }
+                  },
+                  {
+                    "id": "1:884",
+                    "name": "<Group>",
+                    "type": "GROUP",
+                    "scrollBehavior": "SCROLLS",
+                    "children": [
+                      {
+                        "id": "1:885",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -19023.99609375,
+                          "y": -2815.96044921875,
+                          "width": 5.878479480743408,
+                          "height": 5.622860908508301
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -19023.99609375,
+                          "y": -2815.96044921875,
+                          "width": 5.87890625,
+                          "height": 5.622802734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:886",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -19015.248046875,
+                          "y": -2815.96044921875,
+                          "width": 4.101266384124756,
+                          "height": 5.622860908508301
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -19015.248046875,
+                          "y": -2815.96044921875,
+                          "width": 4.1015625,
+                          "height": 5.622802734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:887",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -19008.685546875,
+                          "y": -2815.96044921875,
+                          "width": 4.511396408081055,
+                          "height": 5.622860908508301
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -19008.685546875,
+                          "y": -2815.96044921875,
+                          "width": 4.51171875,
+                          "height": 5.622802734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:888",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -19001.712890625,
+                          "y": -2815.96044921875,
+                          "width": 3.9645590782165527,
+                          "height": 5.622860908508301
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -19001.712890625,
+                          "y": -2815.96044921875,
+                          "width": 3.96484375,
+                          "height": 5.622802734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:889",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18995.970703125,
+                          "y": -2815.96044921875,
+                          "width": 5.194930553436279,
+                          "height": 5.622860908508301
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18995.970703125,
+                          "y": -2815.96044921875,
+                          "width": 5.1953125,
+                          "height": 5.622802734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:890",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18987.76953125,
+                          "y": -2815.96044921875,
+                          "width": 4.511386394500732,
+                          "height": 5.622860908508301
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18987.76953125,
+                          "y": -2815.96044921875,
+                          "width": 4.51171875,
+                          "height": 5.622802734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:891",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18975.0546875,
+                          "y": -2815.96044921875,
+                          "width": 6.015191555023193,
+                          "height": 6.857143402099609
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18975.0546875,
+                          "y": -2815.96044921875,
+                          "width": 6.015625,
+                          "height": 6.857177734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:892",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18966.71484375,
+                          "y": -2815.96044921875,
+                          "width": 3.9645485877990723,
+                          "height": 5.622860908508301
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18966.71484375,
+                          "y": -2815.96044921875,
+                          "width": 3.96484375,
+                          "height": 5.622802734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:893",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18960.291015625,
+                          "y": -2815.96044921875,
+                          "width": 4.648103713989258,
+                          "height": 5.622860908508301
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18960.291015625,
+                          "y": -2815.96044921875,
+                          "width": 4.6484375,
+                          "height": 5.622802734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:894",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18954.138671875,
+                          "y": -2816.096923828125,
+                          "width": 6.015191555023193,
+                          "height": 5.760000705718994
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18954.138671875,
+                          "y": -2816.096923828125,
+                          "width": 6.015625,
+                          "height": 5.760009765625
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:895",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18945.662109375,
+                          "y": -2815.96044921875,
+                          "width": 4.511396408081055,
+                          "height": 5.622860908508301
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18945.662109375,
+                          "y": -2815.96044921875,
+                          "width": 4.51171875,
+                          "height": 5.622802734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:896",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18932.94921875,
+                          "y": -2815.96044921875,
+                          "width": 6.015191555023193,
+                          "height": 6.857143402099609
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18932.94921875,
+                          "y": -2815.96044921875,
+                          "width": 6.015625,
+                          "height": 6.857177734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:897",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18924.609375,
+                          "y": -2815.96044921875,
+                          "width": 4.784820556640625,
+                          "height": 5.622860908508301
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18924.609375,
+                          "y": -2815.96044921875,
+                          "width": 4.78515625,
+                          "height": 5.622802734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:898",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18917.501953125,
+                          "y": -2816.096923828125,
+                          "width": 4.3746795654296875,
+                          "height": 5.760000705718994
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18917.501953125,
+                          "y": -2816.096923828125,
+                          "width": 4.375,
+                          "height": 5.760009765625
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:899",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18911.34765625,
+                          "y": -2815.96044921875,
+                          "width": 5.741767883300781,
+                          "height": 5.622860908508301
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18911.34765625,
+                          "y": -2815.96044921875,
+                          "width": 5.7421875,
+                          "height": 5.622802734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:900",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18903.419921875,
+                          "y": -2817.47119140625,
+                          "width": 4.784810543060303,
+                          "height": 7.131429195404053
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18903.419921875,
+                          "y": -2817.47119140625,
+                          "width": 4.78515625,
+                          "height": 7.13134765625
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      },
+                      {
+                        "id": "1:901",
+                        "name": "<Compound Path>",
+                        "type": "VECTOR",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokes": [],
+                        "strokeWeight": 1.9080746173858643,
+                        "strokeAlign": "INSIDE",
+                        "absoluteBoundingBox": {
+                          "x": -18895.626953125,
+                          "y": -2815.96044921875,
+                          "width": 4.784810543060303,
+                          "height": 5.622860908508301
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -18895.626953125,
+                          "y": -2815.96044921875,
+                          "width": 4.78515625,
+                          "height": 5.622802734375
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      }
+                    ],
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "background": [],
+                    "fills": [],
+                    "strokes": [],
+                    "strokeWeight": 1.9080746173858643,
+                    "strokeAlign": "INSIDE",
+                    "backgroundColor": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "absoluteBoundingBox": {
+                      "x": -19023.99609375,
+                      "y": -2817.47119140625,
+                      "width": 133.15394592285156,
+                      "height": 8.36788558959961
+                    },
+                    "absoluteRenderBounds": {
+                      "x": -19023.99609375,
+                      "y": -2817.47119140625,
+                      "width": 133.154296875,
+                      "height": 8.367919921875
+                    },
+                    "constraints": {
+                      "vertical": "SCALE",
+                      "horizontal": "SCALE"
+                    },
+                    "effects": [],
+                    "interactions": [],
+                    "complexStrokeProperties": {
+                      "strokeType": "BASIC"
+                    }
+                  }
+                ],
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": false,
+                "background": [],
+                "fills": [],
+                "strokes": [],
+                "strokeWeight": 1.9080746173858643,
+                "strokeAlign": "INSIDE",
+                "backgroundColor": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 0
+                },
+                "absoluteBoundingBox": {
+                  "x": -19025.08984375,
+                  "y": -2851.4912109375,
+                  "width": 134.24769592285156,
+                  "height": 42.38790512084961
+                },
+                "absoluteRenderBounds": {
+                  "x": -19025.08984375,
+                  "y": -2851.4912109375,
+                  "width": 134.248046875,
+                  "height": 42.387939453125
+                },
+                "constraints": {
+                  "vertical": "SCALE",
+                  "horizontal": "SCALE"
+                },
+                "effects": [],
+                "interactions": [],
+                "complexStrokeProperties": {
+                  "strokeType": "BASIC"
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "clipsContent": false,
+            "background": [],
+            "fills": [],
+            "strokes": [],
+            "strokeWeight": 1.9080746173858643,
+            "strokeAlign": "INSIDE",
+            "backgroundColor": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            },
+            "absoluteBoundingBox": {
+              "x": -19089.0703125,
+              "y": -2854.09228515625,
+              "width": 198.22816467285156,
+              "height": 47.64414596557617
+            },
+            "absoluteRenderBounds": {
+              "x": -19089.0703125,
+              "y": -2854.09228515625,
+              "width": 198.228515625,
+              "height": 47.64414596557617
+            },
+            "constraints": {
+              "vertical": "SCALE",
+              "horizontal": "SCALE"
+            },
+            "effects": [],
+            "interactions": [],
+            "complexStrokeProperties": {
+              "strokeType": "BASIC"
+            }
+          }
+        ],
+        "blendMode": "PASS_THROUGH",
+        "clipsContent": false,
+        "background": [],
+        "fills": [],
+        "strokes": [],
+        "strokeWeight": 1.9080746173858643,
+        "strokeAlign": "INSIDE",
+        "backgroundColor": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0
+        },
+        "absoluteBoundingBox": {
+          "x": -19089.0703125,
+          "y": -2854.09228515625,
+          "width": 198.22816467285156,
+          "height": 47.64414596557617
+        },
+        "absoluteRenderBounds": {
+          "x": -19089.0703125,
+          "y": -2854.09228515625,
+          "width": 198.228515625,
+          "height": 47.64414596557617
+        },
+        "constraints": {
+          "vertical": "SCALE",
+          "horizontal": "SCALE"
+        },
+        "effects": [],
+        "interactions": [],
+        "complexStrokeProperties": {
+          "strokeType": "BASIC"
+        }
+      }
+    ],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": true,
+    "background": [
+      {
+        "blendMode": "NORMAL",
+        "visible": false,
+        "type": "SOLID",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    ],
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "visible": false,
+        "type": "SOLID",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 1.9080746173858643,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "absoluteBoundingBox": {
+      "x": -19097,
+      "y": -2863,
+      "width": 216,
+      "height": 61.71428680419922
+    },
+    "absoluteRenderBounds": {
+      "x": -19097,
+      "y": -2863,
+      "width": 216,
+      "height": 61.71435546875
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

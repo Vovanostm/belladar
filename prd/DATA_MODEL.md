@@ -8,7 +8,7 @@
 
 ## Overview
 
-Belledar uses a **Hybrid Sync** data model (Option 1 from brainstorm_data.md): local PostgreSQL database caches Bitrix24 catalog with periodic sync (15–60 min), enabling fast reads and advanced queries while maintaining Bitrix24 as source of truth.
+Belledar uses a **Hybrid Sync** data model: local PostgreSQL database caches Bitrix24 catalog with periodic sync (15–60 min), enabling fast reads and advanced queries while maintaining Bitrix24 as source of truth.
 
 ---
 
@@ -558,4 +558,3 @@ Theme (1) ──< (N) Tenant              [optional: theme per tenant for white-
 - [REQUIREMENTS.md](./REQUIREMENTS.md) - Functional requirements
 - [SPECS.md](./SPECS.md) - Behavioral specifications
 - [ARCHITECTURE.md](./ARCHITECTURE.md) - System architecture
-- [brainstorm_data.md](./brainstorm_data.md) - Data modeling options analysis

@@ -1,0 +1,58 @@
+{
+  "id": "1:817",
+  "name": "image 124",
+  "type": "RECTANGLE",
+  "bounds": {
+    "x": -18387,
+    "y": -3965,
+    "width": 573,
+    "height": 333
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.103Z",
+  "screenshot_path": "../../screenshots/components/1-817.png",
+  "node": {
+    "id": "1:817",
+    "name": "image 124",
+    "type": "RECTANGLE",
+    "scrollBehavior": "SCROLLS",
+    "blendMode": "PASS_THROUGH",
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "type": "IMAGE",
+        "scaleMode": "FILL",
+        "imageRef": "14e7f566da4af47fd61a6e26868447e69a1a0d55"
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "absoluteBoundingBox": {
+      "x": -18387,
+      "y": -3965,
+      "width": 573,
+      "height": 333
+    },
+    "absoluteRenderBounds": {
+      "x": -18387,
+      "y": -3965,
+      "width": 573,
+      "height": 333
+    },
+    "preserveRatio": true,
+    "targetAspectRatio": {
+      "x": 1364,
+      "y": 792
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source": "index.html",
+  "section": "Frame 1109",
+  "selector": "[data-layer=\"Frame 1109\"]",
+  "images": [
+    {
+      "htmlLayer": "Rectangle 481",
+      "file": "rectangle-481.png",
+      "bytes": 29830,
+      "role": "decorative",
+      "css": { "width": "240px", "height": "249px", "mixBlendMode": "darken", "borderRadius": "9px" }
+    },
+    {
+      "htmlLayer": "Rectangle 482",
+      "file": "rectangle-482.png",
+      "bytes": 30528,
+      "role": "decorative",
+      "css": { "width": "332px", "height": "249px", "mixBlendMode": "darken", "borderRadius": "9px" }
+    },
+    {
+      "htmlLayer": "Map (1:817)",
+      "file": "contact-map.jpg",
+      "role": "map",
+      "spec": { "width": "573px", "height": "333px" }
+    }
+  ]
+}

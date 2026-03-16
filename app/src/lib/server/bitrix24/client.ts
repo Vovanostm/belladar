@@ -1,10 +1,14 @@
 import { B24Hook } from '@bitrix24/b24jssdk';
+import { callMockMethod } from './mock/mock-client';
+
+const MODE = process.env.BITRIX24_MODE || 'production';
 
 const webhookUrl = process.env.BITRIX24_WEBHOOK_URL ?? '';
-if (!webhookUrl) {
-	throw new Error('BITRIX24_WEBHOOK_URL environment variable is required');
+if (MODE === 'production' && !webhookUrl) {
+	throw new Error('BITRIX24_WEBHOOK_URL is required in production mode');
 }
-const sdk = B24Hook.fromWebhookUrl(webhookUrl);
+
+const sdk = MODE === 'production' ? B24Hook.fromWebhookUrl(webhookUrl) : null;
 
 const RATE_LIMIT_MS = parseInt(process.env.BITRIX24_RATE_LIMIT_MS || '500', 10);
 let lastCallTime = 0;
@@ -53,7 +57,13 @@ export async function callWithRetry<T>(
 }
 
 export async function callMethod(method: string, params: object = {}) {
-	return callWithRetry(sdk.callMethod.bind(sdk), method, params);
+	if (MODE === 'mock') {
+		console.log(`[MOCK] Bitrix24 API call: ${method}`, params);
+		return callMockMethod(method, params);
+	}
+
+	return callWithRetry(sdk!.callMethod.bind(sdk), method, params);
 }
 
 export { sdk };
+export const isMockMode = MODE === 'mock';

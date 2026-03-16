@@ -1,0 +1,11 @@
+{
+  "nodeId": "1:1998",
+  "name": "Add",
+  "componentName": "Add",
+  "type": "icon",
+  "dimensions": { "width": 24, "height": 24 },
+  "viewBox": "0 0 24 24",
+  "svgPath": "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z",
+  "fill": "currentColor",
+  "assetUrl": "https://www.figma.com/api/mcp/asset/9f112d9f-3545-465f-ab4b-df80c281b5ba"
+}

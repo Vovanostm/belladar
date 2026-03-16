@@ -1,0 +1,83 @@
+{
+  "id": "1:678",
+  "name": "Каталог",
+  "type": "TEXT",
+  "bounds": {
+    "x": -19098,
+    "y": -8387,
+    "width": 308,
+    "height": 58
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.095Z",
+  "screenshot_path": "../../screenshots/components/1-678.png",
+  "node": {
+    "id": "1:678",
+    "name": "Каталог",
+    "type": "TEXT",
+    "scrollBehavior": "SCROLLS",
+    "blendMode": "PASS_THROUGH",
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 0.09872142225503922,
+          "g": 0.11724542081356049,
+          "b": 0.22468449175357819,
+          "a": 1
+        }
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 2.0473697185516357,
+    "strokeAlign": "OUTSIDE",
+    "absoluteBoundingBox": {
+      "x": -19098,
+      "y": -8387,
+      "width": 308,
+      "height": 58
+    },
+    "absoluteRenderBounds": {
+      "x": -19096.16015625,
+      "y": -8388.0400390625,
+      "width": 303.443359375,
+      "height": 60
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "characters": "Каталог",
+    "characterStyleOverrides": [],
+    "styleOverrideTable": {},
+    "lineTypes": [
+      "NONE"
+    ],
+    "lineIndentations": [
+      0
+    ],
+    "style": {
+      "fontFamily": "Zen Antique",
+      "fontPostScriptName": "ZenAntique-Regular",
+      "fontStyle": "Regular",
+      "fontWeight": 400,
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 80,
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "leadingTrim": "CAP_HEIGHT",
+      "letterSpacing": 0,
+      "lineHeightPx": 80,
+      "lineHeightPercent": 69.06077575683594,
+      "lineHeightPercentFontSize": 100,
+      "lineHeightUnit": "FONT_SIZE_%"
+    },
+    "layoutVersion": 5,
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

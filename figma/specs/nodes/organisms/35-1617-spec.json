@@ -1,0 +1,248 @@
+{
+  "nodeId": "35:1617",
+  "name": "CatalogCategoriesPage",
+  "type": "organism",
+  "dimensions": {
+    "width": 1451,
+    "height": 818
+  },
+  "layout": {
+    "structure": "relative positioning with absolute children",
+    "flow": "vertical",
+    "sections": [
+      {
+        "name": "header",
+        "position": "top",
+        "children": ["title", "subtitle", "separator"]
+      },
+      {
+        "name": "categoryGrid",
+        "position": "below separator",
+        "layout": "5x2 grid",
+        "columns": 5,
+        "rows": 2
+      }
+    ]
+  },
+  "children": [
+    {
+      "nodeId": "1:678",
+      "role": "pageTitle",
+      "type": "atom",
+      "content": "Каталог",
+      "position": { "left": 31, "top": 0 },
+      "typography": {
+        "fontFamily": "Zen Antique",
+        "fontWeight": "Regular",
+        "fontSize": 80,
+        "lineHeight": 1,
+        "color": "#191e39"
+      }
+    },
+    {
+      "nodeId": "1:679",
+      "role": "subtitle",
+      "type": "atom",
+      "content": "категории",
+      "position": { "left": 1431, "top": 34 },
+      "typography": {
+        "fontFamily": "Inter",
+        "fontSize": 32,
+        "color": "#d3d3d3",
+        "textAlign": "right"
+      }
+    },
+    {
+      "nodeId": "1:689",
+      "role": "categoryLabel",
+      "type": "atom",
+      "content": "категории",
+      "position": { "left": 89, "top": 326 },
+      "typography": {
+        "fontFamily": "Onest",
+        "fontSize": 32,
+        "color": "#d3d3d3",
+        "letterSpacing": -1.28
+      }
+    },
+    {
+      "nodeId": "1:690",
+      "role": "separator",
+      "type": "atom",
+      "position": { "left": 31, "top": 93 },
+      "dimensions": { "width": 1400, "height": 0 },
+      "assetUrl": "https://www.figma.com/api/mcp/asset/ed7a31e7-4f4a-4bae-b9db-39a7fd14ae8e"
+    },
+    {
+      "nodeId": "1:902",
+      "role": "categoryTile",
+      "type": "molecule",
+      "component": "CategoryTile",
+      "position": { "left": 31, "top": 155 },
+      "dimensions": { "width": 264, "height": 265 },
+      "backgroundColor": "#ececec",
+      "label": "Тумбы",
+      "labelPosition": { "left": 31, "top": 432 }
+    },
+    {
+      "nodeId": "1:903",
+      "role": "categoryTile",
+      "type": "molecule",
+      "component": "CategoryTile",
+      "position": { "left": 31, "top": 518 },
+      "dimensions": { "width": 264, "height": 265 },
+      "backgroundColor": "#ececec",
+      "label": "Кресла",
+      "labelPosition": { "left": 31, "top": 795 }
+    },
+    {
+      "nodeId": "1:904",
+      "role": "categoryTile",
+      "type": "molecule",
+      "component": "CategoryTile",
+      "position": { "left": 315, "top": 155 },
+      "dimensions": { "width": 264, "height": 265 },
+      "backgroundColor": "#ececec",
+      "label": "Столы"
+    },
+    {
+      "nodeId": "1:905",
+      "role": "categoryTile",
+      "type": "molecule",
+      "component": "CategoryTile",
+      "position": { "left": 315, "top": 518 },
+      "dimensions": { "width": 264, "height": 265 },
+      "backgroundColor": "#ececec",
+      "label": "Кровати"
+    },
+    {
+      "nodeId": "1:906",
+      "role": "categoryTile",
+      "type": "molecule",
+      "component": "CategoryTile",
+      "position": { "left": 599, "top": 155 },
+      "dimensions": { "width": 264, "height": 265 },
+      "backgroundColor": "#ececec",
+      "label": "Диваны"
+    },
+    {
+      "nodeId": "1:907",
+      "role": "categoryTile",
+      "type": "molecule",
+      "component": "CategoryTile",
+      "position": { "left": 599, "top": 518 },
+      "dimensions": { "width": 264, "height": 265 },
+      "backgroundColor": "#ececec",
+      "label": "Для ванной"
+    },
+    {
+      "nodeId": "1:908",
+      "role": "categoryTile",
+      "type": "molecule",
+      "component": "CategoryTile",
+      "position": { "left": 883, "top": 155 },
+      "dimensions": { "width": 264, "height": 265 },
+      "backgroundColor": "#ececec",
+      "label": "Шкафы"
+    },
+    {
+      "nodeId": "1:909",
+      "role": "categoryTile",
+      "type": "molecule",
+      "component": "CategoryTile",
+      "position": { "left": 883, "top": 518 },
+      "dimensions": { "width": 264, "height": 265 },
+      "backgroundColor": "#ececec",
+      "label": "Прочее"
+    },
+    {
+      "nodeId": "1:910",
+      "role": "categoryTile",
+      "type": "molecule",
+      "component": "CategoryTile",
+      "position": { "left": 1167, "top": 155 },
+      "dimensions": { "width": 264, "height": 265 },
+      "backgroundColor": "#ececec",
+      "label": "Стулья"
+    },
+    {
+      "nodeId": "1:911",
+      "role": "ctaTile",
+      "type": "molecule",
+      "component": "CategoryTile",
+      "variant": "cta",
+      "position": { "left": 1167, "top": 518 },
+      "dimensions": { "width": 264, "height": 265 },
+      "backgroundColor": "#ff7e2a",
+      "content": "Каталог",
+      "contentPosition": { "left": 1245, "top": 640 },
+      "typography": {
+        "fontFamily": "Inter",
+        "fontSize": 20,
+        "color": "#ffffff",
+        "letterSpacing": -0.6
+      },
+      "iconSize": "16x16",
+      "iconAssetUrl": "https://www.figma.com/api/mcp/asset/25442a8d-1d13-4f78-9793-ed2e6dc344ce"
+    }
+  ],
+  "grid": {
+    "columns": 5,
+    "rows": 2,
+    "tileWidth": 264,
+    "tileHeight": 265,
+    "gapX": 20,
+    "gapY": 98,
+    "startX": 31,
+    "startY": 155
+  },
+  "spacing": {
+    "headerToSeparator": 93,
+    "separatorToGrid": 62,
+    "tileGapX": 20,
+    "tileGapY": 98
+  },
+  "typography": {
+    "title": { "fontFamily": "Zen Antique", "fontSize": 80, "color": "#191e39" },
+    "subtitle": { "fontFamily": "Inter", "fontSize": 32, "color": "#d3d3d3" },
+    "categoryLabel": { "fontFamily": "Inter", "fontSize": 32, "color": "#d3d3d3" },
+    "ctaText": { "fontFamily": "Inter", "fontSize": 20, "color": "#ffffff" }
+  },
+  "colors": {
+    "title": "#191e39",
+    "subtitle": "#d3d3d3",
+    "tileBackground": "#ececec",
+    "ctaBackground": "#ff7e2a",
+    "ctaText": "#ffffff"
+  },
+  "componentDependencies": {
+    "existing": ["CategoryTile (blocks/CategoryTile.svelte)"],
+    "new": []
+  },
+  "compositionHierarchy": [
+    "CatalogCategoriesPage (organism)",
+    "  ├── PageTitle atom (Каталог)",
+    "  ├── Subtitle atom (категории)",
+    "  ├── Separator (line)",
+    "  └── CategoryGrid",
+    "      ├── 9x CategoryTile molecules (image + label)",
+    "      └── 1x CtaTile variant (orange bg, Каталог + arrow)"
+  ],
+  "responsiveBehavior": {
+    "desktop": "5x2 grid, 264x265 tiles",
+    "tablet": "3-column grid",
+    "mobile": "2-column or 1-column grid"
+  },
+  "assetUrls": [
+    "https://www.figma.com/api/mcp/asset/ccd33201-3c92-4cad-a941-f816334a5758",
+    "https://www.figma.com/api/mcp/asset/321ce9f8-9074-4f7a-9e69-eeeed8f19799",
+    "https://www.figma.com/api/mcp/asset/c8717167-6b5c-457d-b0d3-55466597bf9c",
+    "https://www.figma.com/api/mcp/asset/eeeecdee-fde6-4a4f-a754-70ec9f971956",
+    "https://www.figma.com/api/mcp/asset/ed7a31e7-4f4a-4bae-b9db-39a7fd14ae8e",
+    "https://www.figma.com/api/mcp/asset/25442a8d-1d13-4f78-9793-ed2e6dc344ce"
+  ],
+  "categoryLabels": [
+    "Тумбы", "Столы", "Диваны", "Шкафы", "Стулья",
+    "Кресла", "Кровати", "Для ванной", "Прочее"
+  ]
+}

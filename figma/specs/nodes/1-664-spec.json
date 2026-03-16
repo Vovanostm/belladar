@@ -1,0 +1,75 @@
+{
+  "id": "1:664",
+  "name": "Rectangle 10",
+  "type": "RECTANGLE",
+  "bounds": {
+    "x": -19097,
+    "y": -4592,
+    "width": 690,
+    "height": 400
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.095Z",
+  "screenshot_path": "../../screenshots/components/1-664.png",
+  "node": {
+    "id": "1:664",
+    "name": "Rectangle 10",
+    "type": "RECTANGLE",
+    "scrollBehavior": "SCROLLS",
+    "blendMode": "PASS_THROUGH",
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 0.8509804010391235,
+          "g": 0.8509804010391235,
+          "b": 0.8509804010391235,
+          "a": 1
+        }
+      },
+      {
+        "blendMode": "NORMAL",
+        "type": "IMAGE",
+        "scaleMode": "FILL",
+        "imageRef": "6618482530588ad3f08ce99ab28de13b758a47bf"
+      },
+      {
+        "blendMode": "NORMAL",
+        "type": "IMAGE",
+        "scaleMode": "FILL",
+        "imageRef": "3696c016942743484f0ed003618e0dd1304a1c81"
+      },
+      {
+        "blendMode": "NORMAL",
+        "type": "IMAGE",
+        "scaleMode": "FILL",
+        "imageRef": "00a3c027f5d4b73abe5870f3a3a235af0e38f3bb"
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "absoluteBoundingBox": {
+      "x": -19097,
+      "y": -4592,
+      "width": 690,
+      "height": 400
+    },
+    "absoluteRenderBounds": {
+      "x": -19097,
+      "y": -4592,
+      "width": 690,
+      "height": 400
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

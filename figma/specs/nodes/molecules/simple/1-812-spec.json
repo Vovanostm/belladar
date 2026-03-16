@@ -1,0 +1,35 @@
+{
+  "nodeId": "1:812",
+  "name": "LinkWithArrow",
+  "componentName": "LinkWithArrow",
+  "type": "molecule",
+  "dimensions": {
+    "width": 228,
+    "height": 18
+  },
+  "children": [
+    {
+      "type": "text",
+      "content": "Оставить заявку на дизайн",
+      "fontSize": "16.643px",
+      "fontFamily": "Onest",
+      "fontWeight": 400,
+      "color": "#191e39",
+      "letterSpacing": "-0.4993px",
+      "lineHeight": 1.1
+    },
+    {
+      "type": "icon",
+      "name": "arrow",
+      "size": "13.315x13.315",
+      "nodeId": "1:814",
+      "assetUrl": "https://www.figma.com/api/mcp/asset/867440e5-293b-45f5-bdb6-c932531387ff"
+    }
+  ],
+  "spacing": {
+    "gap": "10px"
+  },
+  "layout": "flex-row",
+  "alignItems": "center",
+  "hover": "underline"
+}

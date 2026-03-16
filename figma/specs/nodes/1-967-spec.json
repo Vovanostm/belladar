@@ -1,0 +1,83 @@
+{
+  "id": "1:967",
+  "name": "Блог",
+  "type": "TEXT",
+  "bounds": {
+    "x": -17883,
+    "y": -3451,
+    "width": 186,
+    "height": 58
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.106Z",
+  "screenshot_path": "../../screenshots/components/1-967.png",
+  "node": {
+    "id": "1:967",
+    "name": "Блог",
+    "type": "TEXT",
+    "scrollBehavior": "SCROLLS",
+    "blendMode": "PASS_THROUGH",
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 0.10588235408067703,
+          "g": 0.125490203499794,
+          "b": 0.239215686917305,
+          "a": 1
+        }
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 2.0473697185516357,
+    "strokeAlign": "OUTSIDE",
+    "absoluteBoundingBox": {
+      "x": -17883,
+      "y": -3451,
+      "width": 186,
+      "height": 58
+    },
+    "absoluteRenderBounds": {
+      "x": -17880.70703125,
+      "y": -3451.080078125,
+      "width": 181.333984375,
+      "height": 59.0400390625
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "characters": "Блог",
+    "characterStyleOverrides": [],
+    "styleOverrideTable": {},
+    "lineTypes": [
+      "NONE"
+    ],
+    "lineIndentations": [
+      0
+    ],
+    "style": {
+      "fontFamily": "Zen Antique",
+      "fontPostScriptName": "ZenAntique-Regular",
+      "fontStyle": "Regular",
+      "fontWeight": 400,
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 80,
+      "textAlignHorizontal": "RIGHT",
+      "textAlignVertical": "TOP",
+      "leadingTrim": "CAP_HEIGHT",
+      "letterSpacing": 0,
+      "lineHeightPx": 80,
+      "lineHeightPercent": 69.06077575683594,
+      "lineHeightPercentFontSize": 100,
+      "lineHeightUnit": "FONT_SIZE_%"
+    },
+    "layoutVersion": 5,
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

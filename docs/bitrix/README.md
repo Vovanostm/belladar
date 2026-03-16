@@ -51,6 +51,49 @@ SvelteKit → @bitrix24/b24jssdk → Bitrix24 REST API
 
 ---
 
+## Mock Mode
+
+For local development without Bitrix24 account, set `BITRIX24_MODE=mock` in `.env`:
+
+```env
+BITRIX24_MODE=mock
+# BITRIX24_WEBHOOK_URL not required in mock mode
+REDIS_URL=redis://localhost:6379
+```
+
+**Mock data includes:**
+
+- 68 realistic products across 12 categories
+- Full category hierarchy (Furniture → Chairs, Tables, Sofas, etc.)
+- Order creation and status simulation
+- Realistic API delays (50-300ms)
+
+**Benefits:**
+
+- No Bitrix24 account needed
+- Faster development (no rate limits)
+- Reproducible test scenarios
+- Works offline
+
+**Limitations:**
+
+- Redis cache still required (tests invalidation logic)
+- Mock data resets on server restart
+- No webhook events (cache invalidation manual)
+
+**Switch to production:**
+
+1. Set `BITRIX24_MODE=production`
+2. Add `BITRIX24_WEBHOOK_URL` (see [SETUP.md](./SETUP.md))
+3. Restart dev server
+
+**Mock data location:**
+- Products: `app/src/lib/server/bitrix24/mock/fixtures/products.ts`
+- Categories: `app/src/lib/server/bitrix24/mock/fixtures/categories.ts`
+- Orders: `app/src/lib/server/bitrix24/mock/fixtures/orders.ts`
+
+---
+
 ## Authentication
 
 ### Webhook URL Authentication

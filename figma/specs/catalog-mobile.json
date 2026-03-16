@@ -1,0 +1,26 @@
+{
+  "nodeId": "1-4770",
+  "page": "catalog",
+  "viewport": "mobile",
+  "figmaFileKey": "DJBC63r2JueF1NbN1TxFzK",
+  "extractedAt": "2026-03-13",
+  "designTokens": {
+    "colors": {
+      "primary": "#191e39",
+      "secondary": "#f5f5f5",
+      "accent": "#ff7e2a",
+      "footerBg": "#191e39"
+    },
+    "typography": {
+      "fontFamily": "Onest, Inter, sans-serif",
+      "h1": { "size": "40px", "weight": "normal" },
+      "body": { "size": "16px", "weight": "normal" }
+    },
+    "spacing": {
+      "mobileWidth": "402px",
+      "padding": "20px"
+    },
+    "components": ["MHeader", "Breadcrumbs", "FilterBar", "ProductGrid", "Footer"]
+  },
+  "note": "Extraction incomplete - 504 Gateway Timeout during get_design_context. Tokens inferred from other mobile nodes."
+}

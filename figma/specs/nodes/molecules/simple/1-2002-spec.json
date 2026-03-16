@@ -1,0 +1,27 @@
+{
+  "nodeId": "1:2002",
+  "name": "WishlistButton",
+  "componentName": "WishlistButton",
+  "type": "molecule",
+  "dimensions": {
+    "width": 72,
+    "height": 56
+  },
+  "children": [
+    {
+      "type": "icon",
+      "name": "FavoriteBorder",
+      "size": "24x24",
+      "nodeId": "1:2003",
+      "assetUrl": "https://www.figma.com/api/mcp/asset/0f16b21e-5d3e-4a2a-a19f-289d4e93198b"
+    }
+  ],
+  "spacing": {
+    "paddingX": "24px",
+    "paddingY": "16px"
+  },
+  "layout": "flex-row",
+  "alignItems": "center",
+  "backgroundColor": "#ff7e2a",
+  "iconColor": "#ffffff"
+}

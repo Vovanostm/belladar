@@ -11,7 +11,7 @@
 ### FR-1: Furniture Catalog Display
 **Priority**: P0 (must-have)  
 **Description**: Display furniture products from Bitrix24 catalog with high-quality images, titles, prices, and specifications.  
-**Rationale**: Core e-commerce function for furniture sales; without product display, no sales possible (see PROBLEM.md#desired-state).  
+**Rationale**: Core e-commerce function for furniture sales; without product display, no sales possible.  
 **Acceptance Criteria**:
 - [ ] Catalog section on homepage shows featured furniture items in grid layout
 - [ ] Product list page shows furniture from Bitrix24 with image, name, price
@@ -323,7 +323,6 @@
 
 ## References
 
-- [PROBLEM.md](./PROBLEM.md) - Problem statement and success metrics
 - [SPECS.md](./SPECS.md) - Detailed behavioral specifications
 - [ARCHITECTURE.md](./ARCHITECTURE.md) - Technical implementation
 - [DATA_MODEL.md](./DATA_MODEL.md) - Data structures and relationships

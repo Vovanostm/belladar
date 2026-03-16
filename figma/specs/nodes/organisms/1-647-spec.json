@@ -1,0 +1,130 @@
+{
+  "nodeId": "1:647",
+  "name": "PortfolioSection",
+  "componentName": "PortfolioSection",
+  "type": "organism",
+  "dimensions": { "width": 1406, "height": 1437 },
+  "layout": "relative",
+  "children": [
+    {
+      "type": "heading",
+      "text": "портфолио",
+      "fontSize": "32px",
+      "fontFamily": "Inter",
+      "color": "#d3d3d3",
+      "position": { "left": 2, "top": 34 }
+    },
+    {
+      "type": "title",
+      "text": "Наши проекты",
+      "fontSize": "80px",
+      "fontFamily": "Zen Antique",
+      "color": "#191e39",
+      "position": { "left": 817, "top": 0 }
+    },
+    {
+      "type": "projectEntries",
+      "children": [
+        {
+          "type": "projectEntry",
+          "layout": "flex-row",
+          "imagePosition": "left",
+          "imageDimensions": { "width": 690, "height": 400 },
+          "imagePositionAbs": { "left": 1, "top": 117 },
+          "contentPosition": { "left": 721, "top": 117 },
+          "contentWidth": 458,
+          "children": [
+            {
+              "type": "projectTitle",
+              "text": "Интерьер загородного дома",
+              "fontSize": "32px",
+              "fontFamily": "Inter",
+              "color": "#191e39"
+            },
+            {
+              "type": "projectDescription",
+              "text": "Наша мебель разработана специально для рабочих пространств. Стулья имеют возможностью штабелирования и в два раза легче обычных школьных. Так же они имеют эластичную спинку и пружинят по высоте. Мы разработали модульные диваны и пуфы. С их помощью возможно составить многофункциональные композиции.",
+              "fontSize": "16px",
+              "fontFamily": "Inter",
+              "color": "#191e39",
+              "lineHeight": 1.4,
+              "tracking": "-0.48px"
+            },
+            {
+              "type": "cta",
+              "component": "LinkWithArrow",
+              "text": "Посмотреть проект",
+              "fontSize": "20px",
+              "position": { "top": 495 }
+            }
+          ]
+        },
+        {
+          "type": "projectEntry",
+          "imagePositionAbs": { "left": 1, "top": 565 },
+          "contentPosition": { "left": 721, "top": 565 },
+          "children": [
+            {
+              "type": "projectTitle",
+              "text": "Уютная спальня в стиле ардеко",
+              "fontSize": "32px"
+            },
+            {
+              "type": "projectDescription",
+              "text": "Наша серийная разработка. Проектирование началось с 2018 года.Было разработано более 5 версий модели: с разным наполнением электрики, отделкой и размерами. Три откидных ящика со встроенными розетками для того, чтобы спрятать провода и три выдвижных ящика для документов."
+            },
+            {
+              "type": "cta",
+              "text": "Посмотреть проект",
+              "position": { "top": 947 }
+            }
+          ]
+        },
+        {
+          "type": "projectEntry",
+          "imagePositionAbs": { "left": 1, "top": 1013 },
+          "contentPosition": { "left": 721, "top": 1013 },
+          "contentWidth": 506,
+          "children": [
+            {
+              "type": "projectTitle",
+              "text": "Галерея ковров «Art de Vivre»",
+              "fontSize": "32px"
+            },
+            {
+              "type": "projectDescription",
+              "text": "Наши конструктора совместно с дизайнерами разрабатывают изделия от идеи до конечного результата. Комплексная отделка галереи ковров «Art De Vivre» где мы разработали стеновые панели со встроенным шкафом с подсветкой и электрикой, стол для работы менеджера, подиум для ковров с подсветкой."
+            },
+            {
+              "type": "cta",
+              "text": "Посмотреть проект",
+              "position": { "top": 1395 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dividers",
+      "children": [
+        { "position": { "top": 93 }, "width": 1400 },
+        { "position": { "top": 541 }, "width": 1400 },
+        { "position": { "top": 989 }, "width": 1400 },
+        { "position": { "top": 1437 }, "width": 1400 }
+      ]
+    }
+  ],
+  "usesComponents": ["LinkWithArrow", "ProjectCard", "Image"],
+  "spacing": { "contentGap": 24, "sectionPadding": "80px 20px" },
+  "typography": {
+    "heading": { "fontSize": "32px", "fontFamily": "Inter", "color": "#d3d3d3" },
+    "title": { "fontSize": "80px", "fontFamily": "Zen Antique", "color": "#191e39" },
+    "projectTitle": { "fontSize": "32px", "fontFamily": "Inter", "color": "#191e39" },
+    "projectDesc": { "fontSize": "16px", "lineHeight": 1.4, "tracking": "-0.48px" }
+  },
+  "colors": {
+    "primary": "#191e39",
+    "secondary": "#d3d3d3"
+  },
+  "responsiveBehavior": "Image and text stack vertically on mobile"
+}

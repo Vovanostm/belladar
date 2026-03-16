@@ -1,0 +1,37 @@
+{
+  "nodeId": "1:1999",
+  "name": "AddToCartButton",
+  "componentName": "AddToCartButton",
+  "type": "molecule",
+  "dimensions": {
+    "width": 165,
+    "height": 56
+  },
+  "children": [
+    {
+      "type": "text",
+      "content": "В корзину",
+      "fontSize": "16px",
+      "fontFamily": "Inter",
+      "fontWeight": 400,
+      "color": "#ffffff",
+      "letterSpacing": "-0.32px",
+      "lineHeight": 1
+    },
+    {
+      "type": "icon",
+      "name": "ShoppingCart",
+      "size": "24x24",
+      "nodeId": "1:2001",
+      "assetUrl": "https://www.figma.com/api/mcp/asset/e7f67e3c-51ba-4afd-bc83-88a83931b402"
+    }
+  ],
+  "spacing": {
+    "gap": "17px",
+    "paddingX": "24px",
+    "paddingY": "16px"
+  },
+  "layout": "flex-row",
+  "alignItems": "center",
+  "backgroundColor": "#191e39"
+}

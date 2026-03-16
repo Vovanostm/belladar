@@ -1,0 +1,11 @@
+{
+  "nodeId": "1:1516",
+  "name": "ArrowDropDown",
+  "componentName": "ArrowDropDown",
+  "type": "icon",
+  "dimensions": { "width": 24, "height": 24 },
+  "viewBox": "0 0 24 24",
+  "svgPath": "M7 10l5 5 5-5H7z",
+  "fill": "currentColor",
+  "assetUrl": "https://www.figma.com/api/mcp/asset/94ba91bb-5a83-4802-8f7d-0ecd44d38985"
+}

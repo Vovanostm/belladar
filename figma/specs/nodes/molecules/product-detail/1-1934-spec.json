@@ -1,0 +1,57 @@
+{
+  "nodeId": "1:1934",
+  "name": "ExpandableText",
+  "figmaName": "Frame 1128",
+  "componentType": "molecule",
+  "dimensions": {
+    "width": 194,
+    "height": 24
+  },
+  "structure": {
+    "layout": "flex",
+    "direction": "row",
+    "gap": 10,
+    "alignItems": "flex-start",
+    "children": [
+      {
+        "nodeId": "1:1935",
+        "type": "text",
+        "content": "Открыть полностью"
+      },
+      {
+        "nodeId": "1:1936",
+        "type": "instance",
+        "name": "Icons / Keyboard Arrow Down",
+        "dimensions": { "width": 24, "height": 24 }
+      }
+    ]
+  },
+  "typography": {
+    "text": {
+      "fontFamily": "Inter",
+      "fontWeight": 400,
+      "fontSize": 16,
+      "lineHeight": 1.4,
+      "color": "rgba(25,30,57,0.5)",
+      "whitespace": "nowrap"
+    }
+  },
+  "colors": {
+    "text": "rgba(25,30,57,0.5)",
+    "icon": "inherit"
+  },
+  "assets": {
+    "iconsKeyboardArrowDown": "https://www.figma.com/api/mcp/asset/061012cc-d7df-4766-a43a-01d5115941a9",
+    "vector": "https://www.figma.com/api/mcp/asset/de2d3f02-b732-4ca0-bc03-fc7cc8af02d1"
+  },
+  "patterns": {
+    "interaction": "expandable-toggle",
+    "states": ["collapsed", "expanded"],
+    "iconRotation": "collapsed: 0deg, expanded: 180deg"
+  },
+  "implementation": {
+    "stack": "Svelte 5",
+    "styling": "Tailwind / design tokens",
+    "dataTestId": "expandable-text"
+  }
+}

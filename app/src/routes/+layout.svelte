@@ -1,15 +1,16 @@
 <script lang="ts">
 	import '../app.css';
 
-	let { children } = $props();
+	// Font preload URLs — Vite resolves at build time for correct hashed paths
+	import onestFont from '@fontsource/onest/files/onest-cyrillic-400-normal.woff2?url';
+	import interFont from '@fontsource/inter/files/inter-cyrillic-400-normal.woff2?url';
+	import zenAntiqueFont from '@fontsource/zen-antique/files/zen-antique-2-400-normal.woff2?url';
 </script>
 
 <svelte:head>
-	<title>BELLEDAR - Студия мебели, декора и дизайна</title>
-	<meta name="description" content="BELLEDAR - студия мебели, декора и дизайна. Каталог мебели, дизайн интерьеров, портфолио проектов." />
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-	<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+	<link rel="preload" href={onestFont} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={zenAntiqueFont} as="font" type="font/woff2" crossorigin="anonymous" />
 </svelte:head>
 
-{@render children()}
+<slot />

@@ -1,0 +1,104 @@
+{
+  "id": "1:969",
+  "name": "complectation",
+  "type": "FRAME",
+  "bounds": {
+    "x": -3286,
+    "y": -10253,
+    "width": 1440,
+    "height": 4607
+  },
+  "depth": 3,
+  "extracted_at": "2026-03-13T20:52:01.940Z",
+  "screenshot_path": "../../screenshots/components/1-969.png",
+  "node": {
+    "id": "1:969",
+    "name": "complectation",
+    "type": "FRAME",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": true,
+    "background": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    ],
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 1.0541727542877197,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+    },
+    "layoutGrids": [
+      {
+        "pattern": "COLUMNS",
+        "sectionSize": 98.33333587646484,
+        "visible": true,
+        "color": {
+          "r": 0.648242175579071,
+          "g": 0.648242175579071,
+          "b": 0.648242175579071,
+          "a": 0.20000000298023224
+        },
+        "alignment": "STRETCH",
+        "gutterSize": 20,
+        "offset": 20,
+        "count": 12
+      }
+    ],
+    "absoluteBoundingBox": {
+      "x": -3286,
+      "y": -10253,
+      "width": 1440,
+      "height": 4607
+    },
+    "absoluteRenderBounds": {
+      "x": -3286,
+      "y": -10253,
+      "width": 1440,
+      "height": 4607
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "exportSettings": [
+      {
+        "suffix": "",
+        "format": "PDF",
+        "constraint": {
+          "type": "SCALE",
+          "value": 1
+        }
+      }
+    ],
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

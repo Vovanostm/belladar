@@ -1,0 +1,197 @@
+{
+  "nodeId": "1:946",
+  "name": "BlogSection",
+  "type": "organism",
+  "dimensions": {
+    "width": 1400,
+    "height": 422
+  },
+  "layout": {
+    "structure": "relative positioning with absolute children",
+    "flow": "vertical",
+    "sections": [
+      {
+        "name": "header",
+        "position": "top",
+        "children": ["title", "categoryRow", "separator"]
+      },
+      {
+        "name": "cardsGrid",
+        "position": "below separator",
+        "layout": "3-column grid",
+        "columns": 3
+      }
+    ]
+  },
+  "children": [
+    {
+      "nodeId": "1:967",
+      "role": "sectionTitle",
+      "type": "atom",
+      "content": "Блог",
+      "position": { "left": 1400, "top": 0 },
+      "typography": {
+        "fontFamily": "Zen Antique",
+        "fontWeight": "Regular",
+        "fontSize": 80,
+        "lineHeight": 1,
+        "color": "#1b203d",
+        "textAlign": "right"
+      },
+      "transform": "translateX(-100%)"
+    },
+    {
+      "nodeId": "1:962",
+      "role": "categoryRow",
+      "type": "molecule",
+      "component": "CategoryRow",
+      "position": { "left": 0, "top": 34 },
+      "children": [
+        {
+          "nodeId": "1:963",
+          "content": "актуальные новости",
+          "typography": {
+            "fontFamily": "Inter",
+            "fontWeight": "Regular",
+            "fontSize": 32,
+            "color": "#d3d3d3"
+          }
+        },
+        {
+          "nodeId": "1:964",
+          "type": "icon",
+          "size": "24x24",
+          "assetUrl": "https://www.figma.com/api/mcp/asset/d240e1d5-c149-4d82-80af-c4521ceebde7"
+        }
+      ],
+      "gap": 20
+    },
+    {
+      "nodeId": "1:968",
+      "role": "separator",
+      "type": "atom",
+      "position": { "left": 0, "top": 92 },
+      "dimensions": { "width": 1400, "height": 0 },
+      "assetUrl": "https://www.figma.com/api/mcp/asset/d3579058-cda1-4c69-924a-c78342481c06"
+    },
+    {
+      "nodeId": "1:947",
+      "role": "blogCard",
+      "type": "molecule",
+      "component": "BlogCard",
+      "position": { "left": 0, "top": 135 },
+      "width": 453,
+      "children": [
+        {
+          "nodeId": "1:948",
+          "role": "image",
+          "height": 234,
+          "assetUrl": "https://www.figma.com/api/mcp/asset/6f49b690-4908-4b96-9adc-98f384599e1e"
+        },
+        {
+          "nodeId": "1:949",
+          "role": "meta",
+          "children": [
+            { "nodeId": "1:950", "content": "01.01.2025", "typography": { "fontSize": 12, "color": "#8a8a8a" } },
+            { "nodeId": "1:951", "content": "Название статьи", "typography": { "fontSize": 16, "color": "#191e39" } }
+          ],
+          "gap": 4
+        }
+      ],
+      "gap": 16
+    },
+    {
+      "nodeId": "1:952",
+      "role": "blogCard",
+      "type": "molecule",
+      "component": "BlogCard",
+      "position": { "left": 473, "top": 135 },
+      "width": 453,
+      "children": [
+        {
+          "nodeId": "1:953",
+          "role": "image",
+          "height": 234,
+          "assetUrl": "https://www.figma.com/api/mcp/asset/b16bf269-2e40-40d5-9171-803949597ca9"
+        },
+        {
+          "nodeId": "1:954",
+          "role": "meta",
+          "children": [
+            { "nodeId": "1:955", "content": "01.01.2025", "typography": { "fontSize": 12, "color": "#8a8a8a" } },
+            { "nodeId": "1:956", "content": "Название статьи", "typography": { "fontSize": 16, "color": "#191e39" } }
+          ],
+          "gap": 4
+        }
+      ],
+      "gap": 16
+    },
+    {
+      "nodeId": "1:957",
+      "role": "blogCard",
+      "type": "molecule",
+      "component": "BlogCard",
+      "position": { "left": 947, "top": 135 },
+      "width": 453,
+      "children": [
+        {
+          "nodeId": "1:958",
+          "role": "image",
+          "height": 234,
+          "assetUrl": "https://www.figma.com/api/mcp/asset/5e2c31e8-f9f6-4071-8150-ee707ae9a0f3"
+        },
+        {
+          "nodeId": "1:959",
+          "role": "meta",
+          "children": [
+            { "nodeId": "1:960", "content": "01.01.2025", "typography": { "fontSize": 12, "color": "#8a8a8a" } },
+            { "nodeId": "1:961", "content": "Название статьи", "typography": { "fontSize": 16, "color": "#191e39" } }
+          ],
+          "gap": 4
+        }
+      ],
+      "gap": 16
+    }
+  ],
+  "spacing": {
+    "cardGap": 20,
+    "cardInternalGap": 16,
+    "metaGap": 4,
+    "categoryRowGap": 20
+  },
+  "typography": {
+    "title": { "fontFamily": "Zen Antique", "fontSize": 80, "color": "#1b203d" },
+    "category": { "fontFamily": "Inter", "fontSize": 32, "color": "#d3d3d3" },
+    "date": { "fontFamily": "Inter", "fontSize": 12, "color": "#8a8a8a" },
+    "articleTitle": { "fontFamily": "Inter", "fontSize": 16, "color": "#191e39" }
+  },
+  "colors": {
+    "title": "#1b203d",
+    "category": "#d3d3d3",
+    "date": "#8a8a8a",
+    "articleTitle": "#191e39"
+  },
+  "componentDependencies": {
+    "existing": ["CategoryRow", "BlogCard"],
+    "new": []
+  },
+  "compositionHierarchy": [
+    "BlogSection (organism)",
+    "  ├── Title atom (Блог)",
+    "  ├── CategoryRow molecule (актуальные новости + arrow)",
+    "  ├── Separator (line)",
+    "  └── Grid of 3x BlogCard molecules"
+  ],
+  "responsiveBehavior": {
+    "desktop": "3-column grid, 453px cards",
+    "tablet": "2-column grid",
+    "mobile": "1-column stack"
+  },
+  "assetUrls": [
+    "https://www.figma.com/api/mcp/asset/6f49b690-4908-4b96-9adc-98f384599e1e",
+    "https://www.figma.com/api/mcp/asset/b16bf269-2e40-40d5-9171-803949597ca9",
+    "https://www.figma.com/api/mcp/asset/5e2c31e8-f9f6-4071-8150-ee707ae9a0f3",
+    "https://www.figma.com/api/mcp/asset/d240e1d5-c149-4d82-80af-c4521ceebde7",
+    "https://www.figma.com/api/mcp/asset/d3579058-cda1-4c69-924a-c78342481c06"
+  ]
+}

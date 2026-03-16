@@ -1,0 +1,63 @@
+{
+  "nodeId": "1:5619",
+  "name": "CategoryTile",
+  "figmaName": "Frame 1111",
+  "componentType": "molecule",
+  "dimensions": {
+    "width": 98,
+    "height": 112
+  },
+  "structure": {
+    "layout": "flex",
+    "direction": "column",
+    "gap": 4,
+    "alignItems": "center",
+    "children": [
+      {
+        "nodeId": "1:5620",
+        "type": "rounded-rectangle",
+        "name": "Rectangle 2171",
+        "role": "imagePlaceholder",
+        "dimensions": { "width": 98, "height": 98 }
+      },
+      {
+        "nodeId": "1:5621",
+        "type": "text",
+        "content": "Библиотеки",
+        "role": "label"
+      }
+    ]
+  },
+  "typography": {
+    "label": {
+      "fontFamily": "Inter",
+      "fontWeight": 400,
+      "fontSize": 10,
+      "lineHeight": 1,
+      "letterSpacing": -0.2,
+      "color": "#191e39",
+      "textAlign": "center"
+    }
+  },
+  "colors": {
+    "imagePlaceholder": "#eee",
+    "label": "#191e39"
+  },
+  "spacing": {
+    "imageLabelGap": 4
+  },
+  "assets": {},
+  "dataStructure": {
+    "image": "string | url",
+    "label": "string"
+  },
+  "patterns": {
+    "imagePlaceholder": "98×98 light gray (#eee) when no image",
+    "interaction": "clickable tile, likely hover/active states"
+  },
+  "implementation": {
+    "stack": "Svelte 5",
+    "styling": "Tailwind / design tokens",
+    "dataTestId": "category-tile"
+  }
+}

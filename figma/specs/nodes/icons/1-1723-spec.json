@@ -1,0 +1,11 @@
+{
+  "nodeId": "1:1723",
+  "name": "FilterAlt",
+  "componentName": "FilterAlt",
+  "type": "icon",
+  "dimensions": { "width": 24, "height": 24 },
+  "viewBox": "0 0 24 24",
+  "svgPath": "M4.25 5.66C4.1 5.42 4 5.13 4 4.86V4c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v.86c0 .27-.1.56-.25.8L14 11.47V19c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-7.53L4.25 5.66z",
+  "fill": "currentColor",
+  "assetUrl": "https://www.figma.com/api/mcp/asset/eab583bd-9f11-4c07-ad41-ccc8349b70a2"
+}

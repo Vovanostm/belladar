@@ -1,0 +1,231 @@
+{
+  "nodeId": "1:1929",
+  "name": "ProductDetailPage",
+  "subcomponent": "mainInfoBlock",
+  "type": "organism",
+  "dimensions": {
+    "width": 650,
+    "height": 786
+  },
+  "layout": {
+    "structure": "flex column",
+    "flow": "vertical",
+    "gap": 40,
+    "sections": [
+      { "name": "description", "nodeId": "1:1930" },
+      { "name": "dimensions", "nodeId": "1:1937" },
+      { "name": "colors", "nodeId": "1:1953" },
+      { "name": "general", "nodeId": "1:1969" }
+    ]
+  },
+  "children": [
+    {
+      "nodeId": "1:1930",
+      "role": "descriptionSection",
+      "type": "section",
+      "width": 650,
+      "children": [
+        {
+          "nodeId": "1:1931",
+          "role": "separator",
+          "type": "atom",
+          "assetUrl": "https://www.figma.com/api/mcp/asset/00d04fbb-cc4c-4efd-b7ac-3f081c9ab4f0"
+        },
+        {
+          "nodeId": "1:1932",
+          "role": "heading",
+          "content": "Описание",
+          "typography": { "fontFamily": "Inter", "fontWeight": "Medium", "fontSize": 16, "color": "#1c1c1c" }
+        },
+        {
+          "nodeId": "1:1933",
+          "role": "body",
+          "content": "Натуральный кофе без ГМО, ароматизаторов и консервантов. Крепкий, бодрящий вкус из которого получается отличный эспрессо. С нотками ореха, какао и грейпфрута. Срок хранения 18 месяцев.",
+          "typography": { "fontFamily": "Inter", "fontSize": 16, "lineHeight": 1.4, "color": "#1c1c1c" }
+        },
+        {
+          "nodeId": "1:1934",
+          "role": "expandableLink",
+          "type": "molecule",
+          "component": "ExpandableText",
+          "content": "Открыть полностью",
+          "gap": 10,
+          "children": [
+            { "nodeId": "1:1935", "typography": { "fontSize": 16, "color": "rgba(25,30,57,0.5)" } },
+            { "nodeId": "1:1936", "type": "icon", "name": "KeyboardArrowDown", "size": "24x24" }
+          ]
+        }
+      ],
+      "gap": 24
+    },
+    {
+      "nodeId": "1:1937",
+      "role": "dimensionsSection",
+      "type": "section",
+      "width": 650,
+      "children": [
+        {
+          "nodeId": "1:1938",
+          "role": "separator",
+          "assetUrl": "https://www.figma.com/api/mcp/asset/00d04fbb-cc4c-4efd-b7ac-3f081c9ab4f0"
+        },
+        {
+          "nodeId": "1:1939",
+          "role": "heading",
+          "content": "Размеры",
+          "typography": { "fontFamily": "Inter", "fontWeight": "Medium", "fontSize": 16, "color": "#1c1c1c" }
+        },
+        {
+          "nodeId": "1:1940",
+          "role": "specGrid",
+          "type": "molecule",
+          "component": "KeyValueList",
+          "layout": "horizontal",
+          "gap": 25,
+          "items": [
+            { "label": "Ширина, мм", "value": "2400", "width": 85 },
+            { "label": "Глубина, мм", "value": "1100", "width": 83 },
+            { "label": "Высота, мм", "value": "750", "width": 79 },
+            { "label": "Материал", "value": "Шпон американского ореха" }
+          ],
+          "typography": {
+            "label": { "fontSize": 14, "color": "#8a8a8a" },
+            "value": { "fontSize": 14, "color": "#191e39", "fontFamily": "Inter/Pais Alt" }
+          }
+        }
+      ],
+      "gap": 24
+    },
+    {
+      "nodeId": "1:1953",
+      "role": "colorsSection",
+      "type": "section",
+      "width": 650,
+      "children": [
+        {
+          "nodeId": "1:1954",
+          "role": "separator",
+          "assetUrl": "https://www.figma.com/api/mcp/asset/00d04fbb-cc4c-4efd-b7ac-3f081c9ab4f0"
+        },
+        {
+          "nodeId": "1:1955",
+          "role": "heading",
+          "content": "Цвета",
+          "typography": { "fontFamily": "Inter", "fontWeight": "Medium", "fontSize": 16, "color": "#1c1c1c" }
+        },
+        {
+          "nodeId": "1:1956",
+          "role": "colorSwatchList",
+          "type": "molecule",
+          "component": "ColorSwatchList",
+          "width": 197,
+          "gap": 16,
+          "items": [
+            { "label": "Американский орех", "swatchSize": 40, "assetUrl": "https://www.figma.com/api/mcp/asset/d0b7d345-6a7f-4f2f-9bcc-80f640ac29d8" },
+            { "label": "Белый", "swatchSize": 40, "assetUrl": "https://www.figma.com/api/mcp/asset/af216e90-da37-4aac-bd7c-8b49a83b5dc9" },
+            { "label": "Нубук", "swatchSize": 40, "assetUrl": "https://www.figma.com/api/mcp/asset/00d09f01-657f-4bd4-ba61-09f8d05c28f6" },
+            { "label": "Латунь", "swatchSize": 40, "assetUrl": "https://www.figma.com/api/mcp/asset/c0bfdfc6-8027-431c-ac77-5d7c262d0075" }
+          ],
+          "itemGap": 16,
+          "typography": { "fontFamily": "Inter", "fontSize": 14, "lineHeight": 1.3, "color": "#191e39" }
+        }
+      ],
+      "gap": 24
+    },
+    {
+      "nodeId": "1:1969",
+      "role": "generalSection",
+      "type": "section",
+      "width": 650,
+      "children": [
+        {
+          "nodeId": "1:1970",
+          "role": "separator",
+          "assetUrl": "https://www.figma.com/api/mcp/asset/00d04fbb-cc4c-4efd-b7ac-3f081c9ab4f0"
+        },
+        {
+          "nodeId": "1:1971",
+          "role": "heading",
+          "content": "Общие",
+          "typography": { "fontFamily": "Inter", "fontWeight": "Medium", "fontSize": 16, "color": "#1c1c1c" }
+        },
+        {
+          "nodeId": "1:1972",
+          "role": "specGrid",
+          "type": "molecule",
+          "component": "KeyValueList",
+          "layout": "horizontal",
+          "gap": 25,
+          "items": [
+            { "label": "Бренд", "value": "Pascucci Forte" },
+            { "label": "Артикул", "value": "12345" },
+            { "label": "Метки", "value": "Шпон американского ореха" }
+          ],
+          "typography": {
+            "label": { "fontSize": 14, "color": "#8a8a8a" },
+            "value": { "fontSize": 14, "color": "#191e39" }
+          }
+        }
+      ],
+      "gap": 24
+    }
+  ],
+  "spacing": {
+    "sectionGap": 40,
+    "innerSectionGap": 24,
+    "specItemGap": 4,
+    "colorSwatchGap": 16
+  },
+  "typography": {
+    "heading": { "fontFamily": "Inter", "fontWeight": "Medium", "fontSize": 16, "color": "#1c1c1c" },
+    "body": { "fontFamily": "Inter", "fontSize": 16, "lineHeight": 1.4, "color": "#1c1c1c" },
+    "label": { "fontSize": 14, "color": "#8a8a8a" },
+    "value": { "fontSize": 14, "color": "#191e39" },
+    "expandLink": { "fontSize": 16, "color": "rgba(25,30,57,0.5)" }
+  },
+  "colors": {
+    "heading": "#1c1c1c",
+    "body": "#1c1c1c",
+    "label": "#8a8a8a",
+    "value": "#191e39",
+    "expandLink": "rgba(25,30,57,0.5)"
+  },
+  "componentDependencies": {
+    "existing": ["QuantitySelector", "AddToCartButton", "WishlistButton"],
+    "new": ["ExpandableText", "KeyValueList", "ColorSwatchList"]
+  },
+  "compositionHierarchy": [
+    "ProductDetailPage main info block (organism)",
+    "  ├── Description section",
+    "  │   ├── Separator",
+    "  │   ├── Heading (Описание)",
+    "  │   ├── Body text",
+    "  │   └── ExpandableText molecule (Открыть полностью + chevron)",
+    "  ├── Dimensions section",
+    "  │   ├── Separator",
+    "  │   ├── Heading (Размеры)",
+    "  │   └── KeyValueList molecule (4 columns)",
+    "  ├── Colors section",
+    "  │   ├── Separator",
+    "  │   ├── Heading (Цвета)",
+    "  │   └── ColorSwatchList molecule (swatch + label per row)",
+    "  └── General section",
+    "      ├── Separator",
+    "      ├── Heading (Общие)",
+    "      └── KeyValueList molecule (3 columns)"
+  ],
+  "note": "This spec covers the info block (tabs content). Full ProductDetailPage also includes: Breadcrumb, title, price, QuantitySelector, AddToCartButton, WishlistButton, ImageGallery, TabPanel. Those may be in sibling nodes.",
+  "responsiveBehavior": {
+    "desktop": "650px width, 4-column spec grid",
+    "mobile": "Full width, spec grid collapses to 2 or 1 column"
+  },
+  "assetUrls": [
+    "https://www.figma.com/api/mcp/asset/00d04fbb-cc4c-4efd-b7ac-3f081c9ab4f0",
+    "https://www.figma.com/api/mcp/asset/3bb27fb6-dd03-4d2f-a036-ff0d749b636c",
+    "https://www.figma.com/api/mcp/asset/623ab946-3bc5-409a-8453-072d5acd30c5",
+    "https://www.figma.com/api/mcp/asset/d0b7d345-6a7f-4f2f-9bcc-80f640ac29d8",
+    "https://www.figma.com/api/mcp/asset/af216e90-da37-4aac-bd7c-8b49a83b5dc9",
+    "https://www.figma.com/api/mcp/asset/00d09f01-657f-4bd4-ba61-09f8d05c28f6",
+    "https://www.figma.com/api/mcp/asset/c0bfdfc6-8027-431c-ac77-5d7c262d0075"
+  ]
+}

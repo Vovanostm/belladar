@@ -1,0 +1,113 @@
+{
+  "nodeId": "1:717",
+  "name": "CatalogSection",
+  "componentName": "CatalogSection",
+  "subtitle": "Новинки",
+  "type": "organism",
+  "dimensions": { "width": 1400, "height": 812 },
+  "layout": "flex-col",
+  "children": [
+    {
+      "type": "header",
+      "layout": "flex-row",
+      "justify": "space-between",
+      "children": [
+        {
+          "type": "categoryLink",
+          "component": "LinkWithArrow",
+          "text": "Мебель VITTORIO GRIFONI",
+          "fontSize": "32px",
+          "fontFamily": "Inter",
+          "color": "#d3d3d3",
+          "position": { "left": 0, "top": 33 },
+          "gap": 20
+        },
+        {
+          "type": "title",
+          "text": "Новинки",
+          "fontSize": "80px",
+          "fontFamily": "Zen Antique",
+          "color": "#191e39",
+          "position": { "left": 1054, "top": 0 }
+        }
+      ]
+    },
+    {
+      "type": "divider",
+      "position": { "top": 93 },
+      "width": 1400
+    },
+    {
+      "type": "productGrid",
+      "layout": "flex-row",
+      "gap": 20,
+      "position": { "left": 0, "top": 129 },
+      "children": [
+        {
+          "type": "ProductCard",
+          "width": 452,
+          "children": [
+            {
+              "type": "image",
+              "height": 587,
+              "aspectRatio": "452/587"
+            },
+            {
+              "type": "price",
+              "text": "40 000 ₽",
+              "fontSize": "16px",
+              "fontWeight": "semibold",
+              "fontFamily": "Inter",
+              "color": "#191e39"
+            },
+            {
+              "type": "name",
+              "text": "Кресло фабрика Vittorio Grifoni",
+              "fontSize": "16px",
+              "fontFamily": "Inter",
+              "color": "#191e39"
+            },
+            {
+              "type": "meta",
+              "layout": "flex-row",
+              "gap": 10,
+              "children": [
+                { "type": "category", "text": "Кресла", "color": "#191e39", "fontSize": "12px" },
+                { "type": "article", "text": "арт.2061", "color": "#a5a5a5", "fontSize": "12px" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ProductCard",
+          "price": "20 000 ₽",
+          "name": "Подсвечник Vittorio Grifoni",
+          "category": "Декор",
+          "article": "арт.2031"
+        },
+        {
+          "type": "ProductCard",
+          "price": "5 000 ₽",
+          "name": "Диффузор Vittorio Grifoni",
+          "category": "Декор",
+          "article": "арт.4123"
+        }
+      ]
+    }
+  ],
+  "usesComponents": ["LinkWithArrow", "ProductCard", "CategoryRow"],
+  "spacing": { "cardGap": 20, "cardInternalGap": 15, "metaGap": 16 },
+  "typography": {
+    "title": { "fontSize": "80px", "fontFamily": "Zen Antique", "color": "#191e39" },
+    "categoryLink": { "fontSize": "32px", "fontFamily": "Inter", "color": "#d3d3d3" },
+    "price": { "fontSize": "16px", "fontWeight": "semibold", "fontFamily": "Inter" },
+    "name": { "fontSize": "16px", "fontFamily": "Inter" },
+    "meta": { "fontSize": "12px", "fontFamily": "Inter" }
+  },
+  "colors": {
+    "primary": "#191e39",
+    "secondary": "#d3d3d3",
+    "meta": "#a5a5a5"
+  },
+  "responsiveBehavior": "Product grid reflows to 2 or 1 column on smaller viewports"
+}

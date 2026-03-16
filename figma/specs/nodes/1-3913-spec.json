@@ -1,0 +1,72 @@
+{
+  "id": "1:3913",
+  "name": "Frame 1093",
+  "type": "COMPONENT_SET",
+  "bounds": {
+    "x": -16945,
+    "y": -10910,
+    "width": 1480,
+    "height": 466
+  },
+  "depth": 3,
+  "extracted_at": "2026-03-13T20:52:01.942Z",
+  "screenshot_path": "../../screenshots/components/1-3913.png",
+  "node": {
+    "id": "1:3913",
+    "name": "Frame 1093",
+    "type": "COMPONENT_SET",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": true,
+    "background": [],
+    "fills": [],
+    "strokes": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 0.5921568870544434,
+          "g": 0.27843138575553894,
+          "b": 1,
+          "a": 1
+        }
+      }
+    ],
+    "cornerRadius": 5,
+    "cornerSmoothing": 0,
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "strokeDashes": [
+      10,
+      5
+    ],
+    "absoluteBoundingBox": {
+      "x": -16945,
+      "y": -10910,
+      "width": 1480,
+      "height": 466
+    },
+    "absoluteRenderBounds": {
+      "x": -16945,
+      "y": -10910,
+      "width": 1480,
+      "height": 466
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

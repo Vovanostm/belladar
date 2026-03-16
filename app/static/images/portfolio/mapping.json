@@ -1,0 +1,24 @@
+{
+  "source": "index.html",
+  "extractedAt": "2026-03-15T11:04:52.211Z",
+  "images": [
+    {
+      "file": "project-1.png",
+      "htmlLayer": "Rectangle 8",
+      "title": "Интерьер загородного дома",
+      "path": "/images/portfolio/project-1.png"
+    },
+    {
+      "file": "project-2.png",
+      "htmlLayer": "Rectangle 9",
+      "title": "Уютная спальня в стиле ардеко",
+      "path": "/images/portfolio/project-2.png"
+    },
+    {
+      "file": "project-3.png",
+      "htmlLayer": "Rectangle 10",
+      "title": "Галерея ковров «Art de Vivre»",
+      "path": "/images/portfolio/project-3.png"
+    }
+  ]
+}

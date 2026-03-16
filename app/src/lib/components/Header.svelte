@@ -44,7 +44,7 @@
 		theme === 'light'
 			? 'bg-white'
 			: theme === 'transparent'
-				? 'bg-header-dark'
+				? 'bg-transparent'
 				: 'bg-[var(--color-primary-dark)]'
 	);
 </script>

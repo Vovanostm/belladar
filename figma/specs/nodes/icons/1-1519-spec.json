@@ -1,0 +1,11 @@
+{
+  "nodeId": "1:1519",
+  "name": "Sort",
+  "componentName": "Sort",
+  "type": "icon",
+  "dimensions": { "width": 24, "height": 24 },
+  "viewBox": "0 0 24 24",
+  "svgPath": "M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z",
+  "fill": "currentColor",
+  "assetUrl": "https://www.figma.com/api/mcp/asset/e7323a15-fba3-47d4-ad03-255fd85d961f"
+}

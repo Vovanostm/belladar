@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Temporary files
+*.tmp
+*.log
+.playwright-mcp/
+
+# Editor directories
+.vscode/
+.idea/
+
+# Node modules
+node_modules/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Audit and test artifacts
+_audit-reports/
+test-results/
+playwright-report/
+
+# Temporary comparison images
+*-diff.png
+*-comparison.png
+*-focused.png

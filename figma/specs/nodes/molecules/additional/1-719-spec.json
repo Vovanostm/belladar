@@ -1,0 +1,49 @@
+{
+  "nodeId": "1:719",
+  "name": "CategoryRow",
+  "type": "molecule",
+  "dimensions": {
+    "width": 460,
+    "height": 24
+  },
+  "layout": {
+    "display": "flex",
+    "flexDirection": "row",
+    "gap": 20,
+    "alignItems": "flex-end",
+    "justifyContent": "flex-start"
+  },
+  "children": [
+    {
+      "nodeId": "1:720",
+      "role": "label",
+      "content": "Мебель VITTORIO GRIFONI",
+      "typography": {
+        "fontFamily": "Inter",
+        "fontWeight": 400,
+        "fontSize": 32,
+        "lineHeight": 1,
+        "color": "#d3d3d3"
+      }
+    },
+    {
+      "nodeId": "1:721",
+      "role": "arrow-icon",
+      "dimensions": { "width": 24, "height": 24 },
+      "assetUrl": "https://www.figma.com/api/mcp/asset/d41e2bbe-c1d8-4325-bf73-07fe1d8fa838"
+    }
+  ],
+  "spacing": {
+    "labelToArrow": 20
+  },
+  "colors": {
+    "label": "#d3d3d3",
+    "arrow": "#d3d3d3"
+  },
+  "typography": {
+    "fontFamily": "Inter",
+    "fontWeight": 400,
+    "fontSize": 32,
+    "color": "#d3d3d3"
+  }
+}

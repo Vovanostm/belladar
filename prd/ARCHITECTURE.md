@@ -234,7 +234,7 @@ Belledar is a server-side rendered (SSR) marketplace built on SvelteKit 2.x with
 
 **Trade-off Accepted**: Performance and simplicity outweigh ecosystem size for BELLEDAR's needs.
 
-**Related**: brainstorm_architecture.md, REQUIREMENTS.md#FR-1
+**Related**: REQUIREMENTS.md#FR-1
 
 ---
 
@@ -253,7 +253,7 @@ Belledar is a server-side rendered (SSR) marketplace built on SvelteKit 2.x with
 - Learning curve for non-Tailwind developers
 - Requires Tailwind v4 (ensure compatibility with plugins)
 
-**Related**: REQUIREMENTS.md#FR-7, brainstorm_architecture.md
+**Related**: REQUIREMENTS.md#FR-7
 
 ---
 
@@ -271,7 +271,7 @@ Belledar is a server-side rendered (SSR) marketplace built on SvelteKit 2.x with
 - Sync job complexity; need error handling, idempotency
 - Storage cost (full catalog copy in DB)
 
-**Related**: DATA_MODEL.md#option-1, brainstorm_data.md
+**Related**: DATA_MODEL.md#option-1
 
 ---
 
@@ -375,4 +375,3 @@ Belledar is a server-side rendered (SSR) marketplace built on SvelteKit 2.x with
 - [REQUIREMENTS.md](./REQUIREMENTS.md) - Functional and non-functional requirements
 - [DATA_MODEL.md](./DATA_MODEL.md) - Database schema and Bitrix24 mapping
 - [SPECS.md](./SPECS.md) - Behavioral specifications
-- [brainstorm_architecture.md](./brainstorm_architecture.md) - Architectural options analysis

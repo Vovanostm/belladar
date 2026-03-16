@@ -1,0 +1,264 @@
+/**
+ * Belledar Design System V2 - CSS Custom Properties
+ * Source: Figma specs (figma/specs/*.json) - 11 spec files
+ * Zero hardcoded values - all design tokens as CSS variables
+ *
+ * @see DESIGN_SYSTEM_V2.md for usage guide and migration
+ */
+
+:root {
+	/* ─── Colors ─────────────────────────────────────────────────────────── */
+	/* Primary palette */
+	--color-primary: #1c1c1c;
+	--color-primary-dark: #191e39;
+	--color-white: #ffffff;
+	--color-black: #000000;
+
+	/* Accent - Desktop (#c78c55) vs Mobile (#ff7e2a) */
+	--color-accent: #c78c55;
+	--color-accent-hover: #b8845a;
+	--color-accent-mobile: #ff7e2a;
+	--color-accent-catalog: #ff7e2a;
+
+	/* Surfaces & backgrounds */
+	--color-secondary: #f5f5f5;
+	--color-surface: #f5f5f5;
+	--color-surface-alt: #e1e1e1; /* About section image placeholder, rebuild output */
+	--color-header-dark: #222;
+	--color-placeholder: #ececec;
+	--color-placeholder-hover: #e0e0e0;
+	--color-image-placeholder: #d9d9d9;
+	--color-image-bg: #eeeeee;
+
+	/* Text & labels */
+	--color-muted: #b4b4b4;
+	--color-placeholder-text: #848484;
+	--color-label: #a5a5a5;
+	--color-label-muted: #8a8a8a;
+	--color-mid-gray: #d3d3d3;
+	--color-divider: #e5e5e5;
+	--color-footer: #8a8a8a;
+
+	/* Primary dark variant (Blog section - Figma 1B203D) */
+	--color-primary-dark-alt: #1b203d;
+
+	/* Semantic */
+	--color-error: #ff1d1d;
+	--color-overlay: rgba(0, 0, 0, 0.2);
+	--color-muted-overlay: rgba(28, 28, 28, 0.5);
+	--color-text-on-dark: #ffffff;
+	--color-text-muted-on-dark: rgba(255, 255, 255, 0.7);
+
+	/* Mobile-specific (dark theme) */
+	--color-menu-bg: #191e39;
+	--color-footer-bg: #191e39; /* Figma footer - dark navy (node 1:1178) */
+	--color-add-to-cart-bg: #191e39;
+	--color-favorite-bg: #ff7e2a;
+
+	/* ─── Typography ─────────────────────────────────────────────────────── */
+	/* Font families - usage: Onest (primary), Inter (fallback), Zen Antique (brands mobile), Pais Alt (product detail), Great Vibes (Hero brand script) */
+	--font-family-primary: 'Onest', system-ui, sans-serif;
+	--font-family-secondary: 'Inter', system-ui, sans-serif;
+	--font-family-accent: 'Pais Alt', system-ui, sans-serif;
+	--font-family-display: 'Zen Antique', serif;
+	--font-family-brand: 'Great Vibes', cursive;
+
+	/* Fluid Typography - Exact at Figma breakpoints (375px / 1440px) */
+	--text-h1-fluid: clamp(40px, 3.76vw + 25.9px, 80px);
+	--text-h2-fluid: clamp(40px, 0.94vw + 36.4px, 50px);
+	--text-hero-fluid: clamp(32px, 26.6vw - 67.4px, 315px);
+	--text-footer-title-fluid: clamp(20px, 1.13vw + 15.8px, 32px);
+	--text-product-price-fluid: clamp(12px, 1.13vw + 7.8px, 24px);
+	--text-product-name-fluid: clamp(14px, 0.21vw + 13.2px, 16px);
+	--text-category-label-fluid: clamp(10px, 0.188vw + 9.3px, 12px);
+
+	/* Responsive Spacing */
+	--section-padding-y-fluid: clamp(40px, 3.76vw + 25.9px, 80px);
+	--container-padding-x: 20px;
+
+	/* Font sizes (standardized) - from figma/specs/*.json */
+	--text-2xs: 10px;
+	--text-2xs-similar: 10.549px; /* product-detail-mobile: similarProductPrice */
+	--text-2xs-meta: 10.672px; /* brand-detail-mobile: productMeta */
+	--text-xs: 11px;
+	--text-sm: 12px;
+	--text-sm-alt: 13.171px;
+	--text-base: 14px;
+	--text-base-alt: 14.23px;
+	--text-md: 16px;
+	--text-search: 16.867px;
+	--text-lg: 20px;
+	--text-xl: 32px;
+	--text-2xl: 40px;
+	--text-3xl: 48px;
+	--text-4xl: 50px;
+	--text-5xl: 80px;
+	--text-hero: 315.216px;
+
+	/* Letter spacing */
+	--tracking-2xs: -0.1px;
+	--tracking-2xs-alt: -0.11px;
+	--tracking-2xs-meta: -0.12px;
+	--tracking-2xs-label: -0.14px;
+	--tracking-xs: -0.24px;
+	--tracking-sm: -0.3373px;
+	--tracking-base: -0.36px;
+	--tracking-md: -0.3951px;
+	--tracking-lg: -0.4px;
+	--tracking-xl: -0.48px;
+	--tracking-2xl: -0.6px;
+	--tracking-2xl-alt: -0.32px;
+	--tracking-3xl: -0.96px;
+	--tracking-4xl: -1.28px;
+	--tracking-5xl: -1.5px;
+	--tracking-6xl: -1.6px;
+	--tracking-hero: -22.0651px;
+
+	/* Line heights */
+	--leading-none: 1;
+	--leading-tight: 1.1;
+	--leading-relaxed: 1.3;
+
+	/* Font weights */
+	--font-regular: 400;
+	--font-medium: 500;
+	--font-semibold: 600;
+
+	/* ─── Spacing (4px/8px grid) ──────────────────────────────────────────── */
+	--space-0: 0;
+	--space-1: 4px;
+	--space-1-5: 6px;
+	--space-2: 8px;
+	--space-2-5: 10px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-4-25: 17px;
+	--space-4-75: 19px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-7: 28px;
+	--space-7-75: 31px;
+	--space-8: 32px;
+	--space-9: 36px;
+	--space-9-75: 39px;
+	--space-10: 40px;
+	--space-12: 48px;
+	--space-14: 56px;
+	--space-15: 60px;
+	--space-16: 64px;
+	--space-20: 80px;
+	--space-24: 96px;
+
+	/* Figma-specific spacing (kept for pixel-perfect match) */
+	--space-product-gap: 9.783px; /* brand-detail-mobile: productCardGap */
+	--space-brand-group: 19px; /* brands-mobile: brandGroupGap */
+	--space-filter-gap: 10px; /* brand-detail: filterGap */
+	--space-search-padding: 16px 24px;
+	--space-content-padding: 60px 20px 40px;
+
+	/* ─── Layout ─────────────────────────────────────────────────────────── */
+	--max-width-screen: 1440px;
+	--max-width-content: 1400px;
+	--max-width-mobile: 402px;
+	--max-width-mobile-sm: 375px;
+	--content-width-narrow: 650px;
+
+	/* Section dimensions */
+	--section-padding: 80px;
+	--container-padding: 20px; /* Fixed 20px per Figma (mobile + desktop) */
+
+	/* Header (Figma: top bar 44px + main nav 88px = 132px total) */
+	--header-top-bar: 44px;
+	--header-main-nav: 88px;
+	--header-height: 88px;
+	--header-total: 132px;
+
+	/* Hero */
+	--hero-height: 805px;
+	--hero-content-padding-x-desktop: 138px;
+	--dim-hero-h: 805px;
+	--padding-hero-content-x: 138px;
+	--gap-hero-cta: 34px;
+
+	/* Footer */
+	--footer-height: 460px;
+	--footer-padding: 50px;
+
+	/* Components */
+	--search-bar-width: 423px;
+	--search-bar-height: 56px;
+	--logo-width: 216px;
+	--logo-height: 61.71px;
+	/* Footer logo: Figma 1:868 — 216×61.71px */
+	--logo-footer-width: 216px;
+	--logo-footer-height: 61.71px;
+	--icon-sm: 16px;
+	--icon-md: 24px;
+	--icon-arrow-xs: 13.315px; /* Figma Hero CTA arrow */
+	--menu-width: 402px;
+	--color-swatch-size: 40px;
+
+	/* Cards & images */
+	--portfolio-image-width: 670px;
+	--portfolio-image-height: 400px;
+	/* ProjectCard (Figma 1:662) — tokens.json portfolio_image */
+	--dim-portfolio-image-w: 690px;
+	--dim-portfolio-image-h: 400px;
+	--dim-project-text-w: 458px;
+	--dim-arrow-circle: 60.17px;
+	--product-card-width: 452px;
+	--product-card-image-height: 454px;
+	--product-image-height: 386.874px;
+	--decor-card-width: 335px;
+	--decor-card-image-height: 334px;
+	/* Novinky section (Figma 1:717) - 3-column product cards */
+	--decor-novinky-card-width: 452px;
+	--decor-novinky-image-height: 587px;
+	--decor-novinky-gap: 20px;
+	--catalog-tile-size: 264px;
+	--catalog-tile-height: 265px;
+	--about-image-width: 560px;
+	--about-image-height: 612px;
+	--about-accent-width: 229px;
+	--about-accent-height: 247px;
+	--blog-card-width: 426px;
+	--blog-card-image-height: 200px;
+	--contact-form-width: 320px;
+	--brand-card-width: 264px;
+	--brand-card-height: 265px;
+	--brand-card-logo-size: 120px;
+	--gallery-main-height: 600px;
+	--gallery-thumbnail-size: 80px;
+	--gallery-thumbnail-gap: 12px;
+
+	/* ─── Border Radius ───────────────────────────────────────────────────── */
+	--radius-sm: 4px;
+	--radius-md: 9px;
+	--radius-pill: 50px;
+	--radius-button: 100px;
+	--radius-card: 9px;
+
+	/* ─── Borders ─────────────────────────────────────────────────────────── */
+	--border-width: 1px;
+	--border-width-button: 1.6px;
+
+	/* ─── Shadows ────────────────────────────────────────────────────────── */
+	/* No box-shadow in Figma specs; placeholders for future use */
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+	--shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+	--shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+	/* ─── Transitions ────────────────────────────────────────────────────── */
+	--duration-fast: 150ms;
+	--duration-normal: 200ms;
+	--duration-slow: 300ms;
+	--ease-default: ease;
+	--ease-in-out: ease-in-out;
+}
+
+/* Mobile viewport overrides - accent and dark theme */
+@media (max-width: 767px) {
+	:root {
+		--color-accent: var(--color-accent-mobile);
+	}
+}

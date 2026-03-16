@@ -1,0 +1,72 @@
+{
+  "nodeId": "1:947",
+  "name": "BlogCard",
+  "componentName": "BlogCard",
+  "type": "molecule",
+  "dimensions": {
+    "width": 453,
+    "height": 287
+  },
+  "layout": {
+    "direction": "column",
+    "gap": 16,
+    "alignItems": "start"
+  },
+  "children": [
+    {
+      "type": "image",
+      "nodeId": "1:948",
+      "name": "feature-image",
+      "dimensions": {
+        "width": 453,
+        "height": 234
+      },
+      "objectFit": "cover",
+      "borderRadius": "rounded",
+      "assetUrl": "https://www.figma.com/api/mcp/asset/f05b91cf-d69c-4d54-8af9-6892e5c42759"
+    },
+    {
+      "type": "container",
+      "nodeId": "1:949",
+      "name": "info",
+      "dimensions": {
+        "width": 453,
+        "height": 37
+      },
+      "layout": {
+        "direction": "column",
+        "gap": 4,
+        "alignItems": "center",
+        "justifyContent": "end"
+      },
+      "children": [
+        {
+          "type": "text",
+          "nodeId": "1:950",
+          "name": "date",
+          "content": "01.01.2025",
+          "fontFamily": "Inter",
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "1.2",
+          "color": "#8a8a8a"
+        },
+        {
+          "type": "text",
+          "nodeId": "1:951",
+          "name": "title",
+          "content": "Название статьи",
+          "fontFamily": "Inter",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "1.2",
+          "color": "#191e39"
+        }
+      ]
+    }
+  ],
+  "colors": {
+    "primary": "#191e39",
+    "secondary": "#8a8a8a"
+  }
+}

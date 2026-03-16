@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import ArrowDownRight from '$lib/components/icons/ArrowDownRight.svelte';
@@ -39,7 +38,7 @@
 		</p>
 
 		<a
-			href={resolve('/catalog')}
+			href="/catalog"
 			class="mt-[98px] inline-flex items-center gap-2.5 px-5 py-4 bg-orange-500 text-white text-base font-normal leading-5 hover:bg-orange-600 transition-colors"
 			style="font-family: 'Onest', system-ui, sans-serif"
 		>
@@ -84,7 +83,7 @@
 				<div class="flex flex-wrap items-center gap-5">
 					{#each contactData.phones as phone (phone.tel)}
 						<a
-							href="tel:{phone.tel}"
+							href={`tel:${phone.tel}`}
 							class="flex items-center gap-[5px] py-2.5 rounded-[50px] outline outline-1 outline-slate-800 outline-offset-[-1px] text-slate-800 text-base font-normal leading-4 hover:text-accent hover:outline-accent transition-colors"
 							style="font-family: 'Inter', system-ui, sans-serif"
 						>
@@ -95,7 +94,7 @@
 				</div>
 
 				<a
-					href={resolve('/contacts')}
+					href="/contacts"
 					class="inline-flex items-center gap-2.5 text-slate-800 text-base font-normal leading-5 hover:text-accent transition-colors"
 					style="font-family: 'Onest', system-ui, sans-serif"
 				>

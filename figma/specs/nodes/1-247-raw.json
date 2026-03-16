@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "nodeId": "1:247",
+    "fileKey": "DJBC63r2JueF1NbN1TxFzK",
+    "figmaUrl": "https://www.figma.com/design/DJBC63r2JueF1NbN1TxFzK/Untitled?node-id=1-247",
+    "extractedAt": "2026-03-13",
+    "source": "get_metadata",
+    "note": "Section node returns sparse metadata. Call get_design_context on sub-nodes (1:646, 1:921, etc.) for full code and assets."
+  },
+  "rawMetadata": {
+    "rootNode": {
+      "id": "1:247",
+      "name": "белледар",
+      "type": "section",
+      "x": -28460,
+      "y": -10845,
+      "width": 56921,
+      "height": 21690
+    },
+    "mainFrames": [
+      { "id": "1:646", "name": "main - var 3", "width": 1440, "height": 7751 },
+      { "id": "1:969", "name": "complectation", "width": 1440, "height": 4607 },
+      { "id": "1:5658", "name": "m-menu", "width": 402, "height": 808 }
+    ],
+    "sectionsInMain": [
+      { "id": "1:921", "name": "Frame 1044", "section": "hero", "width": 1440, "height": 805 },
+      { "id": "1:940", "name": "Frame 1093", "section": "header", "width": 1440, "height": 132 },
+      { "id": "1:691", "name": "Frame 1073", "section": "about", "width": 1402, "height": 833 },
+      { "id": "35:1617", "name": "Frame 1184", "section": "catalog", "width": 1451, "height": 818 },
+      { "id": "1:647", "name": "Frame 1072", "section": "portfolio", "width": 1406, "height": 1437 },
+      { "id": "1:717", "name": "Frame 1099", "section": "novinki", "width": 1400, "height": 812 },
+      { "id": "1:753", "name": "Frame 1098", "section": "novinki-decor", "width": 1402, "height": 656 },
+      { "id": "1:798", "name": "Frame 1109", "section": "contacts", "width": 1165, "height": 333 },
+      { "id": "1:818", "name": "footer", "section": "footer", "width": 1440, "height": 420 },
+      { "id": "1:946", "name": "Frame 1110", "section": "blog", "width": 1400, "height": 422 }
+    ]
+  }
+}

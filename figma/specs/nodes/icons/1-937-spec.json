@@ -1,0 +1,11 @@
+{
+  "nodeId": "1:937",
+  "name": "Cancel",
+  "componentName": "Cancel",
+  "type": "icon",
+  "dimensions": { "width": 24, "height": 24 },
+  "viewBox": "0 0 24 24",
+  "svgPath": "M12 10.59L15.59 7L17 8.41L13.41 12L17 15.59L15.59 17L12 13.41L8.41 17L7 15.59L10.59 12L7 8.41L8.41 7L12 10.59Z",
+  "fill": "currentColor",
+  "assetUrl": "https://www.figma.com/api/mcp/asset/55f2846d-f6b6-4386-b6e2-24dd34056ba0"
+}

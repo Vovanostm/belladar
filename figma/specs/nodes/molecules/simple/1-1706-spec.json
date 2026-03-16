@@ -1,0 +1,38 @@
+{
+  "nodeId": "1:1706",
+  "name": "FilterDropdown",
+  "componentName": "FilterDropdown",
+  "type": "molecule",
+  "dimensions": {
+    "width": 137,
+    "height": 56
+  },
+  "children": [
+    {
+      "type": "text",
+      "content": "Бренд",
+      "fontSize": "16px",
+      "fontFamily": "Inter",
+      "fontWeight": 400,
+      "color": "#191e39",
+      "letterSpacing": "-0.32px",
+      "lineHeight": 1
+    },
+    {
+      "type": "icon",
+      "name": "ArrowDropDown",
+      "size": "24x24",
+      "nodeId": "1:1708",
+      "assetUrl": "https://www.figma.com/api/mcp/asset/d78b6569-36a3-4ad3-a422-57dd8e21a5c0"
+    }
+  ],
+  "spacing": {
+    "gap": "17px",
+    "paddingX": "24px",
+    "paddingY": "16px"
+  },
+  "layout": "flex-row",
+  "alignItems": "center",
+  "border": "1px solid rgba(25,30,57,0.2)",
+  "borderBottomOnly": true
+}

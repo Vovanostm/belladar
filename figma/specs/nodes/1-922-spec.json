@@ -1,0 +1,64 @@
+{
+  "id": "1:922",
+  "name": "Rectangle 1",
+  "type": "RECTANGLE",
+  "bounds": {
+    "x": -19117,
+    "y": -10253,
+    "width": 1440,
+    "height": 805
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.104Z",
+  "screenshot_path": "../../screenshots/components/1-922.png",
+  "node": {
+    "id": "1:922",
+    "name": "Rectangle 1",
+    "type": "RECTANGLE",
+    "scrollBehavior": "SCROLLS",
+    "blendMode": "PASS_THROUGH",
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "type": "IMAGE",
+        "scaleMode": "FILL",
+        "imageRef": "1e00dfc64401f32a83fd94941312029d24924c2e"
+      },
+      {
+        "opacity": 0.20000000298023224,
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        }
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "absoluteBoundingBox": {
+      "x": -19117,
+      "y": -10253,
+      "width": 1440,
+      "height": 805
+    },
+    "absoluteRenderBounds": {
+      "x": -19117,
+      "y": -10253,
+      "width": 1440,
+      "height": 805
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "RIGHT"
+    },
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

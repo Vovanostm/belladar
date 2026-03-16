@@ -1,0 +1,99 @@
+{
+  "nodeId": "1:697",
+  "name": "StepBlock",
+  "type": "molecule",
+  "dimensions": {
+    "width": 460,
+    "height": 120
+  },
+  "layout": {
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": 20,
+    "alignItems": "flex-start",
+    "justifyContent": "flex-start"
+  },
+  "children": [
+    {
+      "nodeId": "1:698",
+      "role": "header-row",
+      "layout": {
+        "display": "flex",
+        "flexDirection": "row",
+        "gap": 24,
+        "alignItems": "flex-start",
+        "width": "100%"
+      },
+      "children": [
+        {
+          "nodeId": "1:699",
+          "role": "step-label",
+          "content": "/01",
+          "typography": {
+            "fontFamily": "Zen Antique",
+            "fontWeight": 400,
+            "fontSize": 20,
+            "lineHeight": 1,
+            "color": "#d3d3d3"
+          }
+        },
+        {
+          "nodeId": "1:700",
+          "role": "title",
+          "content": "Знакомство и вдохновение",
+          "typography": {
+            "fontFamily": "Zen Antique",
+            "fontWeight": 400,
+            "fontSize": 20,
+            "color": "#191e39"
+          },
+          "layout": {
+            "flex": "1 0 0"
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "1:701",
+      "role": "description",
+      "content": "Узнаём, что вам нравится, как вы живёте и о чём мечтаете. Вы можете приехать в нашу студию, полистать каталоги, потрогать ткани, увидеть материалы вживую. Именно здесь рождается концепция вашего будущего пространства.",
+      "typography": {
+        "fontFamily": "Inter",
+        "fontWeight": 400,
+        "fontSize": 14,
+        "lineHeight": 1.4,
+        "color": "#191e39"
+      },
+      "layout": {
+        "width": "100%"
+      }
+    }
+  ],
+  "spacing": {
+    "headerToDescription": 20,
+    "labelToTitle": 24
+  },
+  "colors": {
+    "stepLabel": "#d3d3d3",
+    "title": "#191e39",
+    "description": "#191e39"
+  },
+  "typography": {
+    "stepLabel": {
+      "fontFamily": "Zen Antique",
+      "fontSize": 20,
+      "color": "#d3d3d3"
+    },
+    "title": {
+      "fontFamily": "Zen Antique",
+      "fontSize": 20,
+      "color": "#191e39"
+    },
+    "description": {
+      "fontFamily": "Inter",
+      "fontSize": 14,
+      "lineHeight": 1.4,
+      "color": "#191e39"
+    }
+  }
+}

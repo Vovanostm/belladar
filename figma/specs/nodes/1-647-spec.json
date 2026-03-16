@@ -1,0 +1,17 @@
+{
+  "nodeId": "1:647",
+  "name": "Frame 1072",
+  "section": "PortfolioSection",
+  "type": "FRAME",
+  "parent": "main - var 3",
+  "absolutePosition": { "x": 19, "y": 4648 },
+  "size": { "width": 1406, "height": 1437 },
+  "children": ["1:648", "1:649", "1:662", "1:663", "1:664", "1:650", "1:653", "1:656"],
+  "screenshotPath": "figma/specs/screenshots/home/portfolio/1-647.png",
+  "figmaUrl": "https://www.figma.com/design/DJBC63r2JueF1NbN1TxFzK/Untitled?node-id=1-647",
+  "imageNodes": [
+    { "nodeId": "1:662", "name": "Rectangle 8", "dimensions": { "width": 690, "height": 400 } },
+    { "nodeId": "1:663", "name": "Rectangle 9", "dimensions": { "width": 690, "height": 400 } },
+    { "nodeId": "1:664", "name": "Rectangle 10", "dimensions": { "width": 690, "height": 400 } }
+  ]
+}

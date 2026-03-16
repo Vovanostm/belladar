@@ -1,0 +1,32 @@
+{
+  "nodeId": "1-1153",
+  "page": "brands",
+  "viewport": "desktop",
+  "figmaFileKey": "DJBC63r2JueF1NbN1TxFzK",
+  "extractedAt": "2026-03-13",
+  "designTokens": {
+    "colors": {
+      "primary": "#1c1c1c",
+      "secondary": "#f5f5f5",
+      "accent": "#c78c55",
+      "white": "#ffffff"
+    },
+    "typography": {
+      "fontFamily": "Onest, system-ui, sans-serif",
+      "h1": { "size": "80px", "weight": "semibold" },
+      "h2": { "size": "50px", "weight": "semibold" },
+      "body": { "size": "16px", "weight": "normal", "letterSpacing": "-0.48px" },
+      "small": { "size": "12px" }
+    },
+    "spacing": {
+      "sectionPadding": "80px",
+      "containerMaxWidth": "1440px",
+      "gapSmall": "20px",
+      "gapMedium": "40px",
+      "gapLarge": "80px"
+    },
+    "components": ["Header", "SearchBar", "AlphabetFilter", "BrandList", "Contacts", "News", "Footer"]
+  },
+  "sections": ["header", "brands-search", "brand-list", "contacts", "news", "footer"],
+  "searchPlaceholder": "Поиск по бренду"
+}

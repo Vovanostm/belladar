@@ -1,0 +1,94 @@
+{
+  "id": "1:4566",
+  "name": "iPhone 16 Pro - 3",
+  "type": "FRAME",
+  "bounds": {
+    "x": -12663,
+    "y": -10253,
+    "width": 402,
+    "height": 3975
+  },
+  "depth": 3,
+  "extracted_at": "2026-03-13T20:52:01.942Z",
+  "screenshot_path": "../../screenshots/components/1-4566.png",
+  "node": {
+    "id": "1:4566",
+    "name": "iPhone 16 Pro - 3",
+    "type": "FRAME",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": true,
+    "background": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    ],
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+    },
+    "layoutGrids": [
+      {
+        "pattern": "COLUMNS",
+        "sectionSize": 43.66666793823242,
+        "visible": true,
+        "color": {
+          "r": 1,
+          "g": 0,
+          "b": 0,
+          "a": 0.10000000149011612
+        },
+        "alignment": "STRETCH",
+        "gutterSize": 20,
+        "offset": 20,
+        "count": 6
+      }
+    ],
+    "absoluteBoundingBox": {
+      "x": -12663,
+      "y": -10253,
+      "width": 402,
+      "height": 3975
+    },
+    "absoluteRenderBounds": {
+      "x": -12663,
+      "y": -10253,
+      "width": 402,
+      "height": 3975
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

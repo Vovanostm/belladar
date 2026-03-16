@@ -1,0 +1,82 @@
+{
+  "id": "1:923",
+  "name": "Студия мебели, декора и дизайна",
+  "type": "TEXT",
+  "bounds": {
+    "x": -18980,
+    "y": -9673,
+    "width": 635,
+    "height": 40
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.104Z",
+  "screenshot_path": "../../screenshots/components/1-923.png",
+  "node": {
+    "id": "1:923",
+    "name": "Студия мебели, декора и дизайна",
+    "type": "TEXT",
+    "scrollBehavior": "SCROLLS",
+    "blendMode": "PASS_THROUGH",
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 1.6079540252685547,
+    "strokeAlign": "OUTSIDE",
+    "absoluteBoundingBox": {
+      "x": -18980,
+      "y": -9673,
+      "width": 635,
+      "height": 40
+    },
+    "absoluteRenderBounds": {
+      "x": -18976.92578125,
+      "y": -9668,
+      "width": 628.875,
+      "height": 38.181640625
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "CENTER"
+    },
+    "characters": "Студия мебели, декора и дизайна",
+    "characterStyleOverrides": [],
+    "styleOverrideTable": {},
+    "lineTypes": [
+      "NONE"
+    ],
+    "lineIndentations": [
+      0
+    ],
+    "style": {
+      "fontFamily": "Inter",
+      "fontPostScriptName": null,
+      "fontStyle": "Regular",
+      "fontWeight": 400,
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "fontSize": 40,
+      "textAlignHorizontal": "RIGHT",
+      "textAlignVertical": "TOP",
+      "letterSpacing": -1.2,
+      "lineHeightPx": 40,
+      "lineHeightPercent": 82.62911224365234,
+      "lineHeightPercentFontSize": 100,
+      "lineHeightUnit": "FONT_SIZE_%"
+    },
+    "layoutVersion": 5,
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

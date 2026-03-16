@@ -1,0 +1,106 @@
+{
+  "nodeId": "1:940",
+  "name": "Header",
+  "componentName": "Header",
+  "type": "organism",
+  "dimensions": { "width": 1440, "height": 132 },
+  "layout": "flex-col",
+  "children": [
+    {
+      "type": "topBar",
+      "height": 44,
+      "children": [
+        {
+          "type": "phoneNumbers",
+          "layout": "flex-row",
+          "gap": 10,
+          "children": [
+            {
+              "type": "phoneItem",
+              "icon": "Icons/Phone",
+              "iconSize": "16px",
+              "text": "8 (985) 923 90 39",
+              "fontSize": "12px",
+              "fontFamily": "Inter",
+              "color": "rgba(255,255,255,0.7)",
+              "tracking": "-0.24px"
+            },
+            {
+              "type": "phoneItem",
+              "icon": "Icons/Phone",
+              "text": "8 (495) 923 90 39",
+              "fontSize": "12px",
+              "fontFamily": "Inter",
+              "color": "rgba(255,255,255,0.7)"
+            }
+          ]
+        },
+        {
+          "type": "utilityLinks",
+          "layout": "flex-row",
+          "gap": 20,
+          "justify": "flex-end",
+          "children": [
+            { "type": "link", "text": "Доставка", "fontSize": "12px", "color": "rgba(255,255,255,0.7)" },
+            { "type": "link", "text": "Оплата", "fontSize": "12px", "color": "rgba(255,255,255,0.7)" },
+            { "type": "link", "text": "Блог", "fontSize": "12px", "color": "rgba(255,255,255,0.7)" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "divider",
+      "height": 0
+    },
+    {
+      "type": "mainNav",
+      "height": 88,
+      "layout": "flex-row",
+      "justify": "space-between",
+      "children": [
+        {
+          "type": "logo",
+          "width": 216,
+          "height": 61.714,
+          "asset": "w160nb5k5tmh7i5hjj 1"
+        },
+        {
+          "type": "navLinks",
+          "layout": "flex-row",
+          "gap": 20,
+          "children": [
+            { "text": "Каталог", "fontSize": "16px", "color": "#ffffff" },
+            { "text": "Бренды", "fontSize": "16px", "color": "#ffffff" },
+            { "text": "Комплектация", "fontSize": "16px", "color": "#ffffff" },
+            { "text": "Проекты", "fontSize": "16px", "color": "#ffffff" },
+            { "text": "О нас", "fontSize": "16px", "color": "#ffffff" },
+            { "text": "Контакты", "fontSize": "16px", "color": "#ffffff" }
+          ]
+        },
+        {
+          "type": "actionIcons",
+          "layout": "flex-row",
+          "gap": 20,
+          "children": [
+            { "type": "icon", "name": "Icons/Search", "size": 24 },
+            { "type": "icon", "name": "Icons/Person Outline", "size": 24 },
+            { "type": "icon", "name": "Icons/Favorite Border", "size": 24 },
+            { "type": "icon", "name": "Icons/Shopping Cart", "size": 24 }
+          ]
+        }
+      ]
+    }
+  ],
+  "usesComponents": ["Logo", "Phone icon", "Search icon", "PersonOutline icon", "FavoriteBorder icon", "ShoppingCart icon"],
+  "spacing": { "padding": "0 20px", "topBarGap": 10, "navGap": 20 },
+  "typography": {
+    "topBar": { "fontFamily": "Inter", "fontSize": "12px", "tracking": "-0.24px" },
+    "nav": { "fontFamily": "Inter", "fontSize": "16px", "tracking": "-0.32px" }
+  },
+  "colors": {
+    "text": "rgba(255,255,255,0.7)",
+    "navText": "#ffffff",
+    "background": "rgba(25,30,57,0)"
+  },
+  "responsiveBehavior": "Hamburger menu on mobile, full nav on desktop"
+}

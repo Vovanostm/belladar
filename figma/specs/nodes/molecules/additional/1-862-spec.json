@@ -1,0 +1,54 @@
+{
+  "nodeId": "1:862",
+  "name": "Checkbox",
+  "type": "molecule",
+  "dimensions": {
+    "width": 320,
+    "height": 32
+  },
+  "layout": {
+    "display": "flex",
+    "flexDirection": "row",
+    "gap": 8,
+    "alignItems": "flex-start",
+    "justifyContent": "flex-start"
+  },
+  "children": [
+    {
+      "nodeId": "1:863",
+      "role": "checkbox-icon",
+      "dimensions": { "width": 23, "height": 24 },
+      "assetUrl": "https://www.figma.com/api/mcp/asset/6041fb46-314d-4d6d-92ac-2aaae50664d3",
+      "state": "checked"
+    },
+    {
+      "nodeId": "1:866",
+      "role": "consent-text",
+      "content": "Нажимая кнопку «Отправить» я соглашаюсь с политикой конфиденциальности сайта",
+      "typography": {
+        "fontFamily": "Inter",
+        "fontWeight": 400,
+        "fontSize": 12,
+        "lineHeight": 1.3,
+        "color": "#ffffff"
+      },
+      "layout": {
+        "width": 271
+      }
+    }
+  ],
+  "spacing": {
+    "iconToText": 8
+  },
+  "colors": {
+    "text": "#ffffff",
+    "icon": "#ffffff"
+  },
+  "typography": {
+    "fontFamily": "Inter",
+    "fontWeight": 400,
+    "fontSize": 12,
+    "lineHeight": 1.3
+  },
+  "context": "Rendered on dark background (#191e39 primary-dark)"
+}

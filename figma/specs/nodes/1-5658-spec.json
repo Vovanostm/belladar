@@ -1,0 +1,55 @@
+{
+  "id": "1:5658",
+  "name": "m-menu",
+  "type": "FRAME",
+  "bounds": {
+    "x": -17379,
+    "y": -10253,
+    "width": 402,
+    "height": 808
+  },
+  "depth": 3,
+  "extracted_at": "2026-03-13T20:52:01.943Z",
+  "screenshot_path": "../../screenshots/components/1-5658.png",
+  "node": {
+    "id": "1:5658",
+    "name": "m-menu",
+    "type": "FRAME",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [],
+    "fills": [],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "absoluteBoundingBox": {
+      "x": -17379,
+      "y": -10253,
+      "width": 402,
+      "height": 808
+    },
+    "absoluteRenderBounds": {
+      "x": -17379,
+      "y": -10253,
+      "width": 402,
+      "height": 808
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

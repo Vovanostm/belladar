@@ -1,0 +1,7 @@
+/**
+ * Global styles — imports tokens and reset.
+ * Import this file in app.css or +layout.svelte.
+ */
+
+@import './tokens.css';
+@import './reset.css';

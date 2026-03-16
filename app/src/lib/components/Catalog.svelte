@@ -30,11 +30,11 @@
 </script>
 
 <section
-	class="w-full max-w-[1451px] mx-auto pl-[30px] pr-[30px] py-[var(--section-padding-y-fluid)]"
+	class="w-full max-w-[1451px] mx-auto pl-[30px] pr-[30px] py-5"
 	data-testid="catalog"
 >
 	<!-- Header: Каталог (left) + категории (right) -->
-	<div class="flex justify-between items-start mb-[62px]">
+	<div class="flex justify-between items-start mb-8">
 		<h2 class="text-[80px] font-display text-primary-dark leading-[80px]">
 			{title}
 		</h2>
@@ -44,13 +44,13 @@
 	</div>
 
 	<!-- Divider -->
-	<div class="w-full h-px bg-divider mb-[62px]"></div>
+	<div class="w-full h-px bg-divider mb-8"></div>
 
 	<!-- Category grid: 5 per row (desktop), last tile is orange CTA -->
-	<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-5 gap-y-[100px]">
-		{#each categories as category}
-			<a href="/catalog/{category.slug}" class="flex flex-col gap-4 group">
-				<div class="aspect-square bg-gray-200 rounded overflow-hidden">
+	<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-5 gap-y-5">
+		{#each categories as category (category.slug)}
+			<a href="/catalog/{category.slug}" class="flex flex-col gap-2 group">
+				<div class="aspect-square bg-[#ececec] rounded overflow-hidden">
 					<img
 						src={category.imageSrc}
 						alt={category.name}
@@ -62,10 +62,10 @@
 			</a>
 		{/each}
 		
-		<!-- Orange CTA tile (10th position) -->
+		<!-- Orange CTA tile (10th position) - Figma #ff7e2a -->
 		<a
 			href="/catalog"
-			class="aspect-square bg-accent rounded flex flex-col items-center justify-center gap-2 hover:bg-accent/90 transition-colors"
+			class="aspect-square bg-[#ff7e2a] rounded flex flex-col items-center justify-center gap-2 hover:bg-[#ff7e2a]/90 transition-colors"
 		>
 			<span class="text-white text-xl font-secondary">Каталог</span>
 			<ArrowUpRight class="w-6 h-6 text-white" />

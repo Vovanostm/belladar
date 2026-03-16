@@ -1,0 +1,182 @@
+{
+  "id": "1:853",
+  "name": "Frame 149",
+  "type": "FRAME",
+  "bounds": {
+    "x": -18017,
+    "y": -2801,
+    "width": 320,
+    "height": 28
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.103Z",
+  "screenshot_path": "../../screenshots/components/1-853.png",
+  "node": {
+    "id": "1:853",
+    "name": "Frame 149",
+    "type": "FRAME",
+    "scrollBehavior": "SCROLLS",
+    "children": [
+      {
+        "id": "1:854",
+        "name": "Ваше имя",
+        "type": "TEXT",
+        "scrollBehavior": "SCROLLS",
+        "blendMode": "PASS_THROUGH",
+        "fills": [
+          {
+            "opacity": 0.5,
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "OUTSIDE",
+        "absoluteBoundingBox": {
+          "x": -18017,
+          "y": -2801,
+          "width": 58,
+          "height": 16
+        },
+        "absoluteRenderBounds": {
+          "x": -18015.943359375,
+          "y": -2797.727294921875,
+          "width": 55.638671875,
+          "height": 8.880615234375
+        },
+        "constraints": {
+          "vertical": "TOP",
+          "horizontal": "LEFT"
+        },
+        "layoutAlign": "INHERIT",
+        "layoutGrow": 0,
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "characters": "Ваше имя",
+        "characterStyleOverrides": [],
+        "styleOverrideTable": {},
+        "lineTypes": [
+          "NONE"
+        ],
+        "lineIndentations": [
+          0
+        ],
+        "style": {
+          "fontFamily": "Inter",
+          "fontPostScriptName": null,
+          "fontStyle": "Regular",
+          "fontWeight": 400,
+          "textAutoResize": "WIDTH_AND_HEIGHT",
+          "fontSize": 12,
+          "textAlignHorizontal": "LEFT",
+          "textAlignVertical": "TOP",
+          "letterSpacing": 0,
+          "lineHeightPx": 15.59999942779541,
+          "lineHeightPercent": 107.41783905029297,
+          "lineHeightPercentFontSize": 130,
+          "lineHeightUnit": "FONT_SIZE_%"
+        },
+        "layoutVersion": 5,
+        "effects": [],
+        "interactions": [],
+        "complexStrokeProperties": {
+          "strokeType": "BASIC"
+        }
+      },
+      {
+        "id": "1:855",
+        "name": "Line 14",
+        "type": "LINE",
+        "scrollBehavior": "SCROLLS",
+        "blendMode": "PASS_THROUGH",
+        "fills": [],
+        "strokes": [
+          {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          }
+        ],
+        "strokeWeight": 1,
+        "strokeAlign": "CENTER",
+        "absoluteBoundingBox": {
+          "x": -18017,
+          "y": -2773,
+          "width": 320,
+          "height": 0
+        },
+        "absoluteRenderBounds": {
+          "x": -18017,
+          "y": -2774,
+          "width": 320,
+          "height": 1
+        },
+        "constraints": {
+          "vertical": "TOP",
+          "horizontal": "LEFT"
+        },
+        "layoutAlign": "STRETCH",
+        "layoutGrow": 0,
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "FIXED",
+        "effects": [],
+        "interactions": [],
+        "complexStrokeProperties": {
+          "strokeType": "BASIC"
+        }
+      }
+    ],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [],
+    "fills": [],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "layoutMode": "VERTICAL",
+    "counterAxisSizingMode": "FIXED",
+    "itemSpacing": 12,
+    "layoutWrap": "NO_WRAP",
+    "absoluteBoundingBox": {
+      "x": -18017,
+      "y": -2801,
+      "width": 320,
+      "height": 28
+    },
+    "absoluteRenderBounds": {
+      "x": -18017,
+      "y": -2801,
+      "width": 320,
+      "height": 28
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "HUG",
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

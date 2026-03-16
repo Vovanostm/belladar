@@ -1,0 +1,91 @@
+{
+  "nodeId": "1:1937",
+  "name": "SpecSection",
+  "figmaName": "Frame 357",
+  "componentType": "molecule",
+  "dimensions": {
+    "width": 650,
+    "height": 106
+  },
+  "structure": {
+    "layout": "flex",
+    "direction": "column",
+    "gap": 24,
+    "alignItems": "flex-start",
+    "children": [
+      {
+        "nodeId": "1:1938",
+        "type": "line",
+        "name": "Line 12",
+        "role": "separator",
+        "dimensions": { "width": 650, "height": 0 }
+      },
+      {
+        "nodeId": "1:1939",
+        "type": "text",
+        "content": "Размеры",
+        "role": "sectionTitle"
+      },
+      {
+        "nodeId": "1:1940",
+        "type": "frame",
+        "name": "Frame 353",
+        "layout": "flex",
+        "direction": "row",
+        "gap": 25,
+        "specs": [
+          { "key": "Ширина, мм", "value": "2400", "width": 85 },
+          { "key": "Глубина, мм", "value": "1100", "width": 83 },
+          { "key": "Высота, мм", "value": "750", "width": 79 },
+          { "key": "Материал", "value": "Шпон американского ореха", "width": "auto" }
+        ]
+      }
+    ]
+  },
+  "typography": {
+    "sectionTitle": {
+      "fontFamily": "Inter",
+      "fontWeight": 500,
+      "fontSize": 16,
+      "lineHeight": 1.1,
+      "color": "#1c1c1c"
+    },
+    "specLabel": {
+      "fontFamily": "Inter",
+      "fontWeight": 400,
+      "fontSize": 14,
+      "lineHeight": 1.3,
+      "color": "#8a8a8a"
+    },
+    "specValue": {
+      "fontFamily": "Inter",
+      "fontWeight": 400,
+      "fontSize": 14,
+      "lineHeight": 1.3,
+      "color": "#191e39"
+    }
+  },
+  "colors": {
+    "sectionTitle": "#1c1c1c",
+    "specLabel": "#8a8a8a",
+    "specValue": "#191e39",
+    "separator": "light gray (from asset)"
+  },
+  "spacing": {
+    "sectionGap": 24,
+    "specColumnsGap": 25,
+    "labelValueGap": 4
+  },
+  "assets": {
+    "line12": "https://www.figma.com/api/mcp/asset/2a245d8f-6f3f-40bb-a608-9a2ce02e0537"
+  },
+  "dataStructure": {
+    "title": "string",
+    "specs": [{ "key": "string", "value": "string" }]
+  },
+  "implementation": {
+    "stack": "Svelte 5",
+    "styling": "Tailwind / design tokens",
+    "dataTestId": "spec-section"
+  }
+}

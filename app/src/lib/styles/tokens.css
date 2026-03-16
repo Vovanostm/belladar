@@ -1,0 +1,143 @@
+/**
+ * Belledar Design Tokens — EXACT Figma values
+ * Source: _figma-analysis/tokens.json (Figma file DJBC63r2JueF1NbN1TxFzK, node 1:646)
+ * Fluid typography interpolates between 375px (mobile) and 1440px (desktop).
+ */
+
+:root {
+	/* ─── Breakpoints (for reference in media queries) ───────────────────── */
+	--bp-mobile: 375px;
+	--bp-tablet: 768px;
+	--bp-desktop: 1440px;
+	--bp-content-max: 1400px;
+
+	/* ─── Colors — EXACT hex values from Figma ────────────────────────────── */
+	--color-primary: #191e39;
+	--color-primary-dark: #191e39;
+	--color-primary-text: #1c1c1c;
+	--color-accent: #c78c55;
+	--color-accent-catalog: #ff7e2a;
+	--color-mid-gray: #d3d3d3;
+
+	/* Neutrals */
+	--color-neutral-a5a5a5: #a5a5a5;
+	--color-neutral-8a8a8a: #8a8a8a;
+	--color-neutral-d9d9d9: #d9d9d9;
+	--color-neutral-ececec: #ececec;
+
+	/* White variants */
+	--color-white: #ffffff;
+	--color-white-muted: rgba(255, 255, 255, 0.7);
+	--color-white-muted-50: rgba(255, 255, 255, 0.5);
+
+	/* Overlay & border */
+	--color-overlay: rgba(0, 0, 0, 0.2);
+	--color-border: rgba(255, 255, 255, 0.2);
+
+	/* ─── Typography — Font families ─────────────────────────────────────── */
+	--font-family-primary: 'Inter', system-ui, sans-serif;
+	--font-family-display: 'Zen Antique', serif;
+	--font-family-accent: 'Pais Alt', system-ui, sans-serif;
+	--font-family-secondary: 'Onest', system-ui, sans-serif;
+
+	/* Font weights */
+	--font-weight-regular: 400;
+	--font-weight-semibold: 600;
+
+	/* Line heights */
+	--line-height-none: 1;
+	--line-height-tight: 1.1;
+	--line-height-relaxed: 1.3;
+	--line-height-body: 1.4;
+
+	/* Letter spacing (exact px from Figma) */
+	--letter-spacing-12: -0.12px;
+	--letter-spacing-24: -0.24px;
+	--letter-spacing-32: -0.32px;
+	--letter-spacing-48: -0.48px;
+	--letter-spacing-60: -0.6px;
+	--letter-spacing-128: -1.28px;
+	--letter-spacing-4993: -0.4993px;
+
+	/* Fluid typography — clamp(min, preferred, max)
+	 * preferred = calc(min_px + (max_px - min_px) * ((100vw - 375px) / (1440 - 375)))
+	 * Viewport range: 375px → 1440px (1065px span)
+	 */
+	--font-size-80-fluid: clamp(40px, calc(40px + (80 - 40) * ((100vw - 375px) / 1065)), 80px);
+	--font-size-50-fluid: clamp(28px, calc(28px + (50 - 28) * ((100vw - 375px) / 1065)), 50px);
+	--font-size-40-fluid: clamp(24px, calc(24px + (40 - 24) * ((100vw - 375px) / 1065)), 40px);
+	--font-size-32-fluid: clamp(20px, calc(20px + (32 - 20) * ((100vw - 375px) / 1065)), 32px);
+	--font-size-20-fluid: clamp(16px, calc(16px + (20 - 16) * ((100vw - 375px) / 1065)), 20px);
+	--font-size-16-fluid: clamp(14px, calc(14px + (16 - 14) * ((100vw - 375px) / 1065)), 16px);
+	--font-size-14-fluid: clamp(12px, calc(12px + (14 - 12) * ((100vw - 375px) / 1065)), 14px);
+	--font-size-12-fluid: clamp(11px, calc(11px + (12 - 11) * ((100vw - 375px) / 1065)), 12px);
+
+	/* Fixed font sizes (rem, 16px base) */
+	--font-size-80: 5rem;
+	--font-size-50: 3.125rem;
+	--font-size-40: 2.5rem;
+	--font-size-32: 2rem;
+	--font-size-20: 1.25rem;
+	--font-size-16: 1rem;
+	--font-size-16-643: 1.0401875rem;
+	--font-size-14: 0.875rem;
+	--font-size-13-315: 0.8321875rem;
+	--font-size-12: 0.75rem;
+
+	/* ─── Spacing — rem (16px base) ──────────────────────────────────────── */
+	--space-xs: 0.25rem;   /* 4 */
+	--space-sm: 0.5rem;    /* 8 */
+	--space-md: 0.625rem;  /* 10 */
+	--space-base: 0.75rem; /* 12 */
+	--space-lg: 1rem;      /* 16 */
+	--space-xl: 1.25rem;   /* 20 */
+	--space-2xl: 1.5rem;   /* 24 */
+	--space-3xl: 2.125rem; /* 34 */
+	--space-4xl: 2.5rem;   /* 40 */
+	--space-5xl: 2.9375rem; /* 47 */
+
+	/* Gaps */
+	--gap-product-card: 0.9375rem;   /* 15 */
+	--gap-product-meta: 1rem;       /* 16 */
+	--gap-section-step: 1.25rem;    /* 20 */
+	--gap-section-step-inner: 1.5rem; /* 24 */
+	--gap-hero-cta: 2.125rem;       /* 34 */
+	--gap-footer-columns: 2.9375rem; /* 47 */
+
+	/* Padding */
+	--padding-container: 1.25rem;   /* 20 */
+	--padding-promo-bar: 20px;      /* Figma 1:935 uniform padding */
+	--spacing-container-padding: var(--padding-container);
+	--padding-hero-content-x: 8.625rem; /* 138 */
+
+	/* ─── Radii ──────────────────────────────────────────────────────────── */
+	--radius-sm: 4px;
+	--radius-md: 9px;
+	--radius-pill: 50px;
+
+	/* ─── Layout ─────────────────────────────────────────────────────────── */
+	--layout-design-width: 1440px;
+	--layout-content-max: 1400px;
+	--layout-header-total: 132px;
+	--layout-header-top-bar: 44px;
+	--layout-header-main: 88px;
+
+	/* Dimensions */
+	--dim-hero-w: 1440px;
+	--dim-hero-h: 805px;
+	--dim-portfolio-image-w: 690px;
+	--dim-portfolio-image-h: 400px;
+	--dim-product-card-large-w: 452px;
+	--dim-product-card-large-h: 683px;
+	--dim-product-card-large-image-h: 587px;
+	--dim-product-card-decor-w: 335px;
+	--dim-product-card-decor-h: 527px;
+	--dim-product-card-decor-image-h: 435px;
+	--dim-catalog-tile-w: 264px;
+	--dim-catalog-tile-h: 265px;
+	--dim-blog-card-w: 453px;
+	--dim-blog-card-h: 287px;
+	--dim-blog-card-image-h: 234px;
+	--dim-contact-form-w: 320px;
+	--dim-footer-h: 420px;
+}

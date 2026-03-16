@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 
 vi.hoisted(() => {
+	process.env.BITRIX24_MODE = 'mock';
 	process.env.BITRIX24_WEBHOOK_URL =
 		process.env.BITRIX24_WEBHOOK_URL || 'https://test.bitrix24.com/rest/1/xxx';
 });

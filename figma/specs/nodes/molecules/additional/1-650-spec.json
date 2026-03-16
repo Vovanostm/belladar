@@ -1,0 +1,67 @@
+{
+  "nodeId": "1:650",
+  "name": "PortfolioItem",
+  "type": "molecule",
+  "dimensions": {
+    "width": 458,
+    "height": 188
+  },
+  "layout": {
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": 24,
+    "alignItems": "flex-start",
+    "justifyContent": "flex-start"
+  },
+  "children": [
+    {
+      "nodeId": "1:651",
+      "role": "title",
+      "content": "Интерьер загородного дома",
+      "typography": {
+        "fontFamily": "Inter",
+        "fontWeight": 400,
+        "fontSize": 32,
+        "lineHeight": 1,
+        "color": "#191e39"
+      }
+    },
+    {
+      "nodeId": "1:652",
+      "role": "description",
+      "content": "Наша мебель разработана специально для рабочих пространств. Стулья имеют возможностью штабелирования и в два раза легче обычных школьных. Так же они имеют эластичную спинку и пружинят по высоте. Мы разработали модульные диваны и пуфы. С их помощью возможно составить многофункциональные композиции.",
+      "typography": {
+        "fontFamily": "Inter",
+        "fontWeight": 400,
+        "fontSize": 16,
+        "lineHeight": 1.4,
+        "letterSpacing": -0.48,
+        "color": "#191e39"
+      },
+      "layout": {
+        "minWidth": "100%",
+        "width": "min-content"
+      }
+    }
+  ],
+  "spacing": {
+    "titleToDescription": 24
+  },
+  "colors": {
+    "title": "#191e39",
+    "description": "#191e39"
+  },
+  "typography": {
+    "title": {
+      "fontFamily": "Inter",
+      "fontSize": 32,
+      "lineHeight": 1
+    },
+    "description": {
+      "fontFamily": "Inter",
+      "fontSize": 16,
+      "lineHeight": 1.4,
+      "letterSpacing": -0.48
+    }
+  }
+}

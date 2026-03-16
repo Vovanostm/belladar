@@ -1,0 +1,82 @@
+{
+  "nodeId": "35:1617",
+  "name": "Frame 1184 (Catalog Section)",
+  "type": "frame",
+  "position": {
+    "x": -11,
+    "y": 1866
+  },
+  "dimensions": {
+    "width": 1451,
+    "height": 818,
+    "note": "Implementation renders at 880px height (+62px, +7.6%). Width should be 1440px (viewport), not 1451px."
+  },
+  "header": {
+    "title": {
+      "nodeId": "1:678",
+      "text": "Каталог",
+      "position": { "x": 30, "y": 0 },
+      "size": { "width": 308, "height": 58 }
+    },
+    "sublabel": {
+      "nodeId": "1:679",
+      "text": "категории",
+      "position": { "x": 1271, "y": 34 },
+      "size": { "width": 160, "height": 23 }
+    },
+    "divider": {
+      "nodeId": "1:690",
+      "name": "Line 5",
+      "position": { "x": 31, "y": 93 },
+      "length": 1400
+    }
+  },
+  "grid": {
+    "layout": "5x2",
+    "tileSize": { "width": 264, "height": 265 },
+    "tilesTopRow": [
+      { "nodeId": "1:902", "position": { "x": 31, "y": 155 }, "category": "Тумбы" },
+      { "nodeId": "1:904", "position": { "x": 315, "y": 155 }, "category": "Столы" },
+      { "nodeId": "1:906", "position": { "x": 599, "y": 155 }, "category": "Диваны" },
+      { "nodeId": "1:908", "position": { "x": 883, "y": 155 }, "category": "Шкафы" },
+      { "nodeId": "1:910", "position": { "x": 1167, "y": 155 }, "category": "Стулья" }
+    ],
+    "tilesBottomRow": [
+      { "nodeId": "1:903", "position": { "x": 31, "y": 518 }, "category": "Кресла" },
+      { "nodeId": "1:905", "position": { "x": 315, "y": 518 }, "category": "Кровати" },
+      { "nodeId": "1:907", "position": { "x": 599, "y": 518 }, "category": "Для ванной" },
+      { "nodeId": "1:909", "position": { "x": 883, "y": 518 }, "category": "Прочее" },
+      { "nodeId": "1:911", "position": { "x": 1167, "y": 518 }, "category": "Orange CTA 'Каталог'" }
+    ],
+    "gaps": {
+      "horizontal": 284,
+      "vertical": 363,
+      "note": "Gap between columns: 315-31=284, 599-315=284. Gap between rows: 518-155=363"
+    }
+  },
+  "categoryLabels": [
+    { "nodeId": "1:680", "text": "Тумбы", "position": { "x": 31, "y": 432 } },
+    { "nodeId": "1:682", "text": "Столы", "position": { "x": 315, "y": 432 } },
+    { "nodeId": "1:684", "text": "Диваны", "position": { "x": 599, "y": 432 } },
+    { "nodeId": "1:686", "text": "Шкафы", "position": { "x": 883, "y": 432 } },
+    { "nodeId": "1:688", "text": "Стулья", "position": { "x": 1167, "y": 432 } },
+    { "nodeId": "1:681", "text": "Кресла", "position": { "x": 31, "y": 795 } },
+    { "nodeId": "1:683", "text": "Кровати", "position": { "x": 315, "y": 795 } },
+    { "nodeId": "1:685", "text": "Для ванной", "position": { "x": 599, "y": 795 } },
+    { "nodeId": "1:687", "text": "Прочее", "position": { "x": 883, "y": 795 } }
+  ],
+  "cta": {
+    "nodeId": "1:941",
+    "name": "Frame 1081",
+    "position": { "x": 1245, "y": 640 },
+    "dimensions": { "width": 111, "height": 22 },
+    "text": "Каталог"
+  },
+  "implementation_issues": [
+    {
+      "severity": "WARNING",
+      "issue": "Height mismatch: Figma 818px vs Implementation 880px (+62px)",
+      "investigation_needed": "Compare section padding, header height, grid gaps with implementation"
+    }
+  ]
+}

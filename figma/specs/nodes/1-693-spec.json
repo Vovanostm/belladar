@@ -1,0 +1,53 @@
+{
+  "id": "1:693",
+  "name": "Rectangle 4",
+  "type": "RECTANGLE",
+  "bounds": {
+    "x": -19097,
+    "y": -9075,
+    "width": 453,
+    "height": 496
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.095Z",
+  "screenshot_path": "../../screenshots/components/1-693.png",
+  "node": {
+    "id": "1:693",
+    "name": "Rectangle 4",
+    "type": "RECTANGLE",
+    "scrollBehavior": "SCROLLS",
+    "blendMode": "PASS_THROUGH",
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "type": "IMAGE",
+        "scaleMode": "FILL",
+        "imageRef": "9194eb0363c343bd65fc25f0bd95c58bcacc0d30"
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 3.051546096801758,
+    "strokeAlign": "INSIDE",
+    "absoluteBoundingBox": {
+      "x": -19097,
+      "y": -9075,
+      "width": 453,
+      "height": 496
+    },
+    "absoluteRenderBounds": {
+      "x": -19097,
+      "y": -9075,
+      "width": 453,
+      "height": 496
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

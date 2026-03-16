@@ -1,0 +1,110 @@
+{
+  "nodeId": "1:798",
+  "name": "ContactsSection",
+  "componentName": "ContactsSection",
+  "type": "organism",
+  "dimensions": { "width": 1165, "height": 333 },
+  "layout": "flex-row",
+  "children": [
+    {
+      "type": "contactInfo",
+      "width": 572,
+      "layout": "flex-col",
+      "gap": 40,
+      "children": [
+        {
+          "type": "title",
+          "text": "Контакты",
+          "fontSize": "80px",
+          "fontFamily": "Zen Antique",
+          "color": "#191e39"
+        },
+        {
+          "type": "addressBlock",
+          "layout": "flex-col",
+          "gap": 20,
+          "width": 269,
+          "children": [
+            {
+              "type": "brand",
+              "text": "BELLEDAR",
+              "fontSize": "32px",
+              "fontFamily": "Inter",
+              "color": "#d3d3d3",
+              "tracking": "-1.28px"
+            },
+            {
+              "type": "address",
+              "text": "Москва, Винницкая, дом 8, корпус 3",
+              "fontSize": "16px",
+              "fontWeight": "semibold",
+              "fontFamily": "Inter",
+              "color": "#191e39",
+              "tracking": "-0.48px"
+            },
+            {
+              "type": "hours",
+              "text": "С 11:00 до 20:00",
+              "fontSize": "16px",
+              "fontWeight": "semibold",
+              "fontFamily": "Inter",
+              "color": "#191e39"
+            }
+          ]
+        },
+        {
+          "type": "phoneNumbers",
+          "layout": "flex-row",
+          "gap": 20,
+          "children": [
+            {
+              "type": "phoneItem",
+              "icon": "Icons/Phone",
+              "iconSize": 16,
+              "text": "8 (985) 923 90 39",
+              "fontSize": "16px",
+              "fontFamily": "Inter",
+              "color": "#191e39"
+            },
+            {
+              "type": "phoneItem",
+              "icon": "Icons/Phone",
+              "text": "8 (495) 923 90 39",
+              "fontSize": "16px",
+              "fontFamily": "Inter",
+              "color": "#191e39"
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "component": "LinkWithArrow",
+          "text": "Оставить заявку на дизайн",
+          "fontSize": "16.643px",
+          "fontFamily": "Onest",
+          "color": "#191e39",
+          "gap": 10
+        }
+      ]
+    },
+    {
+      "type": "mapImage",
+      "position": { "left": 592, "top": 0 },
+      "dimensions": { "width": 573, "height": 333 },
+      "asset": "image 124"
+    }
+  ],
+  "usesComponents": ["LinkWithArrow", "Phone icon", "MapEmbed"],
+  "spacing": { "padding": "80px 20px", "blockGap": 40, "addressGap": 20 },
+  "typography": {
+    "title": { "fontSize": "80px", "fontFamily": "Zen Antique", "color": "#191e39" },
+    "brand": { "fontSize": "32px", "fontFamily": "Inter", "color": "#d3d3d3" },
+    "address": { "fontSize": "16px", "fontWeight": "semibold", "fontFamily": "Inter" },
+    "phone": { "fontSize": "16px", "fontFamily": "Inter" }
+  },
+  "colors": {
+    "primary": "#191e39",
+    "secondary": "#d3d3d3"
+  },
+  "responsiveBehavior": "Two-column layout stacks vertically on mobile"
+}

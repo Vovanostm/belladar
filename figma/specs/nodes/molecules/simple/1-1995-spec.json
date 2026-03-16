@@ -1,0 +1,45 @@
+{
+  "nodeId": "1:1995",
+  "name": "QuantitySelector",
+  "componentName": "QuantitySelector",
+  "type": "molecule",
+  "dimensions": {
+    "width": 138,
+    "height": 56
+  },
+  "children": [
+    {
+      "type": "icon",
+      "name": "Remove",
+      "size": "24x24",
+      "nodeId": "1:1996",
+      "role": "decrement"
+    },
+    {
+      "type": "text",
+      "content": "1",
+      "fontSize": "16px",
+      "fontFamily": "Inter",
+      "fontWeight": 400,
+      "color": "#191e39",
+      "letterSpacing": "-0.32px",
+      "lineHeight": 1,
+      "role": "quantity"
+    },
+    {
+      "type": "icon",
+      "name": "Add",
+      "size": "24x24",
+      "nodeId": "1:1998",
+      "role": "increment"
+    }
+  ],
+  "spacing": {
+    "gap": "17px",
+    "paddingX": "24px",
+    "paddingY": "16px"
+  },
+  "layout": "flex-row",
+  "alignItems": "center",
+  "border": "1px solid rgba(25,30,57,0.2)"
+}

@@ -1,0 +1,36 @@
+{
+  "nodeId": "1-4566",
+  "page": "brand-detail",
+  "viewport": "mobile",
+  "figmaFileKey": "DJBC63r2JueF1NbN1TxFzK",
+  "extractedAt": "2026-03-13",
+  "designTokens": {
+    "colors": {
+      "primary": "#191e39",
+      "accent": "#ff7e2a",
+      "secondary": "#f5f5f5",
+      "placeholder": "#848484",
+      "label": "#a5a5a5"
+    },
+    "typography": {
+      "fontFamily": "Zen Antique, Inter, sans-serif",
+      "brandName": { "size": "20px", "color": "accent" },
+      "h1": { "size": "40px", "weight": "normal" },
+      "body": { "size": "16px", "weight": "normal", "letterSpacing": "-0.48px" },
+      "productPrice": { "size": "14.23px", "weight": "semibold" },
+      "productMeta": { "size": "10.672px" }
+    },
+    "spacing": {
+      "mobileWidth": "402px",
+      "padding": "20px",
+      "productCardGap": "9.783px",
+      "filterGap": "10px"
+    },
+    "layout": {
+      "productImageHeight": "386.874px",
+      "footerBg": "#191e39"
+    },
+    "components": ["MHeader", "BrandDescription", "CategoryFilter", "SortFilter", "ProductGrid", "Footer"]
+  },
+  "filters": ["Категория", "Сначала дешевле"]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "1:695",
+  "name": "Белледар — студия мебели, декора и дизайна.",
+  "type": "TEXT",
+  "bounds": {
+    "x": -18624,
+    "y": -9348,
+    "width": 927,
+    "height": 86
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.096Z",
+  "screenshot_path": "../../screenshots/components/1-695.png",
+  "node": {
+    "id": "1:695",
+    "name": "Белледар — студия мебели, декора и дизайна.",
+    "type": "TEXT",
+    "scrollBehavior": "SCROLLS",
+    "blendMode": "PASS_THROUGH",
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 0.09872142225503922,
+          "g": 0.11724542081356049,
+          "b": 0.22468449175357819,
+          "a": 1
+        }
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 2.0473697185516357,
+    "strokeAlign": "OUTSIDE",
+    "absoluteBoundingBox": {
+      "x": -18624,
+      "y": -9348,
+      "width": 927,
+      "height": 86
+    },
+    "absoluteRenderBounds": {
+      "x": -18624.05078125,
+      "y": -9351.75,
+      "width": 922.296875,
+      "height": 100.099609375
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "characters": "                 Белледар — студия мебели, декора и дизайна.",
+    "characterStyleOverrides": [],
+    "styleOverrideTable": {},
+    "lineTypes": [
+      "NONE"
+    ],
+    "lineIndentations": [
+      0
+    ],
+    "style": {
+      "fontFamily": "Zen Antique",
+      "fontPostScriptName": "ZenAntique-Regular",
+      "fontStyle": "Regular",
+      "fontWeight": 400,
+      "textAutoResize": "HEIGHT",
+      "fontSize": 50,
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "leadingTrim": "CAP_HEIGHT",
+      "letterSpacing": 0,
+      "lineHeightPx": 50,
+      "lineHeightPercent": 69.06077575683594,
+      "lineHeightPercentFontSize": 100,
+      "lineHeightUnit": "FONT_SIZE_%"
+    },
+    "layoutVersion": 5,
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

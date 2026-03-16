@@ -1,0 +1,93 @@
+{
+  "nodeId": "1:921",
+  "name": "Hero",
+  "componentName": "HeroSection",
+  "type": "organism",
+  "dimensions": { "width": 1440, "height": 805 },
+  "layout": "relative",
+  "children": [
+    {
+      "type": "backgroundImage",
+      "position": "absolute",
+      "dimensions": { "width": 1440, "height": 805 },
+      "overlay": "rgba(0,0,0,0.2)"
+    },
+    {
+      "type": "promoBanner",
+      "position": "absolute",
+      "top": 514,
+      "left": "calc(50% - 334.5px)",
+      "layout": "flex-row",
+      "gap": 20,
+      "padding": "0 21px",
+      "border": "1px solid rgba(255,255,255,0.2)",
+      "borderRadius": "50px",
+      "height": 44,
+      "children": [
+        {
+          "type": "text",
+          "text": "Зарегистрируйтесь на сайте и получите скидку 10% на первую покупку!",
+          "fontSize": "12px",
+          "fontFamily": "Inter",
+          "color": "#ffffff"
+        },
+        {
+          "type": "icon",
+          "name": "Icons/Cancel",
+          "size": 24
+        }
+      ]
+    },
+    {
+      "type": "mainTitle",
+      "position": "absolute",
+      "top": 580,
+      "left": "calc(50% + 52px)",
+      "text": "Студия мебели, декора и дизайна",
+      "fontSize": "40px",
+      "fontFamily": "Inter",
+      "color": "#ffffff",
+      "tracking": "-1.2px",
+      "textAlign": "right"
+    },
+    {
+      "type": "ctaLinks",
+      "position": "absolute",
+      "top": 642,
+      "left": 138,
+      "layout": "flex-row",
+      "gap": 34,
+      "children": [
+        {
+          "type": "LinkWithArrow",
+          "text": "Перейти в каталог",
+          "fontSize": "16.643px",
+          "fontFamily": "Onest",
+          "color": "#ffffff"
+        },
+        {
+          "type": "LinkWithArrow",
+          "text": "Заказать дизайн",
+          "fontSize": "16.643px",
+          "fontFamily": "Onest",
+          "color": "#ffffff"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "component": "Header",
+      "nodeId": "1:3913"
+    }
+  ],
+  "usesComponents": ["Header", "LinkWithArrow", "Icons/Cancel", "BackgroundImage"],
+  "spacing": { "ctaGap": 34, "padding": "20px" },
+  "typography": {
+    "title": { "fontSize": "40px", "fontFamily": "Inter" },
+    "cta": { "fontSize": "16.643px", "fontFamily": "Onest" }
+  },
+  "colors": {
+    "text": "#ffffff",
+    "overlay": "rgba(0,0,0,0.2)"
+  }
+}

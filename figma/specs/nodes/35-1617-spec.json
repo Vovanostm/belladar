@@ -1,0 +1,16 @@
+{
+  "nodeId": "35:1617",
+  "name": "Frame 1184",
+  "section": "CatalogSection",
+  "type": "FRAME",
+  "parent": "main - var 3",
+  "absolutePosition": { "x": -11, "y": 1866 },
+  "size": { "width": 1451, "height": 818 },
+  "children": ["1:678", "1:679", "1:690", "1:902", "1:903", "1:904", "1:905", "1:906", "1:907", "1:908", "1:909", "1:910", "1:911", "1:941"],
+  "screenshotPath": "figma/specs/screenshots/home/catalog/35-1617.png",
+  "figmaUrl": "https://www.figma.com/design/DJBC63r2JueF1NbN1TxFzK/Untitled?node-id=35-1617",
+  "catalogTiles": {
+    "size": { "width": 264, "height": 265 },
+    "gap": 20
+  }
+}

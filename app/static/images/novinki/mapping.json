@@ -1,0 +1,31 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "image": "product-1.png",
+      "name": "Кресло фабрика Vittorio Grifoni",
+      "category": "Кресла",
+      "article": "арт.2061",
+      "price": "40 000 ₽",
+      "slug": "kreslo-fabrika-vittorio-grifoni"
+    },
+    {
+      "id": 2,
+      "image": "product-2.png",
+      "name": "Подсвечник Vittorio Grifoni",
+      "category": "Декор",
+      "article": "арт.2031",
+      "price": "20 000 ₽",
+      "slug": "podsvechnik-vittorio-grifoni"
+    },
+    {
+      "id": 3,
+      "image": "product-3.png",
+      "name": "Диффузор Vittorio Grifoni",
+      "category": "Декор",
+      "article": "арт.4123",
+      "price": "5 000 ₽",
+      "slug": "diffuzor-vittorio-grifoni"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "nodeId": "1-4941",
+  "page": "product-detail",
+  "viewport": "mobile",
+  "figmaFileKey": "DJBC63r2JueF1NbN1TxFzK",
+  "extractedAt": "2026-03-13",
+  "designTokens": {
+    "colors": {
+      "primary": "#1c1c1c",
+      "accent": "#ff7e2a",
+      "secondary": "#f5f5f5",
+      "footerBg": "#191e39",
+      "imageBg": "#eee",
+      "addToCartBg": "#191e39",
+      "favoriteBg": "#ff7e2a",
+      "label": "#8a8a8a",
+      "muted": "rgba(28,28,28,0.5)"
+    },
+    "typography": {
+      "fontFamily": "Zen Antique, Inter, Pais Alt, sans-serif",
+      "productTitle": { "size": "48px", "weight": "normal" },
+      "body": { "size": "16px", "weight": "normal" },
+      "price": { "size": "16px" },
+      "availability": { "size": "16px", "color": "accent" },
+      "sectionHeading": { "size": "16px", "weight": "medium" },
+      "similarProductPrice": { "size": "10.549px", "weight": "semibold" }
+    },
+    "spacing": {
+      "mobileWidth": "402px",
+      "padding": "20px",
+      "sectionGap": "40px",
+      "colorSwatchSize": "40px"
+    },
+    "layout": {
+      "tabs": ["Описание", "Характеристики", "Отзывы"],
+      "dimensions": ["Ширина, мм", "Глубина, мм", "Высота, мм", "Материал"]
+    },
+    "components": ["MHeader", "ProductImage", "ProductInfo", "QuantitySelector", "AddToCart", "FavoriteButton", "Description", "Dimensions", "Colors", "General", "SimilarProducts", "Footer"]
+  },
+  "sections": ["header", "product-image", "product-info", "description", "dimensions", "colors", "general", "similar-products", "footer"]
+}

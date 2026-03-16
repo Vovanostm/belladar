@@ -1,29 +1,158 @@
-/** @type {import('tailwindcss').Config} */
+/**
+ * Tailwind config - design tokens from Figma specs
+ * All values reference CSS variables from design-system.css
+ * Source: figma/specs/*.json (11 spec files)
+ *
+ * @type {import('tailwindcss').Config}
+ */
 export default {
 	content: ['./src/**/*.{html,js,svelte,ts}'],
 	theme: {
 		extend: {
 			colors: {
-				primary: {
-					DEFAULT: '#1c1c1c',
-					light: '#2d2d2d',
-					dark: '#000000'
-				},
-				secondary: {
-					DEFAULT: '#f5f5f5',
-					light: '#ffffff',
-					dark: '#e5e5e5'
-				},
-				accent: {
-					DEFAULT: '#c78c55',
-					light: '#e6c9a8',
-					dark: '#b8845a'
-				}
+				primary: 'var(--color-primary)',
+				'primary-dark': 'var(--color-primary-dark)',
+				secondary: 'var(--color-secondary)',
+				accent: 'var(--color-accent)',
+				'accent-hover': 'var(--color-accent-hover)',
+				'accent-mobile': 'var(--color-accent-mobile)',
+				'header-dark': 'var(--color-header-dark)',
+				surface: 'var(--color-surface)',
+				'surface-alt': 'var(--color-surface-alt)',
+				'primary-dark-alt': 'var(--color-primary-dark-alt)',
+				placeholder: 'var(--color-placeholder)',
+				'placeholder-hover': 'var(--color-placeholder-hover)',
+				'image-placeholder': 'var(--color-image-placeholder)',
+				'image-bg': 'var(--color-image-bg)',
+				muted: 'var(--color-muted)',
+				'placeholder-text': 'var(--color-placeholder-text)',
+				label: 'var(--color-label)',
+				'label-muted': 'var(--color-label-muted)',
+				'mid-gray': 'var(--color-mid-gray)',
+				divider: 'var(--color-divider)',
+				footer: 'var(--color-footer)',
+				error: 'var(--color-error)',
+				white: 'var(--color-white)',
+				black: 'var(--color-black)',
+				overlay: 'var(--color-overlay)',
+				'text-on-dark': 'var(--color-text-on-dark)',
+				'on-dark': 'var(--color-text-on-dark)', /* alias for text-on-dark utility */
+				'text-muted-on-dark': 'var(--color-text-muted-on-dark)',
+				'menu-bg': 'var(--color-menu-bg)',
+				'footer-bg': 'var(--color-footer-bg)',
+				'add-to-cart-bg': 'var(--color-add-to-cart-bg)',
+				'favorite-bg': 'var(--color-favorite-bg)',
 			},
 			fontFamily: {
-				sans: ['Onest', 'system-ui', 'sans-serif']
-			}
-		}
+				sans: ['var(--font-family-primary)'],
+				secondary: ['var(--font-family-secondary)'],
+				accent: ['var(--font-family-accent)'],
+				display: ['var(--font-family-display)'],
+				brand: ['var(--font-family-brand)'],
+			},
+			fontSize: {
+				'2xs': ['var(--text-2xs)', { lineHeight: 'var(--leading-none)' }],
+				'2xs-similar': ['var(--text-2xs-similar)', { lineHeight: 'var(--leading-none)' }],
+				'2xs-meta': ['var(--text-2xs-meta)', { lineHeight: 'var(--leading-none)' }],
+				xs: ['var(--text-xs)', { lineHeight: 'var(--leading-relaxed)' }],
+				sm: ['var(--text-sm)', { lineHeight: 'var(--leading-none)' }],
+				'sm-alt': ['var(--text-sm-alt)', { lineHeight: 'var(--leading-none)' }],
+				base: ['var(--text-base)', { lineHeight: 'var(--leading-relaxed)' }],
+				'base-alt': ['var(--text-base-alt)', { lineHeight: 'var(--leading-none)' }],
+				search: ['var(--text-search)', { lineHeight: 'var(--leading-none)' }],
+				md: ['var(--text-md)', { lineHeight: 'var(--leading-tight)' }],
+				lg: ['var(--text-lg)', { lineHeight: 'var(--leading-tight)' }],
+				xl: ['var(--text-xl)', { lineHeight: 'var(--leading-none)' }],
+				'2xl': ['var(--text-2xl)', { lineHeight: 'var(--leading-none)' }],
+				'3xl': ['var(--text-3xl)', { lineHeight: 'var(--leading-none)' }],
+				'4xl': ['var(--text-4xl)', { lineHeight: 'var(--leading-none)' }],
+				'5xl': ['var(--text-5xl)', { lineHeight: 'var(--leading-none)' }],
+				hero: ['var(--text-hero)', { lineHeight: 'var(--leading-none)', letterSpacing: 'var(--tracking-hero)' }],
+				/* Fluid typography - use for responsive scaling */
+				'h1-fluid': ['var(--text-h1-fluid)', { lineHeight: 'var(--leading-none)' }],
+				'h2-fluid': ['var(--text-h2-fluid)', { lineHeight: 'var(--leading-none)' }],
+				'hero-fluid': ['var(--text-hero-fluid)', { lineHeight: 'var(--leading-none)', letterSpacing: 'var(--tracking-hero)' }],
+				'footer-title-fluid': ['var(--text-footer-title-fluid)', { lineHeight: 'var(--leading-none)' }],
+				'product-price-fluid': ['var(--text-product-price-fluid)', { lineHeight: 'var(--leading-none)' }],
+				'product-name-fluid': ['var(--text-product-name-fluid)', { lineHeight: 'var(--leading-none)' }],
+				'category-label-fluid': ['var(--text-category-label-fluid)', { lineHeight: 'var(--leading-none)' }],
+			},
+			letterSpacing: {
+				'2xs': 'var(--tracking-2xs)',
+				'2xs-alt': 'var(--tracking-2xs-alt)',
+				'2xs-meta': 'var(--tracking-2xs-meta)',
+				'2xs-label': 'var(--tracking-2xs-label)',
+				xs: 'var(--tracking-xs)',
+				sm: 'var(--tracking-sm)',
+				search: 'var(--tracking-sm)',
+				base: 'var(--tracking-base)',
+				md: 'var(--tracking-md)',
+				lg: 'var(--tracking-lg)',
+				xl: 'var(--tracking-xl)',
+				'2xl': 'var(--tracking-2xl)',
+				'2xl-alt': 'var(--tracking-2xl-alt)',
+				'3xl': 'var(--tracking-3xl)',
+				'4xl': 'var(--tracking-4xl)',
+				'5xl': 'var(--tracking-5xl)',
+				'6xl': 'var(--tracking-6xl)',
+				hero: 'var(--tracking-hero)',
+			},
+			spacing: {
+				0: 'var(--space-0)',
+				1: 'var(--space-1)',
+				'1.5': 'var(--space-1-5)',
+				2: 'var(--space-2)',
+				'2.5': 'var(--space-2-5)',
+				3: 'var(--space-3)',
+				4: 'var(--space-4)',
+				'4.25': 'var(--space-4-25)',
+				'4.75': 'var(--space-4-75)',
+				5: 'var(--space-5)',
+				6: 'var(--space-6)',
+				7: 'var(--space-7)',
+				'7.75': 'var(--space-7-75)',
+				8: 'var(--space-8)',
+				9: 'var(--space-9)',
+				'9.75': 'var(--space-9-75)',
+				10: 'var(--space-10)',
+				12: 'var(--space-12)',
+				14: 'var(--space-14)',
+				15: 'var(--space-15)',
+				16: 'var(--space-16)',
+				20: 'var(--space-20)',
+				24: 'var(--space-24)',
+			},
+			maxWidth: {
+				content: 'var(--max-width-content)',
+				screen: 'var(--max-width-screen)',
+				mobile: 'var(--max-width-mobile)',
+				'mobile-sm': 'var(--max-width-mobile-sm)',
+			},
+			borderRadius: {
+				sm: 'var(--radius-sm)',
+				md: 'var(--radius-md)',
+				card: 'var(--radius-card)',
+				pill: 'var(--radius-pill)',
+				button: 'var(--radius-button)',
+			},
+			borderWidth: {
+				button: 'var(--border-width-button)',
+			},
+			boxShadow: {
+				sm: 'var(--shadow-sm)',
+				md: 'var(--shadow-md)',
+				lg: 'var(--shadow-lg)',
+			},
+			transitionDuration: {
+				fast: 'var(--duration-fast)',
+				normal: 'var(--duration-normal)',
+				slow: 'var(--duration-slow)',
+			},
+			transitionTimingFunction: {
+				default: 'var(--ease-default)',
+				'in-out': 'var(--ease-in-out)',
+			},
+		},
 	},
-	plugins: [require('@tailwindcss/typography')]
-};
+	plugins: [require('@tailwindcss/typography')],
+}

@@ -1,0 +1,123 @@
+{
+  "source": "Figma metadata node 1:247",
+  "extractedAt": "2026-03-13",
+  "designWidth": 1440,
+  "pages": [
+    {
+      "name": "Belledar",
+      "nodeId": "1:247",
+      "designWidth": 56921,
+      "sections": [
+        {
+          "name": "HeroSection",
+          "nodeId": "1:921",
+          "components": [
+            { "name": "Rectangle 1", "nodeId": "1:922", "type": "RECTANGLE", "role": "background" },
+            { "name": "HeroSubtitle", "nodeId": "1:923", "type": "TEXT" },
+            { "name": "HeroCTAs", "nodeId": "1:924", "type": "FRAME" },
+            { "name": "PromoBanner", "nodeId": "1:935", "type": "FRAME" },
+            { "name": "Header", "nodeId": "1:940", "type": "INSTANCE" }
+          ]
+        },
+        {
+          "name": "Header",
+          "nodeId": "1:940",
+          "type": "INSTANCE",
+          "components": [
+            { "name": "TopBar", "type": "FRAME" },
+            { "name": "MainNav", "type": "FRAME" },
+            { "name": "Logo", "nodeId": "1:868", "type": "FRAME" }
+          ]
+        },
+        {
+          "name": "AboutSection",
+          "nodeId": "1:691",
+          "components": [
+            { "name": "Vector", "nodeId": "1:692", "type": "VECTOR" },
+            { "name": "Rectangle 4", "nodeId": "1:693", "type": "RECTANGLE" },
+            { "name": "Rectangle 5", "nodeId": "1:694", "type": "RECTANGLE" },
+            { "name": "AboutHeading", "nodeId": "1:695", "type": "TEXT" },
+            { "name": "AboutSteps", "nodeId": "1:697", "type": "FRAME" },
+            { "name": "LearnMoreLink", "nodeId": "1:712", "type": "FRAME" }
+          ]
+        },
+        {
+          "name": "CatalogSection",
+          "nodeId": "35:1617",
+          "components": [
+            { "name": "CatalogTitle", "nodeId": "1:678", "type": "TEXT" },
+            { "name": "CategoryGrid", "type": "FRAME" },
+            { "name": "CatalogLink", "nodeId": "1:941", "type": "FRAME" }
+          ]
+        },
+        {
+          "name": "PortfolioSection",
+          "nodeId": "1:647",
+          "components": [
+            { "name": "PortfolioTitle", "nodeId": "1:648", "type": "TEXT" },
+            { "name": "ProjectCard", "nodeId": "1:662", "type": "RECTANGLE" },
+            { "name": "ProjectCard", "nodeId": "1:663", "type": "RECTANGLE" },
+            { "name": "ProjectCard", "nodeId": "1:664", "type": "RECTANGLE" }
+          ]
+        },
+        {
+          "name": "NovinkiSection",
+          "nodeId": "1:717",
+          "components": [
+            { "name": "NovinkiTitle", "nodeId": "1:718", "type": "TEXT" },
+            { "name": "ProductCard", "nodeId": "1:726", "type": "FRAME" },
+            { "name": "ProductCard", "nodeId": "1:735", "type": "FRAME" },
+            { "name": "ProductCard", "nodeId": "1:744", "type": "FRAME" }
+          ]
+        },
+        {
+          "name": "NovinkiDecorSection",
+          "nodeId": "1:753",
+          "components": [
+            { "name": "NovinkiDecorTitle", "nodeId": "1:754", "type": "TEXT" },
+            { "name": "DecorProductCard", "nodeId": "1:762", "type": "FRAME" },
+            { "name": "DecorProductCard", "nodeId": "1:771", "type": "FRAME" },
+            { "name": "DecorProductCard", "nodeId": "1:780", "type": "FRAME" },
+            { "name": "DecorProductCard", "nodeId": "1:789", "type": "FRAME" }
+          ]
+        },
+        {
+          "name": "ContactsSection",
+          "nodeId": "1:798",
+          "components": [
+            { "name": "ContactsTitle", "nodeId": "1:800", "type": "TEXT" },
+            { "name": "ContactInfo", "nodeId": "1:801", "type": "FRAME" },
+            { "name": "ContactMap", "nodeId": "1:817", "type": "RECTANGLE" },
+            { "name": "DesignRequestLink", "nodeId": "1:812", "type": "FRAME" }
+          ]
+        },
+        {
+          "name": "BlogSection",
+          "nodeId": "1:946",
+          "components": [
+            { "name": "BlogTitle", "nodeId": "1:967", "type": "TEXT" },
+            { "name": "BlogCard", "nodeId": "1:947", "type": "FRAME" },
+            { "name": "BlogCard", "nodeId": "1:952", "type": "FRAME" },
+            { "name": "BlogCard", "nodeId": "1:957", "type": "FRAME" }
+          ]
+        },
+        {
+          "name": "Footer",
+          "nodeId": "1:818",
+          "components": [
+            { "name": "FooterLogo", "nodeId": "1:868", "type": "FRAME" },
+            { "name": "FooterNav", "nodeId": "1:822", "type": "FRAME" },
+            { "name": "ContactForm", "nodeId": "1:853", "type": "FRAME" },
+            { "name": "Copyright", "nodeId": "1:819", "type": "TEXT" }
+          ]
+        }
+      ]
+    }
+  ],
+  "dependencyOrder": [
+    "atoms: Icons, Logo, Button, Text",
+    "molecules: NavLink, ProductCard, ProjectCard, BlogCard, ContactForm",
+    "organisms: Header, HeroSection, AboutSection, CatalogSection, PortfolioSection, NovinkiSection, ContactsSection, BlogSection, Footer",
+    "layout: main - var 3 (1:646)"
+  ]
+}

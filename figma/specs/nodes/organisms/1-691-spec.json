@@ -1,0 +1,106 @@
+{
+  "nodeId": "1:691",
+  "name": "AboutSection",
+  "componentName": "AboutSection",
+  "type": "organism",
+  "dimensions": { "width": 1402, "height": 833 },
+  "layout": "relative",
+  "children": [
+    {
+      "type": "heading",
+      "text": "о нас",
+      "fontSize": "32px",
+      "fontFamily": "Inter",
+      "color": "#d3d3d3",
+      "position": { "left": 1, "top": 0 }
+    },
+    {
+      "type": "title",
+      "text": "Белледар — студия мебели, декора и дизайна.",
+      "fontSize": "50px",
+      "fontFamily": "Zen Antique",
+      "color": "#191e39",
+      "position": { "left": 473, "top": 6 },
+      "width": 927
+    },
+    {
+      "type": "backgroundPattern",
+      "nodeId": "1:692",
+      "asset": "Vector"
+    },
+    {
+      "type": "images",
+      "children": [
+        {
+          "type": "image",
+          "position": { "left": 0, "top": 279 },
+          "dimensions": { "width": 453, "height": 496 }
+        },
+        {
+          "type": "image",
+          "position": { "left": 947, "top": 279 },
+          "dimensions": { "width": 453, "height": 248 }
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "children": [
+        {
+          "type": "step",
+          "number": "/01",
+          "title": "Знакомство и вдохновение",
+          "description": "Узнаём, что вам нравится, как вы живёте и о чём мечтаете. Вы можете приехать в нашу студию, полистать каталоги, потрогать ткани, увидеть материалы вживую. Именно здесь рождается концепция вашего будущего пространства.",
+          "position": { "left": 473, "top": 280 },
+          "width": 460,
+          "numberColor": "#d3d3d3",
+          "titleFontFamily": "Zen Antique",
+          "titleFontSize": "20px",
+          "titleColor": "#191e39",
+          "descFontSize": "14px",
+          "descColor": "#191e39",
+          "gap": 20
+        },
+        {
+          "type": "step",
+          "number": "/02",
+          "title": "Проект и подбор",
+          "description": "Наши дизайнеры создают визуальное решение, подбирают мебель, декор и освещение, чтобы всё выглядело гармонично. Мы подскажем лучшие сочетания, предложим готовые идеи и покажем, как ваш интерьер будет выглядеть до начала работ.",
+          "position": { "left": 473, "top": 440 },
+          "width": 460
+        },
+        {
+          "type": "step",
+          "number": "/03",
+          "title": "Реализация и забота",
+          "description": "Мы берём на себя комплектацию, доставку и монтаж — от первых эскизов до финальной расстановки подушек. Вы просто наслаждаетесь процессом и результатом. Красиво, спокойно, по-настоящему.",
+          "position": { "left": 473, "top": 600 },
+          "width": 460
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "component": "LinkWithArrow",
+      "text": "Узнать подробнее о студии",
+      "fontSize": "20px",
+      "fontFamily": "Inter",
+      "color": "#191e39",
+      "position": { "left": 1108, "top": 753 },
+      "gap": 20
+    }
+  ],
+  "usesComponents": ["LinkWithArrow", "StepBlock"],
+  "spacing": { "stepGap": 20, "titleNumberGap": 24 },
+  "typography": {
+    "heading": { "fontSize": "32px", "fontFamily": "Inter", "color": "#d3d3d3" },
+    "title": { "fontSize": "50px", "fontFamily": "Zen Antique", "color": "#191e39" },
+    "stepNumber": { "fontSize": "20px", "fontFamily": "Zen Antique", "color": "#d3d3d3" },
+    "stepTitle": { "fontSize": "20px", "fontFamily": "Zen Antique", "color": "#191e39" },
+    "stepDesc": { "fontSize": "14px", "fontFamily": "Inter", "lineHeight": 1.4, "color": "#191e39" }
+  },
+  "colors": {
+    "primary": "#191e39",
+    "secondary": "#d3d3d3"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "nodeId": "1:726",
+  "name": "ProductCard",
+  "componentName": "ProductCard",
+  "variant": "large",
+  "type": "molecule",
+  "dimensions": {
+    "width": 452,
+    "height": 683
+  },
+  "layout": {
+    "direction": "column",
+    "gap": 15,
+    "alignItems": "start"
+  },
+  "children": [
+    {
+      "type": "image",
+      "nodeId": "1:727",
+      "name": "product-image",
+      "dimensions": {
+        "width": 452,
+        "height": 587
+      },
+      "objectFit": "cover",
+      "borderRadius": "rounded",
+      "assetUrl": "https://www.figma.com/api/mcp/asset/c5b30440-50a0-41d9-95f9-f7a3ea7ec501"
+    },
+    {
+      "type": "container",
+      "nodeId": "1:728",
+      "name": "info",
+      "dimensions": {
+        "width": 452,
+        "height": 81
+      },
+      "layout": {
+        "direction": "column",
+        "gap": 16,
+        "alignItems": "start"
+      },
+      "children": [
+        {
+          "type": "text",
+          "nodeId": "1:729",
+          "name": "price",
+          "content": "40 000 ₽",
+          "fontFamily": "Inter",
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "lineHeight": "1.1",
+          "color": "#191e39"
+        },
+        {
+          "type": "text",
+          "nodeId": "1:731",
+          "name": "title",
+          "content": "Кресло фабрика Vittorio Grifoni",
+          "fontFamily": "Inter",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "1.1",
+          "color": "#191e39"
+        },
+        {
+          "type": "container",
+          "nodeId": "1:732",
+          "name": "category-row",
+          "layout": {
+            "direction": "row",
+            "gap": 10,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "type": "text",
+              "nodeId": "1:733",
+              "name": "category",
+              "content": "Кресла",
+              "fontFamily": "Inter",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "1.1",
+              "color": "#191e39"
+            },
+            {
+              "type": "text",
+              "nodeId": "1:734",
+              "name": "article",
+              "content": "арт.2061",
+              "fontFamily": "Inter",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "1.1",
+              "color": "#a5a5a5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "colors": {
+    "primary": "#191e39",
+    "secondary": "#a5a5a5"
+  }
+}

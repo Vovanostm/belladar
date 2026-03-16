@@ -1,0 +1,628 @@
+{
+  "generated": "2026-03-13T20:53:55.688Z",
+  "totalNodes": 69,
+  "source": "rebuild-manifest.mjs from disk files",
+  "screenshots": [
+    {
+      "nodeId": "1:1153",
+      "path": "1-1153.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-1153-spec.json",
+      "size": 3139507
+    },
+    {
+      "nodeId": "1:1371",
+      "path": "1-1371.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-1371-spec.json",
+      "size": 6357033
+    },
+    {
+      "nodeId": "1:1616",
+      "path": "1-1616.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-1616-spec.json",
+      "size": 2423382
+    },
+    {
+      "nodeId": "1:247",
+      "path": "1-247.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-247-spec.json",
+      "size": 1427485
+    },
+    {
+      "nodeId": "1:2490",
+      "path": "1-2490.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-2490-spec.json",
+      "size": 3088045
+    },
+    {
+      "nodeId": "1:2657",
+      "path": "1-2657.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-2657-spec.json",
+      "size": 779663
+    },
+    {
+      "nodeId": "1:2765",
+      "path": "1-2765.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-2765-spec.json",
+      "size": 4871365
+    },
+    {
+      "nodeId": "1:2900",
+      "path": "1-2900.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-2900-spec.json",
+      "size": 888354
+    },
+    {
+      "nodeId": "1:3913",
+      "path": "1-3913.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-3913-spec.json",
+      "size": 112321
+    },
+    {
+      "nodeId": "1:4102",
+      "path": "1-4102.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-4102-spec.json",
+      "size": 31794
+    },
+    {
+      "nodeId": "1:4124",
+      "path": "1-4124.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-4124-spec.json",
+      "size": 3903715
+    },
+    {
+      "nodeId": "1:4396",
+      "path": "1-4396.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-4396-spec.json",
+      "size": 877291
+    },
+    {
+      "nodeId": "1:4566",
+      "path": "1-4566.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-4566-spec.json",
+      "size": 1675897
+    },
+    {
+      "nodeId": "1:4770",
+      "path": "1-4770.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-4770-spec.json",
+      "size": 672932
+    },
+    {
+      "nodeId": "1:4941",
+      "path": "1-4941.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-4941-spec.json",
+      "size": 1037592
+    },
+    {
+      "nodeId": "1:5129",
+      "path": "1-5129.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-5129-spec.json",
+      "size": 465075
+    },
+    {
+      "nodeId": "1:5236",
+      "path": "1-5236.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-5236-spec.json",
+      "size": 1431421
+    },
+    {
+      "nodeId": "1:5355",
+      "path": "1-5355.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-5355-spec.json",
+      "size": 576298
+    },
+    {
+      "nodeId": "1:5470",
+      "path": "1-5470.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-5470-spec.json",
+      "size": 688061
+    },
+    {
+      "nodeId": "1:5658",
+      "path": "1-5658.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-5658-spec.json",
+      "size": 68266
+    },
+    {
+      "nodeId": "1:646",
+      "path": "1-646.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-646-spec.json",
+      "size": 15122070
+    },
+    {
+      "nodeId": "1:647",
+      "path": "1-647.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-647-spec.json",
+      "size": 1502721
+    },
+    {
+      "nodeId": "1:648",
+      "path": "1-648.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-648-spec.json",
+      "size": 7674
+    },
+    {
+      "nodeId": "1:662",
+      "path": "1-662.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-662-spec.json",
+      "size": 422458
+    },
+    {
+      "nodeId": "1:663",
+      "path": "1-663.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-663-spec.json",
+      "size": 323999
+    },
+    {
+      "nodeId": "1:664",
+      "path": "1-664.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-664-spec.json",
+      "size": 519220
+    },
+    {
+      "nodeId": "1:678",
+      "path": "1-678.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-678-spec.json",
+      "size": 5451
+    },
+    {
+      "nodeId": "1:691",
+      "path": "1-691.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-691-spec.json",
+      "size": 744611
+    },
+    {
+      "nodeId": "1:692",
+      "path": "1-692.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-692-spec.json",
+      "size": 26852
+    },
+    {
+      "nodeId": "1:693",
+      "path": "1-693.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-693-spec.json",
+      "size": 384075
+    },
+    {
+      "nodeId": "1:694",
+      "path": "1-694.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-694-spec.json",
+      "size": 205291
+    },
+    {
+      "nodeId": "1:695",
+      "path": "1-695.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-695-spec.json",
+      "size": 16620
+    },
+    {
+      "nodeId": "1:697",
+      "path": "1-697.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-697-spec.json",
+      "size": 21051
+    },
+    {
+      "nodeId": "1:712",
+      "path": "1-712.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-712-spec.json",
+      "size": 3967
+    },
+    {
+      "nodeId": "1:717",
+      "path": "1-717.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-717-spec.json",
+      "size": 531860
+    },
+    {
+      "nodeId": "1:718",
+      "path": "1-718.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-718-spec.json",
+      "size": 4830
+    },
+    {
+      "nodeId": "1:726",
+      "path": "1-726.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-726-spec.json",
+      "size": 232762
+    },
+    {
+      "nodeId": "1:735",
+      "path": "1-735.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-735-spec.json",
+      "size": 162202
+    },
+    {
+      "nodeId": "1:744",
+      "path": "1-744.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-744-spec.json",
+      "size": 100025
+    },
+    {
+      "nodeId": "1:753",
+      "path": "1-753.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-753-spec.json",
+      "size": 509907
+    },
+    {
+      "nodeId": "1:754",
+      "path": "1-754.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-754-spec.json",
+      "size": 9594
+    },
+    {
+      "nodeId": "1:762",
+      "path": "1-762.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-762-spec.json",
+      "size": 235681
+    },
+    {
+      "nodeId": "1:771",
+      "path": "1-771.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-771-spec.json",
+      "size": 93945
+    },
+    {
+      "nodeId": "1:780",
+      "path": "1-780.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-780-spec.json",
+      "size": 78855
+    },
+    {
+      "nodeId": "1:789",
+      "path": "1-789.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-789-spec.json",
+      "size": 86848
+    },
+    {
+      "nodeId": "1:798",
+      "path": "1-798.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-798-spec.json",
+      "size": 220413
+    },
+    {
+      "nodeId": "1:800",
+      "path": "1-800.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-800-spec.json",
+      "size": 5940
+    },
+    {
+      "nodeId": "1:801",
+      "path": "1-801.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-801-spec.json",
+      "size": 8002
+    },
+    {
+      "nodeId": "1:812",
+      "path": "1-812.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-812-spec.json",
+      "size": 3133
+    },
+    {
+      "nodeId": "1:817",
+      "path": "1-817.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-817-spec.json",
+      "size": 185082
+    },
+    {
+      "nodeId": "1:818",
+      "path": "1-818.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-818-spec.json",
+      "size": 51101
+    },
+    {
+      "nodeId": "1:819",
+      "path": "1-819.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-819-spec.json",
+      "size": 6223
+    },
+    {
+      "nodeId": "1:822",
+      "path": "1-822.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-822-spec.json",
+      "size": 9631
+    },
+    {
+      "nodeId": "1:853",
+      "path": "1-853.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-853-spec.json",
+      "size": 752
+    },
+    {
+      "nodeId": "1:868",
+      "path": "1-868.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-868-spec.json",
+      "size": 3387
+    },
+    {
+      "nodeId": "1:921",
+      "path": "1-921.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-921-spec.json",
+      "size": 1319929
+    },
+    {
+      "nodeId": "1:922",
+      "path": "1-922.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-922-spec.json",
+      "size": 1283613
+    },
+    {
+      "nodeId": "1:923",
+      "path": "1-923.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-923-spec.json",
+      "size": 5920
+    },
+    {
+      "nodeId": "1:924",
+      "path": "1-924.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-924-spec.json",
+      "size": 2452
+    },
+    {
+      "nodeId": "1:935",
+      "path": "1-935.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-935-spec.json",
+      "size": 4186
+    },
+    {
+      "nodeId": "1:940",
+      "path": "1-940.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-940-spec.json",
+      "size": 11934
+    },
+    {
+      "nodeId": "1:941",
+      "path": "1-941.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-941-spec.json",
+      "size": 990
+    },
+    {
+      "nodeId": "1:946",
+      "path": "1-946.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-946-spec.json",
+      "size": 640644
+    },
+    {
+      "nodeId": "1:947",
+      "path": "1-947.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-947-spec.json",
+      "size": 227378
+    },
+    {
+      "nodeId": "1:952",
+      "path": "1-952.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-952-spec.json",
+      "size": 161243
+    },
+    {
+      "nodeId": "1:957",
+      "path": "1-957.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-957-spec.json",
+      "size": 236064
+    },
+    {
+      "nodeId": "1:967",
+      "path": "1-967.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-967-spec.json",
+      "size": 3142
+    },
+    {
+      "nodeId": "1:969",
+      "path": "1-969.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/1-969-spec.json",
+      "size": 14312062
+    },
+    {
+      "nodeId": "35:1617",
+      "path": "35-1617.png",
+      "width": 0,
+      "height": 0,
+      "hasSpec": true,
+      "specPath": "nodes/35-1617-spec.json",
+      "size": 280094
+    }
+  ]
+}

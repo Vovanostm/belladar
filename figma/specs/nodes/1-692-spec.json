@@ -1,0 +1,60 @@
+{
+  "id": "1:692",
+  "name": "Vector",
+  "type": "VECTOR",
+  "bounds": {
+    "x": -18150,
+    "y": -9203,
+    "width": 453,
+    "height": 588
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.095Z",
+  "screenshot_path": "../../screenshots/components/1-692.png",
+  "node": {
+    "id": "1:692",
+    "name": "Vector",
+    "type": "VECTOR",
+    "scrollBehavior": "SCROLLS",
+    "blendMode": "PASS_THROUGH",
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 0.8819485902786255,
+          "g": 0.8819485902786255,
+          "b": 0.8819485902786255,
+          "a": 1
+        }
+      }
+    ],
+    "fillOverrideTable": {
+      "2": null
+    },
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "absoluteBoundingBox": {
+      "x": -18150,
+      "y": -9203,
+      "width": 453,
+      "height": 588
+    },
+    "absoluteRenderBounds": {
+      "x": -18150,
+      "y": -9203,
+      "width": 453,
+      "height": 588
+    },
+    "constraints": {
+      "vertical": "SCALE",
+      "horizontal": "SCALE"
+    },
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

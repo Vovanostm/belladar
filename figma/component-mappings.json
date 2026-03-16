@@ -1,0 +1,334 @@
+{
+  "generatedAt": "2026-03-13T16:38:29.137Z",
+  "source": "figma/specs/component-tree.json",
+  "mappings": [
+    {
+      "figmaNodeId": "1:921",
+      "figmaName": "HeroSection",
+      "componentPath": "sections/Hero.svelte",
+      "confidence": "high",
+      "testId": "hero"
+    },
+    {
+      "figmaNodeId": "1:922",
+      "figmaName": "Rectangle 1",
+      "componentPath": "Hero.svelte",
+      "confidence": "high",
+      "testId": "hero"
+    },
+    {
+      "figmaNodeId": "1:923",
+      "figmaName": "HeroSubtitle",
+      "componentPath": "Hero.svelte",
+      "confidence": "high",
+      "testId": "hero"
+    },
+    {
+      "figmaNodeId": "1:924",
+      "figmaName": "HeroCTAs",
+      "componentPath": "Hero.svelte",
+      "confidence": "high",
+      "testId": "hero"
+    },
+    {
+      "figmaNodeId": "1:935",
+      "figmaName": "PromoBanner",
+      "componentPath": "Hero.svelte",
+      "confidence": "high",
+      "testId": "hero"
+    },
+    {
+      "figmaNodeId": "1:940",
+      "figmaName": "Header",
+      "componentPath": "Header.svelte",
+      "confidence": "high",
+      "testId": "header"
+    },
+    {
+      "figmaNodeId": "1:868",
+      "figmaName": "Logo",
+      "componentPath": "atoms/Logo.svelte",
+      "confidence": "high",
+      "testId": "logo"
+    },
+    {
+      "figmaNodeId": "1:691",
+      "figmaName": "AboutSection",
+      "componentPath": "AboutUs.svelte",
+      "confidence": "high",
+      "testId": "about-us"
+    },
+    {
+      "figmaNodeId": "1:692",
+      "figmaName": "Vector",
+      "componentPath": "AboutUs.svelte",
+      "confidence": "high",
+      "testId": "about-us"
+    },
+    {
+      "figmaNodeId": "1:693",
+      "figmaName": "Rectangle 4",
+      "componentPath": "AboutUs.svelte",
+      "confidence": "high",
+      "testId": "about-us"
+    },
+    {
+      "figmaNodeId": "1:694",
+      "figmaName": "Rectangle 5",
+      "componentPath": "AboutUs.svelte",
+      "confidence": "high",
+      "testId": "about-us"
+    },
+    {
+      "figmaNodeId": "1:695",
+      "figmaName": "AboutHeading",
+      "componentPath": "AboutUs.svelte",
+      "confidence": "high",
+      "testId": "about-us"
+    },
+    {
+      "figmaNodeId": "1:697",
+      "figmaName": "AboutSteps",
+      "componentPath": "AboutUs.svelte",
+      "confidence": "high",
+      "testId": "about-us"
+    },
+    {
+      "figmaNodeId": "1:712",
+      "figmaName": "LearnMoreLink",
+      "componentPath": "AboutUs.svelte",
+      "confidence": "high",
+      "testId": "about-us"
+    },
+    {
+      "figmaNodeId": "35:1617",
+      "figmaName": "CatalogSection",
+      "componentPath": "sections/CatalogSection.svelte",
+      "confidence": "high",
+      "testId": "catalog"
+    },
+    {
+      "figmaNodeId": "1:678",
+      "figmaName": "CatalogTitle",
+      "componentPath": "Catalog.svelte",
+      "confidence": "high",
+      "testId": "catalog"
+    },
+    {
+      "figmaNodeId": "1:941",
+      "figmaName": "CatalogLink",
+      "componentPath": "Catalog.svelte",
+      "confidence": "medium",
+      "testId": "catalog"
+    },
+    {
+      "figmaNodeId": "1:647",
+      "figmaName": "PortfolioSection",
+      "componentPath": "sections/PortfolioSection.svelte",
+      "confidence": "high",
+      "testId": "portfolio"
+    },
+    {
+      "figmaNodeId": "1:648",
+      "figmaName": "PortfolioTitle",
+      "componentPath": "Portfolio.svelte",
+      "confidence": "medium",
+      "testId": "portfolio"
+    },
+    {
+      "figmaNodeId": "1:662",
+      "figmaName": "ProjectCard",
+      "componentPath": "blocks/ProjectCard.svelte",
+      "confidence": "high",
+      "testId": null
+    },
+    {
+      "figmaNodeId": "1:663",
+      "figmaName": "ProjectCard",
+      "componentPath": "blocks/ProjectCard.svelte",
+      "confidence": "high",
+      "testId": null
+    },
+    {
+      "figmaNodeId": "1:664",
+      "figmaName": "ProjectCard",
+      "componentPath": "blocks/ProjectCard.svelte",
+      "confidence": "high",
+      "testId": null
+    },
+    {
+      "figmaNodeId": "1:717",
+      "figmaName": "NovinkiSection",
+      "componentPath": "Novinki.svelte",
+      "confidence": "high",
+      "testId": "novinki"
+    },
+    {
+      "figmaNodeId": "1:718",
+      "figmaName": "NovinkiTitle",
+      "componentPath": "Novinki.svelte",
+      "confidence": "high",
+      "testId": "novinki"
+    },
+    {
+      "figmaNodeId": "1:726",
+      "figmaName": "ProductCard",
+      "componentPath": "ProductCard.svelte",
+      "confidence": "high",
+      "testId": null
+    },
+    {
+      "figmaNodeId": "1:735",
+      "figmaName": "ProductCard",
+      "componentPath": "ProductCard.svelte",
+      "confidence": "high",
+      "testId": null
+    },
+    {
+      "figmaNodeId": "1:744",
+      "figmaName": "ProductCard",
+      "componentPath": "ProductCard.svelte",
+      "confidence": "high",
+      "testId": null
+    },
+    {
+      "figmaNodeId": "1:753",
+      "figmaName": "NovinkiDecorSection",
+      "componentPath": "sections/NewDecorArrivalsSection.svelte",
+      "confidence": "high",
+      "testId": "new-decor"
+    },
+    {
+      "figmaNodeId": "1:754",
+      "figmaName": "NovinkiDecorTitle",
+      "componentPath": "NovinkiDecora.svelte",
+      "confidence": "high",
+      "testId": "novinki-decora"
+    },
+    {
+      "figmaNodeId": "1:762",
+      "figmaName": "DecorProductCard",
+      "componentPath": "Decor.svelte",
+      "confidence": "medium",
+      "testId": "decor"
+    },
+    {
+      "figmaNodeId": "1:771",
+      "figmaName": "DecorProductCard",
+      "componentPath": "Decor.svelte",
+      "confidence": "medium",
+      "testId": "decor"
+    },
+    {
+      "figmaNodeId": "1:780",
+      "figmaName": "DecorProductCard",
+      "componentPath": "Decor.svelte",
+      "confidence": "medium",
+      "testId": "decor"
+    },
+    {
+      "figmaNodeId": "1:789",
+      "figmaName": "DecorProductCard",
+      "componentPath": "Decor.svelte",
+      "confidence": "medium",
+      "testId": "decor"
+    },
+    {
+      "figmaNodeId": "1:798",
+      "figmaName": "ContactsSection",
+      "componentPath": "sections/ContactsSection.svelte",
+      "confidence": "high",
+      "testId": "contacts"
+    },
+    {
+      "figmaNodeId": "1:800",
+      "figmaName": "ContactsTitle",
+      "componentPath": "Contacts.svelte",
+      "confidence": "high",
+      "testId": "contacts"
+    },
+    {
+      "figmaNodeId": "1:801",
+      "figmaName": "ContactInfo",
+      "componentPath": "Contacts.svelte",
+      "confidence": "high",
+      "testId": "contacts"
+    },
+    {
+      "figmaNodeId": "1:817",
+      "figmaName": "ContactMap",
+      "componentPath": "Contacts.svelte",
+      "confidence": "high",
+      "testId": "contacts"
+    },
+    {
+      "figmaNodeId": "1:812",
+      "figmaName": "DesignRequestLink",
+      "componentPath": "Contacts.svelte",
+      "confidence": "high",
+      "testId": "contacts"
+    },
+    {
+      "figmaNodeId": "1:946",
+      "figmaName": "BlogSection",
+      "componentPath": "Blog.svelte",
+      "confidence": "high",
+      "testId": "blog"
+    },
+    {
+      "figmaNodeId": "1:967",
+      "figmaName": "BlogTitle",
+      "componentPath": "Blog.svelte",
+      "confidence": "high",
+      "testId": "blog"
+    },
+    {
+      "figmaNodeId": "1:947",
+      "figmaName": "BlogCard",
+      "componentPath": "BlogCard.svelte",
+      "confidence": "high",
+      "testId": null
+    },
+    {
+      "figmaNodeId": "1:952",
+      "figmaName": "BlogCard",
+      "componentPath": "BlogCard.svelte",
+      "confidence": "high",
+      "testId": null
+    },
+    {
+      "figmaNodeId": "1:957",
+      "figmaName": "BlogCard",
+      "componentPath": "BlogCard.svelte",
+      "confidence": "high",
+      "testId": null
+    },
+    {
+      "figmaNodeId": "1:818",
+      "figmaName": "Footer",
+      "componentPath": "Footer.svelte",
+      "confidence": "high",
+      "testId": "footer"
+    },
+    {
+      "figmaNodeId": "1:822",
+      "figmaName": "FooterNav",
+      "componentPath": "Footer.svelte",
+      "confidence": "medium",
+      "testId": "footer"
+    },
+    {
+      "figmaNodeId": "1:853",
+      "figmaName": "ContactForm",
+      "componentPath": "ContactForm.svelte",
+      "confidence": "high",
+      "testId": "form"
+    }
+  ],
+  "unmapped": [
+    {
+      "figmaNodeId": "1:819",
+      "figmaName": "Copyright"
+    }
+  ]
+}

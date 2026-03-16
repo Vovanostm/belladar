@@ -1,0 +1,36 @@
+{
+  "nodeId": "1-4396",
+  "page": "brands",
+  "viewport": "mobile",
+  "figmaFileKey": "DJBC63r2JueF1NbN1TxFzK",
+  "extractedAt": "2026-03-13",
+  "designTokens": {
+    "colors": {
+      "primary": "#191e39",
+      "secondary": "#f5f5f5",
+      "accent": "#ff7e2a",
+      "placeholder": "#848484",
+      "label": "#a5a5a5",
+      "companyName": "#d3d3d3"
+    },
+    "typography": {
+      "fontFamily": "Zen Antique, Inter, sans-serif",
+      "h1": { "size": "40px", "weight": "normal" },
+      "body": { "size": "16px", "weight": "normal", "letterSpacing": "-0.48px" },
+      "small": { "size": "13.171px", "letterSpacing": "-0.3951px" }
+    },
+    "spacing": {
+      "mobileWidth": "402px",
+      "padding": "20px",
+      "searchPadding": "16px 24px",
+      "alphabetGap": "20px",
+      "brandGroupGap": "19px"
+    },
+    "layout": {
+      "searchBg": "#f5f5f5",
+      "footerBg": "#191e39"
+    },
+    "components": ["MHeader", "SearchBar", "AlphabetFilter", "BrandGroups", "Contacts", "News", "Footer"]
+  },
+  "note": "Mobile brands uses #ff7e2a for accent (letter headings) vs #c78c55 on desktop"
+}

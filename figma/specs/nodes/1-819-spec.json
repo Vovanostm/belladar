@@ -1,0 +1,85 @@
+{
+  "id": "1:819",
+  "name": "Белледар © 2025 Внимание, копирование и использование фотоматериалов запрещено. Согласно Федерального закона №38-ФЗ «О Рекламе»",
+  "type": "TEXT",
+  "bounds": {
+    "x": -19097,
+    "y": -2566,
+    "width": 442,
+    "height": 48
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.103Z",
+  "screenshot_path": "../../screenshots/components/1-819.png",
+  "node": {
+    "id": "1:819",
+    "name": "Белледар © 2025 Внимание, копирование и использование фотоматериалов запрещено. Согласно Федерального закона №38-ФЗ «О Рекламе»",
+    "type": "TEXT",
+    "scrollBehavior": "SCROLLS",
+    "blendMode": "PASS_THROUGH",
+    "fills": [
+      {
+        "opacity": 0.5,
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "OUTSIDE",
+    "absoluteBoundingBox": {
+      "x": -19097,
+      "y": -2566,
+      "width": 442,
+      "height": 48
+    },
+    "absoluteRenderBounds": {
+      "x": -19096.283203125,
+      "y": -2562.863525390625,
+      "width": 410.548828125,
+      "height": 43.318115234375
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "characters": "Белледар © 2025\nВнимание, копирование и использование фотоматериалов запрещено. Согласно Федерального закона №38-ФЗ «О Рекламе»",
+    "characterStyleOverrides": [],
+    "styleOverrideTable": {},
+    "lineTypes": [
+      "NONE",
+      "NONE"
+    ],
+    "lineIndentations": [
+      0,
+      0
+    ],
+    "style": {
+      "fontFamily": "Inter",
+      "fontPostScriptName": null,
+      "fontStyle": "Regular",
+      "fontWeight": 400,
+      "textAutoResize": "HEIGHT",
+      "fontSize": 12,
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "letterSpacing": -0.12,
+      "lineHeightPx": 15.59999942779541,
+      "lineHeightPercent": 107.41783905029297,
+      "lineHeightPercentFontSize": 130,
+      "lineHeightUnit": "FONT_SIZE_%"
+    },
+    "layoutVersion": 5,
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

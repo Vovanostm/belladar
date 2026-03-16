@@ -1,0 +1,21 @@
+{
+  "nodeId": "1:691",
+  "name": "Frame 1073",
+  "section": "AboutSection",
+  "type": "FRAME",
+  "parent": "main - var 3",
+  "absolutePosition": { "x": 20, "y": 899 },
+  "size": { "width": 1402, "height": 833 },
+  "layout": {
+    "mode": "HORIZONTAL",
+    "gap": 20
+  },
+  "children": ["1:692", "1:693", "1:694", "1:695", "1:696", "1:697", "1:702", "1:707", "1:712"],
+  "screenshotPath": "figma/specs/screenshots/home/about/1-691.png",
+  "figmaUrl": "https://www.figma.com/design/DJBC63r2JueF1NbN1TxFzK/Untitled?node-id=1-691",
+  "imageNodes": [
+    { "nodeId": "1:692", "name": "Vector", "role": "pattern" },
+    { "nodeId": "1:693", "name": "Rectangle 4", "role": "main-image" },
+    { "nodeId": "1:694", "name": "Rectangle 5", "role": "accent-image" }
+  ]
+}

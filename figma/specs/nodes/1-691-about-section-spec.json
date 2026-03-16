@@ -1,0 +1,149 @@
+{
+  "nodeId": "1:691",
+  "name": "Frame 1073 (About Section)",
+  "type": "frame",
+  "position": {
+    "x": 20,
+    "y": 899
+  },
+  "dimensions": {
+    "width": 1402,
+    "height": 833,
+    "note": "Implementation renders at 1094px height (+238px, +27.8%)"
+  },
+  "header": {
+    "title": {
+      "nodeId": "1:695",
+      "text": "Белледар — студия мебели, декора и дизайна.",
+      "position": { "x": 473, "y": 6 },
+      "size": { "width": 927, "height": 86 }
+    },
+    "sublabel": {
+      "nodeId": "1:696",
+      "text": "о нас",
+      "position": { "x": 1, "y": 0 },
+      "size": { "width": 83, "height": 23 }
+    }
+  },
+  "stepBlocks": [
+    {
+      "nodeId": "1:697",
+      "name": "Frame 125 - Step 1",
+      "position": { "x": 473, "y": 280 },
+      "dimensions": { "width": 460, "height": 120 },
+      "number": {
+        "nodeId": "1:699",
+        "text": "/01",
+        "position": { "x": 0, "y": 0 },
+        "size": { "width": 35, "height": 20 }
+      },
+      "title": {
+        "nodeId": "1:700",
+        "text": "Знакомство и вдохновение",
+        "position": { "x": 59, "y": 0 },
+        "size": { "width": 401, "height": 20 }
+      },
+      "body": {
+        "nodeId": "1:701",
+        "text": "Узнаём, что вам нравится, как вы живёте и о чём мечтаете. Вы можете приехать в нашу студию, полистать каталоги, потрогать ткани, увидеть материалы вживую. Именно здесь рождается концепция вашего будущего пространства.",
+        "position": { "x": 0, "y": 40 },
+        "size": { "width": 460, "height": 80 }
+      }
+    },
+    {
+      "nodeId": "1:702",
+      "name": "Frame 126 - Step 2",
+      "position": { "x": 473, "y": 440 },
+      "dimensions": { "width": 460, "height": 120 },
+      "gap_from_previous": 160,
+      "number": {
+        "nodeId": "1:704",
+        "text": "/02",
+        "position": { "x": 0, "y": 0 },
+        "size": { "width": 37, "height": 20 }
+      },
+      "title": {
+        "nodeId": "1:705",
+        "text": "Проект и подбор",
+        "position": { "x": 61, "y": 0 },
+        "size": { "width": 399, "height": 20 }
+      },
+      "body": {
+        "nodeId": "1:706",
+        "text": "Наши дизайнеры создают визуальное решение, подбирают мебель, декор и освещение, чтобы всё выглядело гармонично. Мы подскажем лучшие сочетания, предложим готовые идеи и покажем, как ваш интерьер будет выглядеть до начала работ.",
+        "position": { "x": 0, "y": 40 },
+        "size": { "width": 460, "height": 80 }
+      }
+    },
+    {
+      "nodeId": "1:707",
+      "name": "Frame 127 - Step 3",
+      "position": { "x": 473, "y": 600 },
+      "dimensions": { "width": 460, "height": 120 },
+      "gap_from_previous": 160,
+      "number": {
+        "nodeId": "1:709",
+        "text": "/03",
+        "position": { "x": 0, "y": 0 },
+        "size": { "width": 37, "height": 20 }
+      },
+      "title": {
+        "nodeId": "1:710",
+        "text": "Реализация и забота",
+        "position": { "x": 61, "y": 0 },
+        "size": { "width": 399, "height": 20 }
+      },
+      "body": {
+        "nodeId": "1:711",
+        "text": "Мы берём на себя комплектацию, доставку и монтаж — от первых эскизов до финальной расстановки подушек. Вы просто наслаждаетесь процессом и результатом. Красиво, спокойно, по-настоящему.",
+        "position": { "x": 0, "y": 40 },
+        "size": { "width": 460, "height": 80 }
+      }
+    }
+  ],
+  "images": [
+    {
+      "nodeId": "1:692",
+      "type": "vector",
+      "position": { "x": 947, "y": 151 },
+      "size": { "width": 453, "height": 588 }
+    },
+    {
+      "nodeId": "1:693",
+      "type": "rounded-rectangle",
+      "position": { "x": 0, "y": 279 },
+      "size": { "width": 453, "height": 496 }
+    },
+    {
+      "nodeId": "1:694",
+      "type": "rounded-rectangle",
+      "position": { "x": 947, "y": 279 },
+      "size": { "width": 453, "height": 248 }
+    }
+  ],
+  "cta": {
+    "nodeId": "1:712",
+    "name": "Frame 1081",
+    "position": { "x": 1108, "y": 753 },
+    "dimensions": { "width": 292, "height": 22 },
+    "text": {
+      "nodeId": "1:713",
+      "content": "Узнать подробнее о студии",
+      "size": { "width": 256, "height": 22 }
+    }
+  },
+  "implementation_issues": [
+    {
+      "severity": "P1",
+      "issue": "Step titles truncated",
+      "expected": ["Знакомство и вдохновение", "Проект и подбор", "Реализация и забота"],
+      "actual": ["Знакомство", "Проект", "Реализация"],
+      "fix": "Update steps array in AboutSection.svelte with full titles"
+    },
+    {
+      "severity": "WARNING",
+      "issue": "Height mismatch: Figma 833px vs Implementation 1094px (+238px)",
+      "investigation_needed": "Compare padding, gaps, and element heights between Figma and implementation"
+    }
+  ]
+}

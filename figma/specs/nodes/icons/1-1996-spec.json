@@ -1,0 +1,11 @@
+{
+  "nodeId": "1:1996",
+  "name": "Remove",
+  "componentName": "Remove",
+  "type": "icon",
+  "dimensions": { "width": 24, "height": 24 },
+  "viewBox": "0 0 24 24",
+  "svgPath": "M19 13H5v-2h14v2z",
+  "fill": "currentColor",
+  "assetUrl": "https://www.figma.com/api/mcp/asset/1c13a89c-19fb-4c0c-a498-a66d1af51722"
+}

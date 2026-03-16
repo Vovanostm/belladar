@@ -1,0 +1,37 @@
+{
+  "nodeId": "1-1839",
+  "page": "product-detail",
+  "viewport": "desktop",
+  "figmaFileKey": "DJBC63r2JueF1NbN1TxFzK",
+  "extractedAt": "2026-03-13",
+  "designTokens": {
+    "colors": {
+      "primary": "#1c1c1c",
+      "secondary": "#f5f5f5",
+      "accent": "#c78c55",
+      "white": "#ffffff"
+    },
+    "typography": {
+      "fontFamily": "Onest, Pais Alt, sans-serif",
+      "productTitle": { "size": "48px", "weight": "normal" },
+      "body": { "size": "16px", "weight": "normal" },
+      "price": { "size": "16px", "weight": "normal" },
+      "sectionHeading": { "size": "16px", "weight": "medium" }
+    },
+    "spacing": {
+      "containerMaxWidth": "1440px",
+      "contentWidth": "650px",
+      "sectionGap": "40px",
+      "tabGap": "20px"
+    },
+    "layout": {
+      "breadcrumbs": "Каталог / Мебель / Кресла / Кресло Name",
+      "tabs": ["Описание", "Характеристики", "Отзывы"]
+
+
+    },
+    "components": ["Header", "ProductGallery", "ProductInfo", "QuantitySelector", "AddToCart", "Description", "Dimensions", "Colors", "SimilarProducts", "Footer"]
+  },
+  "sections": ["header", "hero", "product-info", "description", "dimensions", "colors", "similar-products", "footer"],
+  "note": "Node too large - sparse metadata extracted. Full design context requires sublayer calls."
+}

@@ -1,0 +1,31 @@
+{
+  "nodeId": "1-1371",
+  "page": "brand-detail",
+  "viewport": "desktop",
+  "figmaFileKey": "DJBC63r2JueF1NbN1TxFzK",
+  "extractedAt": "2026-03-13",
+  "designTokens": {
+    "colors": {
+      "primary": "#1c1c1c",
+      "secondary": "#f5f5f5",
+      "accent": "#c78c55",
+      "white": "#ffffff"
+    },
+    "typography": {
+      "fontFamily": "Onest, system-ui, sans-serif",
+      "brandName": { "size": "32px", "weight": "semibold", "color": "accent" },
+      "h1": { "size": "50px", "weight": "semibold" },
+      "body": { "size": "16px", "weight": "normal" },
+      "price": { "size": "32px", "weight": "semibold" }
+    },
+    "spacing": {
+      "sectionPadding": "80px",
+      "containerMaxWidth": "1440px",
+      "productGridGap": "20px",
+      "filterGap": "10px"
+    },
+    "components": ["Header", "BrandIntro", "ProductFilters", "ProductGrid", "Contacts", "News", "Footer"]
+  },
+  "sections": ["header", "brand-intro", "product-grid", "contacts", "news", "footer"],
+  "filters": ["Категории", "Сначала дешевые"]
+}

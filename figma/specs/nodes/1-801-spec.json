@@ -1,0 +1,281 @@
+{
+  "id": "1:801",
+  "name": "Frame 1067",
+  "type": "FRAME",
+  "bounds": {
+    "x": -18979,
+    "y": -3867,
+    "width": 269,
+    "height": 99
+  },
+  "depth": 0,
+  "extracted_at": "2026-03-13T20:55:00.102Z",
+  "screenshot_path": "../../screenshots/components/1-801.png",
+  "node": {
+    "id": "1:801",
+    "name": "Frame 1067",
+    "type": "FRAME",
+    "scrollBehavior": "SCROLLS",
+    "children": [
+      {
+        "id": "1:802",
+        "name": "BELLEDAR",
+        "type": "TEXT",
+        "scrollBehavior": "SCROLLS",
+        "blendMode": "PASS_THROUGH",
+        "fills": [
+          {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+              "r": 0.8258626461029053,
+              "g": 0.8258626461029053,
+              "b": 0.8258626461029053,
+              "a": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeWeight": 2.0473697185516357,
+        "strokeAlign": "OUTSIDE",
+        "absoluteBoundingBox": {
+          "x": -18979,
+          "y": -3867,
+          "width": 269,
+          "height": 23
+        },
+        "absoluteRenderBounds": {
+          "x": -18976.181640625,
+          "y": -3867.272705078125,
+          "width": 146.314453125,
+          "height": 23.272705078125
+        },
+        "constraints": {
+          "vertical": "TOP",
+          "horizontal": "LEFT"
+        },
+        "layoutAlign": "STRETCH",
+        "layoutGrow": 0,
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "characters": "BELLEDAR",
+        "characterStyleOverrides": [],
+        "styleOverrideTable": {},
+        "lineTypes": [
+          "NONE"
+        ],
+        "lineIndentations": [
+          0
+        ],
+        "style": {
+          "fontFamily": "Inter",
+          "fontPostScriptName": null,
+          "fontStyle": "Regular",
+          "fontWeight": 400,
+          "textAutoResize": "HEIGHT",
+          "fontSize": 32,
+          "textAlignHorizontal": "LEFT",
+          "textAlignVertical": "TOP",
+          "leadingTrim": "CAP_HEIGHT",
+          "letterSpacing": -1.28,
+          "lineHeightPx": 32,
+          "lineHeightPercent": 82.62911224365234,
+          "lineHeightPercentFontSize": 100,
+          "lineHeightUnit": "FONT_SIZE_%"
+        },
+        "layoutVersion": 5,
+        "effects": [],
+        "interactions": [],
+        "complexStrokeProperties": {
+          "strokeType": "BASIC"
+        }
+      },
+      {
+        "id": "1:803",
+        "name": "Москва, Винницкая, дом 8, корпус 3",
+        "type": "TEXT",
+        "scrollBehavior": "SCROLLS",
+        "blendMode": "PASS_THROUGH",
+        "fills": [
+          {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+              "r": 0.09872142225503922,
+              "g": 0.11724542081356049,
+              "b": 0.22468449175357819,
+              "a": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "OUTSIDE",
+        "absoluteBoundingBox": {
+          "x": -18979,
+          "y": -3824,
+          "width": 274,
+          "height": 18
+        },
+        "absoluteRenderBounds": {
+          "x": -18977.8515625,
+          "y": -3820.79541015625,
+          "width": 271.1640625,
+          "height": 15.068115234375
+        },
+        "constraints": {
+          "vertical": "TOP",
+          "horizontal": "LEFT"
+        },
+        "layoutAlign": "INHERIT",
+        "layoutGrow": 0,
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "characters": "Москва, Винницкая, дом 8, корпус 3",
+        "characterStyleOverrides": [],
+        "styleOverrideTable": {},
+        "lineTypes": [
+          "NONE"
+        ],
+        "lineIndentations": [
+          0
+        ],
+        "style": {
+          "fontFamily": "Inter",
+          "fontPostScriptName": "Inter-SemiBold",
+          "fontStyle": "Semi Bold",
+          "fontWeight": 600,
+          "textAutoResize": "WIDTH_AND_HEIGHT",
+          "fontSize": 16,
+          "textAlignHorizontal": "LEFT",
+          "textAlignVertical": "TOP",
+          "letterSpacing": -0.48,
+          "lineHeightPx": 17.600000381469727,
+          "lineHeightPercent": 90.89202117919922,
+          "lineHeightPercentFontSize": 110,
+          "lineHeightUnit": "FONT_SIZE_%"
+        },
+        "layoutVersion": 5,
+        "effects": [],
+        "interactions": [],
+        "complexStrokeProperties": {
+          "strokeType": "BASIC"
+        }
+      },
+      {
+        "id": "1:804",
+        "name": "С 11:00 до 20:00",
+        "type": "TEXT",
+        "scrollBehavior": "SCROLLS",
+        "blendMode": "PASS_THROUGH",
+        "fills": [
+          {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+              "r": 0.09872142225503922,
+              "g": 0.11724542081356049,
+              "b": 0.22468449175357819,
+              "a": 1
+            }
+          }
+        ],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "OUTSIDE",
+        "absoluteBoundingBox": {
+          "x": -18979,
+          "y": -3786,
+          "width": 125,
+          "height": 18
+        },
+        "absoluteRenderBounds": {
+          "x": -18978.1484375,
+          "y": -3782.79541015625,
+          "width": 123.064453125,
+          "height": 14.32958984375
+        },
+        "constraints": {
+          "vertical": "TOP",
+          "horizontal": "LEFT"
+        },
+        "layoutAlign": "INHERIT",
+        "layoutGrow": 0,
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "characters": "С 11:00 до 20:00",
+        "characterStyleOverrides": [],
+        "styleOverrideTable": {},
+        "lineTypes": [
+          "NONE"
+        ],
+        "lineIndentations": [
+          0
+        ],
+        "style": {
+          "fontFamily": "Inter",
+          "fontPostScriptName": "Inter-SemiBold",
+          "fontStyle": "Semi Bold",
+          "fontWeight": 600,
+          "textAutoResize": "WIDTH_AND_HEIGHT",
+          "fontSize": 16,
+          "textAlignHorizontal": "LEFT",
+          "textAlignVertical": "TOP",
+          "letterSpacing": -0.48,
+          "lineHeightPx": 17.600000381469727,
+          "lineHeightPercent": 90.89202117919922,
+          "lineHeightPercentFontSize": 110,
+          "lineHeightUnit": "FONT_SIZE_%"
+        },
+        "layoutVersion": 5,
+        "effects": [],
+        "interactions": [],
+        "complexStrokeProperties": {
+          "strokeType": "BASIC"
+        }
+      }
+    ],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [],
+    "fills": [],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "layoutMode": "VERTICAL",
+    "counterAxisSizingMode": "FIXED",
+    "itemSpacing": 20,
+    "layoutWrap": "NO_WRAP",
+    "absoluteBoundingBox": {
+      "x": -18979,
+      "y": -3867,
+      "width": 269,
+      "height": 99
+    },
+    "absoluteRenderBounds": {
+      "x": -18979,
+      "y": -3867.272705078125,
+      "width": 272.3125,
+      "height": 99.272705078125
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "layoutAlign": "INHERIT",
+    "layoutGrow": 0,
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "HUG",
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

@@ -13,6 +13,10 @@ export interface BitrixProduct {
 		ID: string;
 		SRC: string;
 	};
+	DETAIL_PICTURES?: Array<{
+		ID: string;
+		SRC: string;
+	}>;
 	SECTION_ID: string;
 	ACTIVE: 'Y' | 'N';
 	DETAIL_TEXT?: string;
@@ -20,6 +24,11 @@ export interface BitrixProduct {
 	PROPERTY_BRAND?: string;
 	PROPERTY_COLOR?: string;
 	PROPERTY_TAGS?: string[];
+	PROPERTY_SPECS?: Record<string, string>;
+	PROPERTY_COLORS?: Array<{
+		name: string;
+		value: string;
+	}>;
 	SORT?: number;
 }
 
@@ -35,5 +44,18 @@ export interface Category {
 	name: string;
 	parentId: string | null;
 	slug: string;
+	active: boolean;
+}
+
+export interface BlogPost {
+	id: string;
+	slug: string;
+	title: string;
+	content: string;
+	excerpt: string;
+	heroImage: string;
+	publishedAt: string;
+	author?: string;
+	tags?: string[];
 	active: boolean;
 }

@@ -21,3 +21,14 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Generated image optimization output (run scripts/optimize-images.sh to regenerate)
+static/images/.optimized
+
+
+*storybook.log
+storybook-static
+
+# Playwright Storybook
+playwright-storybook-report
+test-results

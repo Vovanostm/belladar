@@ -1,0 +1,51 @@
+{
+  "nodeId": "1:921",
+  "name": "Frame 1044",
+  "section": "HeroSection",
+  "type": "FRAME",
+  "parent": "main - var 3",
+  "absolutePosition": { "x": 0, "y": 0 },
+  "relativePosition": { "x": 0, "y": 0 },
+  "size": { "width": 1440, "height": 805 },
+  "layout": {
+    "mode": "ABSOLUTE",
+    "overflow": "visible"
+  },
+  "styles": {
+    "backgroundColor": "transparent",
+    "borderRadius": "0px"
+  },
+  "children": ["1:922", "1:923", "1:924", "1:935", "1:940"],
+  "screenshotPath": "figma/specs/screenshots/home/hero/1-921.png",
+  "figmaUrl": "https://www.figma.com/design/DJBC63r2JueF1NbN1TxFzK/Untitled?node-id=1-921",
+  "typography": {
+    "1:923": {
+      "content": "Студия мебели, декора и дизайна",
+      "fontFamily": "Inter",
+      "fontSize": 40,
+      "fontWeight": 400,
+      "lineHeight": 1,
+      "letterSpacing": -1.2,
+      "textAlign": "right",
+      "color": "#FFFFFF"
+    },
+    "1:926": {
+      "content": "Перейти в каталог",
+      "fontFamily": "Onest",
+      "fontSize": 16.643,
+      "fontWeight": 400,
+      "lineHeight": 1.1,
+      "letterSpacing": -0.4993,
+      "color": "#FFFFFF"
+    },
+    "1:931": {
+      "content": "Заказать дизайн",
+      "fontFamily": "Onest",
+      "fontSize": 16.643,
+      "fontWeight": 400,
+      "lineHeight": 1.1,
+      "letterSpacing": -0.4993,
+      "color": "#FFFFFF"
+    }
+  }
+}

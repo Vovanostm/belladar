@@ -1,0 +1,11 @@
+{
+  "nodeId": "1:1936",
+  "name": "KeyboardArrowDown",
+  "componentName": "KeyboardArrowDown",
+  "type": "icon",
+  "dimensions": { "width": 24, "height": 24 },
+  "viewBox": "0 0 24 24",
+  "svgPath": "M7.41 8.58L12 13.17l4.59-4.59L18 10l-6 6-6-6 1.41-1.42z",
+  "fill": "currentColor",
+  "assetUrl": "https://www.figma.com/api/mcp/asset/68f559c7-0e8a-45ac-9c7d-b5442653bd44"
+}

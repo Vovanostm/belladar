@@ -1,0 +1,87 @@
+{
+  "id": "1:4102",
+  "name": "modal",
+  "type": "FRAME",
+  "bounds": {
+    "x": 3236,
+    "y": -10253,
+    "width": 320,
+    "height": 403
+  },
+  "depth": 3,
+  "extracted_at": "2026-03-13T20:52:01.942Z",
+  "screenshot_path": "../../screenshots/components/1-4102.png",
+  "node": {
+    "id": "1:4102",
+    "name": "modal",
+    "type": "FRAME",
+    "scrollBehavior": "SCROLLS",
+    "children": [],
+    "blendMode": "PASS_THROUGH",
+    "clipsContent": false,
+    "background": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 0.09872142225503922,
+          "g": 0.11724542081356049,
+          "b": 0.22468449175357819,
+          "a": 1
+        }
+      }
+    ],
+    "fills": [
+      {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 0.09872142225503922,
+          "g": 0.11724542081356049,
+          "b": 0.22468449175357819,
+          "a": 1
+        }
+      }
+    ],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "backgroundColor": {
+      "r": 0.09872142225503922,
+      "g": 0.11724542081356049,
+      "b": 0.22468449175357819,
+      "a": 1
+    },
+    "layoutMode": "VERTICAL",
+    "counterAxisSizingMode": "FIXED",
+    "paddingLeft": 20,
+    "paddingRight": 20,
+    "paddingTop": 20,
+    "paddingBottom": 20,
+    "itemSpacing": 22,
+    "layoutWrap": "NO_WRAP",
+    "absoluteBoundingBox": {
+      "x": 3236,
+      "y": -10253,
+      "width": 320,
+      "height": 403
+    },
+    "absoluteRenderBounds": {
+      "x": 3236,
+      "y": -10253,
+      "width": 320,
+      "height": 403
+    },
+    "constraints": {
+      "vertical": "TOP",
+      "horizontal": "LEFT"
+    },
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "HUG",
+    "effects": [],
+    "interactions": [],
+    "complexStrokeProperties": {
+      "strokeType": "BASIC"
+    }
+  }
+}

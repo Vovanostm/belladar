@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Bitrix24 API endpoints', () => {
-	test.beforeEach((_, testInfo) => {
+	test.beforeEach(({}, testInfo) => {
 		if (!process.env.BITRIX24_WEBHOOK_URL || !process.env.REDIS_URL) {
 			testInfo.skip();
 		}

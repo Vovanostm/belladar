@@ -1,0 +1,31 @@
+{
+  "source": "index.html",
+  "section": "Frame 1098 (Новинки декора)",
+  "extractedAt": "2026-03-15T11:01:54.418Z",
+  "images": [
+    {
+      "file": "decor-1.png",
+      "layer": "Rectangle 2144",
+      "productName": "Декоративная тарелка",
+      "sizeBytes": 226513
+    },
+    {
+      "file": "decor-2.png",
+      "layer": "Rectangle 2145",
+      "productName": "Венок декоративный",
+      "sizeBytes": 83412
+    },
+    {
+      "file": "decor-3.png",
+      "layer": "Rectangle 2146",
+      "productName": "Орнамент интерьерный",
+      "sizeBytes": 68415
+    },
+    {
+      "file": "decor-4.png",
+      "layer": "Rectangle 2147",
+      "productName": "Праздничный декор",
+      "sizeBytes": 78377
+    }
+  ]
+}

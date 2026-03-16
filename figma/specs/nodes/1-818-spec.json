@@ -1,0 +1,19 @@
+{
+  "nodeId": "1:818",
+  "name": "footer",
+  "section": "Footer",
+  "type": "FRAME",
+  "parent": "main - var 3",
+  "absolutePosition": { "x": 0, "y": 7331 },
+  "size": { "width": 1440, "height": 420 },
+  "styles": {
+    "backgroundColor": "#191e39"
+  },
+  "layout": {
+    "mode": "VERTICAL",
+    "padding": { "top": 70, "right": 20, "bottom": 50, "left": 20 }
+  },
+  "children": ["1:822", "1:849", "1:853", "1:868", "1:819", "1:820"],
+  "screenshotPath": "figma/specs/screenshots/home/footer/1-818.png",
+  "figmaUrl": "https://www.figma.com/design/DJBC63r2JueF1NbN1TxFzK/Untitled?node-id=1-818"
+}

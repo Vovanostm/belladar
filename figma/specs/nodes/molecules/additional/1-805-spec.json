@@ -1,0 +1,101 @@
+{
+  "nodeId": "1:805",
+  "name": "ContactBlock",
+  "type": "molecule",
+  "dimensions": {
+    "width": 331,
+    "height": 36
+  },
+  "layout": {
+    "display": "flex",
+    "flexDirection": "row",
+    "gap": 20,
+    "alignItems": "center",
+    "justifyContent": "flex-start"
+  },
+  "children": [
+    {
+      "nodeId": "1:806",
+      "role": "phone-block",
+      "layout": {
+        "display": "flex",
+        "gap": 5,
+        "alignItems": "center",
+        "justifyContent": "center",
+        "paddingY": 10,
+        "borderRadius": 50
+      },
+      "children": [
+        {
+          "nodeId": "1:807",
+          "role": "icon",
+          "dimensions": { "width": 16, "height": 16 },
+          "asset": "Icons / Phone",
+          "assetUrl": "https://www.figma.com/api/mcp/asset/fa924493-d6ff-4358-830a-0d914acbd8f3"
+        },
+        {
+          "nodeId": "1:808",
+          "role": "text",
+          "content": "8 (985) 923 90 39",
+          "typography": {
+            "fontFamily": "Inter",
+            "fontWeight": 400,
+            "fontSize": 16,
+            "letterSpacing": -0.32,
+            "lineHeight": 1,
+            "color": "#191e39"
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "1:809",
+      "role": "phone-block",
+      "layout": {
+        "display": "flex",
+        "gap": 5,
+        "alignItems": "center",
+        "justifyContent": "center",
+        "paddingY": 10,
+        "borderRadius": 50
+      },
+      "children": [
+        {
+          "nodeId": "1:810",
+          "role": "icon",
+          "dimensions": { "width": 16, "height": 16 },
+          "asset": "Icons / Phone",
+          "assetUrl": "https://www.figma.com/api/mcp/asset/fa924493-d6ff-4358-830a-0d914acbd8f3"
+        },
+        {
+          "nodeId": "1:811",
+          "role": "text",
+          "content": "8 (495) 923 90 39",
+          "typography": {
+            "fontFamily": "Inter",
+            "fontWeight": 400,
+            "fontSize": 16,
+            "letterSpacing": -0.32,
+            "lineHeight": 1,
+            "color": "#191e39"
+          }
+        }
+      ]
+    }
+  ],
+  "spacing": {
+    "betweenBlocks": 20,
+    "iconToText": 5,
+    "blockPaddingY": 10
+  },
+  "colors": {
+    "text": "#191e39",
+    "icon": "#191e39"
+  },
+  "typography": {
+    "fontFamily": "Inter",
+    "fontWeight": 400,
+    "fontSize": 16,
+    "letterSpacing": -0.32
+  }
+}

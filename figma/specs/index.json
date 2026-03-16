@@ -1,0 +1,84 @@
+{
+  "figmaFileKey": "DJBC63r2JueF1NbN1TxFzK",
+  "figmaUrl": "https://www.figma.com/design/DJBC63r2JueF1NbN1TxFzK/Untitled",
+  "extractedAt": "2026-03-13",
+  "nodes": [
+    {
+      "id": "1-646",
+      "page": "homepage",
+      "viewport": "desktop",
+      "specFile": "homepage-desktop.json",
+      "screenshotFile": "homepage-desktop.png"
+    },
+    {
+      "id": "1-4124",
+      "page": "homepage",
+      "viewport": "mobile",
+      "specFile": "homepage-mobile.json",
+      "screenshotFile": "homepage-mobile.png"
+    },
+    {
+      "id": "1-5658",
+      "page": "mobile-menu",
+      "viewport": "mobile",
+      "specFile": "mobile-menu.json",
+      "screenshotFile": "mobile-menu.png"
+    },
+    {
+      "id": "1-1153",
+      "page": "brands",
+      "viewport": "desktop",
+      "specFile": "brands-desktop.json",
+      "screenshotFile": "brands-desktop.png"
+    },
+    {
+      "id": "1-4396",
+      "page": "brands",
+      "viewport": "mobile",
+      "specFile": "brands-mobile.json",
+      "screenshotFile": "brands-mobile.png"
+    },
+    {
+      "id": "1-1371",
+      "page": "brand-detail",
+      "viewport": "desktop",
+      "specFile": "brand-detail-desktop.json",
+      "screenshotFile": "brand-detail-desktop.png"
+    },
+    {
+      "id": "1-4566",
+      "page": "brand-detail",
+      "viewport": "mobile",
+      "specFile": "brand-detail-mobile.json",
+      "screenshotFile": "brand-detail-mobile.png"
+    },
+    {
+      "id": "1-1616",
+      "page": "catalog",
+      "viewport": "desktop",
+      "specFile": "catalog-desktop.json",
+      "screenshotFile": "catalog-desktop.png"
+    },
+    {
+      "id": "1-4770",
+      "page": "catalog",
+      "viewport": "mobile",
+      "specFile": "catalog-mobile.json",
+      "screenshotFile": "catalog-mobile.png"
+    },
+    {
+      "id": "1-1839",
+      "page": "product-detail",
+      "viewport": "desktop",
+      "specFile": "product-detail-desktop.json",
+      "screenshotFile": "product-detail-desktop.png"
+    },
+    {
+      "id": "1-4941",
+      "page": "product-detail",
+      "viewport": "mobile",
+      "specFile": "product-detail-mobile.json",
+      "screenshotFile": "product-detail-mobile.png"
+    }
+  ]
+}
