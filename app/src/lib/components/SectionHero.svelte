@@ -3,9 +3,15 @@
 		title: string;
 		subtitle: string;
 		backgroundImage?: string;
+		size?: 'default' | 'large';
 	}
 
-	let { title, subtitle, backgroundImage = '/images/hero-background.jpg' }: Props = $props();
+	let {
+		title,
+		subtitle,
+		backgroundImage = '/images/hero-background.jpg',
+		size = 'default'
+	}: Props = $props();
 </script>
 
 <section
@@ -29,10 +35,18 @@
 	</div>
 
 	<div class="absolute left-[137px] top-[140px] z-10 flex flex-col gap-2">
-		<h1 class="text-white text-5xl font-normal font-['Zen_Antique'] leading-[50px] tracking-[-1px]">
+		<h1
+			class={size === 'large'
+				? "text-white text-7xl font-normal font-['Zen_Antique'] leading-[80px] tracking-[-1px]"
+				: "text-white text-5xl font-normal font-['Zen_Antique'] leading-[50px] tracking-[-1px]"}
+		>
 			{title}
 		</h1>
-		<p class="text-white/90 text-xl font-normal font-['Inter'] leading-6">
+		<p
+			class={size === 'large'
+				? "text-neutral-300 text-3xl font-normal font-['Inter'] leading-8"
+				: "text-white/90 text-xl font-normal font-['Inter'] leading-6"}
+		>
 			{subtitle}
 		</p>
 	</div>

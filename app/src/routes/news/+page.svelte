@@ -28,7 +28,12 @@
 		data-testid="news-page"
 		data-layer="news-page"
 	>
-		<SectionHero title="Новости" subtitle="блог" backgroundImage="/images/hero-background.jpg" />
+		<SectionHero
+			title="Новости"
+			subtitle="блог"
+			size="large"
+			backgroundImage="/images/hero-background.jpg"
+		/>
 
 		<div
 			class="absolute left-[20px] top-[516px] right-[20px] grid grid-cols-3 gap-5"
