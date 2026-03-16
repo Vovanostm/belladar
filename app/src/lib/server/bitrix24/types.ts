@@ -59,3 +59,15 @@ export interface BlogPost {
 	tags?: string[];
 	active: boolean;
 }
+
+export interface Brand {
+	id: string;
+	slug: string;
+	name: string;
+	description: string;
+	logo?: string;
+	foundedYear?: number;
+	country?: string;
+	featured?: boolean;
+	active: boolean;
+}
