@@ -73,6 +73,115 @@ figma/specs/       # Node specs, screenshots, tokens
 tests/visual/      # Playwright visual regression
 ```
 
+## Responsive Design
+
+**Breakpoints**: Mobile (375-1023px, default) | Desktop (1024px+, `lg:` prefix)
+
+**No tablet**: Removed tablet breakpoint for simplicity. Only 2 viewports.
+
+### Patterns
+
+**Layout: Mobile stack, Desktop row**
+```svelte
+<div class="flex flex-col lg:flex-row gap-4 lg:gap-8">
+  <div class="w-full lg:w-1/2">Left</div>
+  <div class="w-full lg:w-1/2">Right</div>
+</div>
+```
+
+**Grid: 2 col mobile, 4 col desktop**
+```svelte
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+  {#each items as item}
+    <ItemCard {item} />
+  {/each}
+</div>
+```
+
+**Fluid Typography**
+```svelte
+<h1 class="text-[clamp(20px,5vw,40px)]">
+  Scales from 20px to 40px
+</h1>
+```
+
+**Responsive Width**
+```svelte
+<div class="w-full lg:w-[320px]">
+  Full width mobile, fixed 320px desktop
+</div>
+```
+
+**Centering: Mobile center, Desktop right**
+```svelte
+<div class="
+  flex flex-col items-center lg:items-end
+  mx-auto lg:mx-0
+">
+  Content
+</div>
+```
+
+### Testing
+
+**Visual Regression**
+```bash
+npx playwright test tests/responsive/component.spec.ts
+```
+
+**Update Baselines**
+```bash
+npx playwright test tests/responsive/ --update-snapshots
+```
+
+**LCP Validation**
+```bash
+npx playwright test tests/performance/lcp.spec.ts
+```
+
+**Viewports**: Always test at 375px, 1024px (boundary), 1440px
+
+### Common Issues
+
+**Fixed Width Overflow**
+```svelte
+<!-- Bad -->
+<div class="w-[320px]">Overflows on 375px</div>
+
+<!-- Good -->
+<div class="w-full lg:w-[320px]">Responsive</div>
+```
+
+**Absolute Positioning**
+```svelte
+<!-- Bad -->
+<div class="absolute left-[137px] top-[580px]">Broken</div>
+
+<!-- Good -->
+<div class="absolute inset-x-5 bottom-20 lg:right-20 lg:left-auto">
+  Responsive
+</div>
+```
+
+**Non-Fluid Typography**
+```svelte
+<!-- Bad -->
+<h1 class="text-[80px]">Huge on mobile</h1>
+
+<!-- Good -->
+<h1 class="text-[clamp(40px,10vw,80px)]">Scales</h1>
+```
+
+### Checklist
+
+Before committing responsive changes:
+- [ ] Test at 375px (mobile)
+- [ ] Test at 1024px (breakpoint boundary)
+- [ ] Test at 1440px (desktop)
+- [ ] Run `pnpm run check` (TypeScript)
+- [ ] Update visual regression baselines if layout changed
+- [ ] Check LCP hasn't regressed (< 1.5s mobile)
+
 ## Commands
 
 ### Dev Workflow
