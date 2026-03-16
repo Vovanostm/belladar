@@ -31,6 +31,7 @@ test('Hero content is centered on mobile', async ({ page }) => {
 	const subtitle = page.locator('[data-testid="hero"]').locator('p').first();
 	const box = await subtitle.boundingBox();
 	const heroBox = await page.locator('[data-testid="hero"]').boundingBox();
+	if (!box || !heroBox) throw new Error('Hero elements not found');
 
 	const subtitleCenter = box.x + box.width / 2;
 	const heroCenter = heroBox.x + heroBox.width / 2;
@@ -44,6 +45,7 @@ test('Hero content is right-aligned on desktop', async ({ page }) => {
 
 	const subtitle = page.locator('[data-testid="hero"]').locator('p').first();
 	const box = await subtitle.boundingBox();
+	if (!box) throw new Error('Hero subtitle not found');
 
 	expect(box.x + box.width).toBeGreaterThan(1200);
 	expect(box.x + box.width).toBeLessThan(1320);

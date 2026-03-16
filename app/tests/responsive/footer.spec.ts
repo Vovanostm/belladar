@@ -8,6 +8,7 @@ test('Footer form does not overflow on 375px viewport', async ({ page }) => {
 	const form = footer.locator('#contact-form');
 
 	const formBox = await form.boundingBox();
+	if (!formBox) throw new Error('Form not found');
 
 	expect(formBox.width).toBeLessThanOrEqual(335);
 });
@@ -18,6 +19,7 @@ test('Footer form uses 320px width on desktop', async ({ page }) => {
 
 	const form = page.locator('#contact-form');
 	const formBox = await form.boundingBox();
+	if (!formBox) throw new Error('Form not found');
 
 	expect(formBox.width).toBe(320);
 });
