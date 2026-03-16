@@ -29,3 +29,6 @@ playwright-report/
 *-diff.png
 *-comparison.png
 *-focused.png
+
+# Local MCP configuration
+.cursor/mcp.json
