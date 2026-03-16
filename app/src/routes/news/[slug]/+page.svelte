@@ -3,6 +3,7 @@
 	import Header from '$lib/components/Header.svelte';
 	import NewsHero from '$lib/components/NewsHero.svelte';
 	import NewsContent from '$lib/components/NewsContent.svelte';
+	import BackButton from '$lib/components/BackButton.svelte';
 
 	let { data }: { data: PageData } = $props();
 </script>
@@ -18,5 +19,6 @@
 	<main>
 		<NewsHero imageUrl={data.post.heroImage} imageAlt={data.post.title} />
 		<NewsContent title={data.post.title} date={data.post.publishedAt} content={data.post.content} />
+		<BackButton />
 	</main>
 </div>
