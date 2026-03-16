@@ -40,14 +40,16 @@
 >
 	<!-- Header: Figma 1:718–720 — brand left, title right, gap 20px between cards row -->
 	<div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-6">
-	<a
-		href="/brands/vittorio-grifoni"
-		class="flex items-end gap-5 text-mid-gray text-[32px] font-secondary font-normal leading-[32px] hover:text-primary transition-colors"
-	>
-		<span>Мебель VITTORIO GRIFONI</span>
-		<ArrowUpRight class="w-[26px] h-[26px] shrink-0" />
-	</a>
-		<h2 class="font-display text-primary-dark text-[80px] font-normal leading-[80px] tracking-[-1.6px]">
+		<a
+			href="/brand/vittorio-grifoni"
+			class="flex items-end gap-5 text-mid-gray text-[32px] font-secondary font-normal leading-[32px] hover:text-primary transition-colors"
+		>
+			<span>Мебель VITTORIO GRIFONI</span>
+			<ArrowUpRight class="w-[26px] h-[26px] shrink-0" />
+		</a>
+		<h2
+			class="font-display text-primary-dark text-[80px] font-normal leading-[80px] tracking-[-1.6px]"
+		>
 			Новинки
 		</h2>
 	</div>
@@ -57,8 +59,11 @@
 
 	<!-- Product cards: Figma 1:725 — 3 cols × 452px, gap 20px, card 452×683, image 452×587 -->
 	<div class="flex flex-wrap gap-5 justify-start">
-		{#each products as product}
-			<a href="/products/{product.slug}" class="group w-full sm:w-[calc(50%-10px)] lg:w-[452px] lg:shrink-0 block">
+		{#each products as product (product.id)}
+			<a
+				href="/products/{product.slug}"
+				class="group w-full sm:w-[calc(50%-10px)] lg:w-[452px] lg:shrink-0 block"
+			>
 				<div class="flex flex-col gap-[15px]">
 					<!-- Image: 452×587px per Figma -->
 					<div

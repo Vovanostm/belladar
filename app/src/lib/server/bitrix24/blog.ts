@@ -14,6 +14,14 @@ export async function getBlogPosts(options?: {
 	throw new Error('Production Bitrix24 blog API not implemented');
 }
 
+export async function getBlogPostsCount(): Promise<number> {
+	if (BITRIX24_MODE === 'mock') {
+		return mockBlogPosts.filter((p) => p.active).length;
+	}
+
+	throw new Error('Production Bitrix24 blog API not implemented');
+}
+
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
 	if (BITRIX24_MODE === 'mock') {
 		const post = mockBlogPosts.find((p) => p.slug === slug && p.active);

@@ -4,12 +4,33 @@ import type { Product } from '$lib/types/product';
 import { mockBrands } from './mock/fixtures/brands';
 import { getProducts } from './catalog';
 
-export async function getBrands(): Promise<Brand[]> {
+export async function getBrands(search?: string | null): Promise<Brand[]> {
 	if (BITRIX24_MODE === 'mock') {
-		return mockBrands.filter((b) => b.active);
+		let brands = mockBrands.filter((b) => b.active);
+		if (search && search.trim()) {
+			const q = search.trim().toLowerCase();
+			brands = brands.filter(
+				(b) =>
+					b.name.toLowerCase().includes(q) ||
+					b.description.toLowerCase().includes(q) ||
+					b.slug.toLowerCase().includes(q)
+			);
+		}
+		return brands;
 	}
 
 	throw new Error('Production Bitrix24 brand API not implemented');
+}
+
+export async function getProductCountsByBrand(): Promise<Record<string, number>> {
+	const products = await getProducts({ limit: 500 });
+	const counts: Record<string, number> = {};
+	for (const p of products) {
+		if (p.brand) {
+			counts[p.brand] = (counts[p.brand] ?? 0) + 1;
+		}
+	}
+	return counts;
 }
 
 export async function getBrandBySlug(slug: string): Promise<Brand | null> {

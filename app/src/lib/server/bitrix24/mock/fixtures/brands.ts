@@ -111,5 +111,63 @@ export const mockBrands: Brand[] = [
 		country: 'Италия',
 		featured: false,
 		active: true
+	},
+	{
+		id: '11',
+		slug: 'ikea',
+		name: 'IKEA',
+		description: 'Шведская мебель и товары для дома. Демократичный дизайн и доступные цены.',
+		foundedYear: 1943,
+		country: 'Швеция',
+		featured: true,
+		active: true
+	},
+	{
+		id: '12',
+		slug: 'vittorio-grifoni',
+		name: 'Vittorio Grifoni',
+		description: 'Итальянская мебель премиум-класса. Классика и современность.',
+		foundedYear: 1980,
+		country: 'Италия',
+		featured: true,
+		active: true
+	},
+	{
+		id: '13',
+		slug: 'herman-miller',
+		name: 'Herman Miller',
+		description: 'Офисная и домашняя мебель. Эргономика и инновационный дизайн.',
+		foundedYear: 1905,
+		country: 'США',
+		featured: true,
+		active: true
+	},
+	{
+		id: '14',
+		slug: 'zara-home',
+		name: 'Zara Home',
+		description: 'Декор и текстиль для дома. Современный стиль и доступные цены.',
+		foundedYear: 2003,
+		country: 'Испания',
+		featured: false,
+		active: true
+	},
+	{
+		id: '15',
+		slug: 'hm-home',
+		name: 'H&M Home',
+		description: 'Домашний текстиль и декор. Скандинавский минимализм.',
+		foundedYear: 2009,
+		country: 'Швеция',
+		featured: false,
+		active: true
+	},
+	{
+		id: '16',
+		slug: 'generic',
+		name: 'Generic',
+		description: 'Универсальные товары для дома.',
+		featured: false,
+		active: true
 	}
 ];
