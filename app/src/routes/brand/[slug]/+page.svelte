@@ -31,6 +31,22 @@
 				{data.brand.description}
 			</p>
 		{/if}
+		{#if data.brand.foundedYear || data.brand.country}
+			<div class="flex gap-6 mt-4 text-slate-800/60 text-sm">
+				{#if data.brand.foundedYear}
+					<div>
+						<span class="font-semibold">Основан:</span>
+						{data.brand.foundedYear}
+					</div>
+				{/if}
+				{#if data.brand.country}
+					<div>
+						<span class="font-semibold">Страна:</span>
+						{data.brand.country}
+					</div>
+				{/if}
+			</div>
+		{/if}
 	</div>
 
 	<div class="absolute left-[20px] top-[400px]">
