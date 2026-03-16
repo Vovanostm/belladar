@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import Header from '$lib/components/Header.svelte';
+	import NewsHero from '$lib/components/NewsHero.svelte';
 
 	let { data }: { data: PageData } = $props();
 </script>
@@ -14,6 +15,7 @@
 	<Header />
 	
 	<main>
+		<NewsHero imageUrl={data.post.heroImage} imageAlt={data.post.title} />
 		<h1>{data.post.title}</h1>
 		<p>{data.post.publishedAt}</p>
 		<div>{data.post.content}</div>
