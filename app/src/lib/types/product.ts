@@ -3,6 +3,7 @@ export interface Product {
 	name: string;
 	price: number;
 	image: string;
+	images?: string[];
 	categoryId: string;
 	active: boolean;
 	slug: string;
@@ -12,4 +13,9 @@ export interface Product {
 	color?: string;
 	tags?: string[];
 	article?: string;
+	specs?: Record<string, string>;
+	colors?: Array<{
+		name: string;
+		value: string;
+	}>;
 }

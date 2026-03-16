@@ -19,11 +19,28 @@ const createProduct = (
 		ID: imageId,
 		SRC: `/images/products/${imageId}.jpg`
 	},
-	DETAIL_TEXT: `Описание товара: ${name}. Высокое качество, современный дизайн.`,
+	DETAIL_PICTURES: [
+		{ ID: `${imageId}-1`, SRC: `/images/products/${imageId}.jpg` },
+		{ ID: `${imageId}-2`, SRC: `/images/products/${imageId}-alt1.jpg` },
+		{ ID: `${imageId}-3`, SRC: `/images/products/${imageId}-alt2.jpg` }
+	],
+	DETAIL_TEXT: `Описание товара: ${name}. Высокое качество, современный дизайн. Изготовлено из премиальных материалов с соблюдением всех стандартов качества. Идеально подходит для современного интерьера.`,
 	QUANTITY: String(Math.floor(Math.random() * 50) + 1),
 	PROPERTY_BRAND: brand,
 	PROPERTY_COLOR: color,
 	PROPERTY_TAGS: tags,
+	PROPERTY_SPECS: {
+		'Ширина': '800 мм',
+		'Глубина': '600 мм',
+		'Высота': '750 мм',
+		'Материал': 'Массив дуба'
+	},
+	PROPERTY_COLORS: [
+		{ name: 'Американский орех', value: '#654321' },
+		{ name: 'Белый', value: '#ffffff' },
+		{ name: 'Нубук', value: '#c8a882' },
+		{ name: 'Латунь', value: '#d4af37' }
+	],
 	SORT: Math.floor(Math.random() * 1000)
 });
 

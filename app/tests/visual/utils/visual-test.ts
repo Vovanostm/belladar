@@ -80,7 +80,7 @@ export const PAGE_SELECTORS: Record<string, { url: string; selector: string }> =
 	'brand-detail-page': { url: '/brands/vittorio-grifoni', selector: '[data-testid="brand-detail-page"]' },
 	'catalog-page': { url: '/catalog', selector: '[data-testid="catalog-page"]' },
 	'catalog-category-page': { url: '/catalog/комоды', selector: '[data-testid="catalog-category-page"]' },
-	'product-detail-page': { url: '/products/1', selector: '[data-testid="product-detail-page"]' },
+	'product-detail-page': { url: '/product/101', selector: '[data-testid="product-detail-page"]' },
 	'mobile-menu': { url: '/', selector: '[data-testid="mobile-menu"]' },
 };
 

@@ -5,6 +5,7 @@ import {
 	generateOrderStatusResponse,
 	mockOrderIdCounter
 } from './fixtures/orders';
+import { generateMockLead } from './fixtures/leads';
 import { simulateDelay } from './delays';
 import type { BitrixApiResponse } from '../types';
 
@@ -29,6 +30,9 @@ export async function callMockMethod(
 
 		case 'sale.order.get':
 			return handleOrderGet(params);
+
+		case 'crm.lead.add':
+			return handleLeadAdd(params);
 
 		default:
 			throw new Error(`Mock method not implemented: ${method}`);
@@ -87,4 +91,14 @@ function handleOrderAdd(params: Record<string, any>): any {
 
 function handleOrderGet(params: Record<string, any>): any {
 	return generateOrderStatusResponse(params.ID);
+}
+
+function handleLeadAdd(params: Record<string, any>): any {
+	const fields = params.fields || {};
+	return generateMockLead({
+		name: fields.NAME || '',
+		phone: fields.PHONE?.[0]?.VALUE || '',
+		email: fields.EMAIL?.[0]?.VALUE,
+		comments: fields.COMMENTS
+	});
 }

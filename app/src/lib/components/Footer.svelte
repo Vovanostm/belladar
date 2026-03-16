@@ -2,9 +2,16 @@
 	import Logo from '$lib/components/ui/Logo.svelte';
 	import Phone from '$lib/components/icons/Phone.svelte';
 	import { contactData } from '$lib/data/contacts';
+	import { page } from '$app/stores';
 
-	/** Dynamic year for copyright (SSR-safe: Date works in Node and browser). */
+	interface Props {
+		enableForm?: boolean;
+	}
+
+	let { enableForm = false }: Props = $props();
+
 	const currentYear = new Date().getFullYear();
+	const formAction = $derived($page.url.pathname === '/contacts' ? '?/submit' : null);
 </script>
 
 <footer
@@ -135,39 +142,81 @@
 			</div>
 
 			<!-- Column 5: Contact Form (HTML: fspan_35/36 placeholder rgba(255,255,255,0.5), line-14 border, frame-149 gap 12px) -->
-			<div class="flex flex-col gap-4 w-[320px]">
+			<div class="flex flex-col gap-4 w-[320px]" id="contact-form">
 				<h3 class="text-[16px] font-secondary font-normal text-white leading-[20.8px]">
-					Следите за новостями
+					Связаться с нами
 				</h3>
-				<form class="flex flex-col gap-3" onsubmit={(e) => e.preventDefault()}>
-					<input
-						type="text"
-						placeholder="Ваше имя"
-						class="w-full bg-transparent border-0 border-b border-white rounded-none px-0 py-1 text-white text-[12px] font-secondary placeholder:text-[rgba(255,255,255,0.5)] focus:outline-none focus:border-[#c78c55] leading-[15.6px]"
-					/>
-					<input
-						type="tel"
-						placeholder="Номер"
-						class="w-full bg-transparent border-0 border-b border-white rounded-none px-0 py-1 text-white text-[12px] font-secondary placeholder:text-[rgba(255,255,255,0.5)] focus:outline-none focus:border-[#c78c55] leading-[15.6px]"
-					/>
-					<input
-						type="email"
-						placeholder="E-mail"
-						class="w-full bg-transparent border-0 border-b border-white rounded-none px-0 py-1 text-white text-[12px] font-secondary placeholder:text-[rgba(255,255,255,0.5)] focus:outline-none focus:border-[#c78c55] leading-[15.6px]"
-					/>
-					<label
-						class="inline-flex items-start gap-2 text-white text-[12px] font-secondary cursor-pointer leading-[15.6px]"
-					>
-						<input type="checkbox" class="mt-0.5 w-4 h-4 shrink-0 accent-[#c78c55]" required />
-						<span>Согласен на обработку персональных данных</span>
-					</label>
-					<button
-						type="submit"
-						class="h-10 px-6 rounded bg-[#c78c55] text-white text-[14px] font-normal leading-[18.2px] hover:bg-[#b8845a] transition-colors"
-					>
-						Отправить
-					</button>
-				</form>
+				{#if enableForm && formAction}
+					<form method="POST" action={formAction} class="flex flex-col gap-3">
+						<input
+							type="text"
+							name="name"
+							placeholder="Ваше имя"
+							required
+							class="w-full bg-transparent border-0 border-b border-white rounded-none px-0 py-1 text-white text-[12px] font-secondary placeholder:text-[rgba(255,255,255,0.5)] focus:outline-none focus:border-[#c78c55] leading-[15.6px]"
+						/>
+						<input
+							type="tel"
+							name="phone"
+							placeholder="Номер"
+							required
+							class="w-full bg-transparent border-0 border-b border-white rounded-none px-0 py-1 text-white text-[12px] font-secondary placeholder:text-[rgba(255,255,255,0.5)] focus:outline-none focus:border-[#c78c55] leading-[15.6px]"
+						/>
+						<input
+							type="email"
+							name="email"
+							placeholder="E-mail"
+							class="w-full bg-transparent border-0 border-b border-white rounded-none px-0 py-1 text-white text-[12px] font-secondary placeholder:text-[rgba(255,255,255,0.5)] focus:outline-none focus:border-[#c78c55] leading-[15.6px]"
+						/>
+						<label
+							class="inline-flex items-start gap-2 text-white text-[12px] font-secondary cursor-pointer leading-[15.6px]"
+						>
+							<input
+								type="checkbox"
+								name="agreed"
+								class="mt-0.5 w-4 h-4 shrink-0 accent-[#c78c55]"
+								required
+							/>
+							<span>Нажимая кнопку «Отправить» я соглашаюсь с политикой конфиденциальности сайта</span>
+						</label>
+						<button
+							type="submit"
+							class="h-10 px-6 rounded bg-[#c78c55] text-white text-[14px] font-normal leading-[18.2px] hover:bg-[#b8845a] transition-colors"
+						>
+							Отправить
+						</button>
+					</form>
+				{:else}
+					<form class="flex flex-col gap-3" onsubmit={(e) => e.preventDefault()}>
+						<input
+							type="text"
+							placeholder="Ваше имя"
+							class="w-full bg-transparent border-0 border-b border-white rounded-none px-0 py-1 text-white text-[12px] font-secondary placeholder:text-[rgba(255,255,255,0.5)] focus:outline-none focus:border-[#c78c55] leading-[15.6px]"
+						/>
+						<input
+							type="tel"
+							placeholder="Номер"
+							class="w-full bg-transparent border-0 border-b border-white rounded-none px-0 py-1 text-white text-[12px] font-secondary placeholder:text-[rgba(255,255,255,0.5)] focus:outline-none focus:border-[#c78c55] leading-[15.6px]"
+						/>
+						<input
+							type="email"
+							placeholder="E-mail"
+							class="w-full bg-transparent border-0 border-b border-white rounded-none px-0 py-1 text-white text-[12px] font-secondary placeholder:text-[rgba(255,255,255,0.5)] focus:outline-none focus:border-[#c78c55] leading-[15.6px]"
+						/>
+						<label
+							class="inline-flex items-start gap-2 text-white text-[12px] font-secondary cursor-pointer leading-[15.6px]"
+						>
+							<input type="checkbox" class="mt-0.5 w-4 h-4 shrink-0 accent-[#c78c55]" required />
+							<span>Согласен на обработку персональных данных</span>
+						</label>
+						<button
+							type="submit"
+							class="h-10 px-6 rounded bg-[#c78c55] text-white text-[14px] font-normal leading-[18.2px] hover:bg-[#b8845a] transition-colors"
+						>
+							Отправить
+						</button>
+					</form>
+				{/if}
 			</div>
 		</div>
 

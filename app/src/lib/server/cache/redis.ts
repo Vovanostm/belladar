@@ -1,27 +1,32 @@
 import Redis from 'ioredis';
 
 const redisUrl = process.env.REDIS_URL;
-if (!redisUrl) {
-	throw new Error('REDIS_URL environment variable is required');
+
+const redis = redisUrl
+	? new Redis(redisUrl, {
+			maxRetriesPerRequest: 3,
+			retryStrategy(times) {
+				const delay = Math.min(times * 50, 2000);
+				return delay;
+			}
+	  })
+	: null;
+
+if (redis) {
+	redis.on('error', (err) => {
+		console.error('Redis error:', err.message);
+	});
 }
-
-const redis = new Redis(redisUrl, {
-	maxRetriesPerRequest: 3,
-	retryStrategy(times) {
-		const delay = Math.min(times * 50, 2000);
-		return delay;
-	}
-});
-
-redis.on('error', (err) => {
-	console.error('Redis error:', err.message);
-});
 
 export async function getCached<T>(
 	key: string,
 	fetcher: () => Promise<T>,
 	ttlSeconds = 900
 ): Promise<T> {
+	if (!redis) {
+		return fetcher();
+	}
+
 	try {
 		const cached = await redis.get(key);
 		if (cached) {
@@ -43,6 +48,10 @@ export async function getCached<T>(
 }
 
 export async function invalidate(pattern: string): Promise<void> {
+	if (!redis) {
+		return;
+	}
+
 	try {
 		if (pattern.endsWith('*')) {
 			const keys = await redis.keys(pattern);

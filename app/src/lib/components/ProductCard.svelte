@@ -13,7 +13,7 @@
 	};
 </script>
 
-<a href="/catalog/{product.id}" class="w-[335px] inline-flex flex-col gap-2.5 group">
+<a href="/product/{product.id}" class="w-[335px] inline-flex flex-col gap-2.5 group">
 	<div class="size-[335px] bg-zinc-100 rounded overflow-hidden">
 		<img
 			src={product.image}

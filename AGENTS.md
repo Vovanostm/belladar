@@ -13,6 +13,31 @@ SvelteKit 2, Svelte 5 Runes, TypeScript 5.7, Tailwind v4, Vite 7
 4. Tailwind v4: `@import "tailwindcss";` with `@tailwindcss/postcss`
 5. TypeScript strict mode, all `.svelte` files use `<script lang="ts">`
 
+## Bitrix24 Mock Server
+
+**Quick switch**: Set `BITRIX24_MODE=mock` in `.env` (default in `.env.template`)
+
+**Modes**:
+- `mock`: Local fixtures from `app/src/lib/server/bitrix24/mock/fixtures/`
+- `production`: Real Bitrix24 API (requires `BITRIX24_WEBHOOK_URL`)
+
+**Mock data**:
+- Products: `mock/fixtures/products.ts` (~50 products)
+- Categories: `mock/fixtures/categories.ts` (~10 categories)
+- Orders: `mock/fixtures/orders.ts` (generated on-the-fly)
+
+**Switching**:
+```bash
+# Development (mock)
+echo "BITRIX24_MODE=mock" >> app/.env
+
+# Production (real API)
+echo "BITRIX24_MODE=production" >> app/.env
+echo "BITRIX24_WEBHOOK_URL=https://company.bitrix24.com/rest/1/xxx/" >> app/.env
+```
+
+**Implementation**: [`app/src/lib/server/bitrix24/client.ts`](app/src/lib/server/bitrix24/client.ts) lines 60-62
+
 ## File Structure
 ```
 app/src/
