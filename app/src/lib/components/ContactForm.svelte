@@ -74,20 +74,15 @@
 	class="py-[var(--section-padding-y-fluid)] px-[var(--container-padding-x)] max-w-[1440px] mx-auto"
 	data-testid="contact-form"
 >
-	<form
-		onsubmit={handleSubmit}
-		class="flex flex-col gap-6 w-full max-w-[572px] mx-auto sm:mx-0"
-	>
+	<form onsubmit={handleSubmit} class="flex flex-col gap-6 w-full max-w-[572px] mx-auto sm:mx-0">
 		<h2
-			class="font-display text-primary-dark text-[80px] sm:text-h1-fluid font-normal leading-none tracking-6xl mb-2"
+			class="font-display text-primary-dark text-[clamp(40px,10vw,80px)] sm:text-h1-fluid font-normal leading-none tracking-6xl mb-2"
 		>
 			Оставить заявку
 		</h2>
 
 		<div class="flex flex-col gap-1">
-			<label for="contact-name" class="text-primary-dark text-sm font-medium">
-				Имя
-			</label>
+			<label for="contact-name" class="text-primary-dark text-sm font-medium"> Имя </label>
 			<input
 				id="contact-name"
 				type="text"
@@ -108,9 +103,7 @@
 		</div>
 
 		<div class="flex flex-col gap-1">
-			<label for="contact-phone" class="text-primary-dark text-sm font-medium">
-				Телефон
-			</label>
+			<label for="contact-phone" class="text-primary-dark text-sm font-medium"> Телефон </label>
 			<input
 				id="contact-phone"
 				type="tel"
@@ -131,9 +124,7 @@
 		</div>
 
 		<div class="flex flex-col gap-1">
-			<label for="contact-email" class="text-primary-dark text-sm font-medium">
-				E-mail
-			</label>
+			<label for="contact-email" class="text-primary-dark text-sm font-medium"> E-mail </label>
 			<input
 				id="contact-email"
 				type="email"
@@ -154,9 +145,7 @@
 		</div>
 
 		<div class="flex flex-col gap-1">
-			<label for="contact-message" class="text-primary-dark text-sm font-medium">
-				Сообщение
-			</label>
+			<label for="contact-message" class="text-primary-dark text-sm font-medium"> Сообщение </label>
 			<textarea
 				id="contact-message"
 				bind:value={formData.message}
