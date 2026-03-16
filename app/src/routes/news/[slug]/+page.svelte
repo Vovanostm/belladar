@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import Header from '$lib/components/Header.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 	import NewsHero from '$lib/components/NewsHero.svelte';
 	import NewsContent from '$lib/components/NewsContent.svelte';
 	import BackButton from '$lib/components/BackButton.svelte';
@@ -17,13 +18,13 @@
 <div class="min-h-screen bg-white">
 	<Header />
 	
-	<main>
+	<main class="mt-[132px]">
 		<NewsHero imageUrl={data.post.heroImage} imageAlt={data.post.title} />
 		<NewsContent title={data.post.title} date={data.post.publishedAt} content={data.post.content} />
 		<BackButton />
 
 		<section
-			class="px-5 mt-[176px]"
+			class="px-5 mt-[176px] mb-[175px]"
 			data-layer="popular-products"
 			data-testid="popular-products"
 		>
@@ -44,4 +45,6 @@
 			</div>
 		</section>
 	</main>
+
+	<Footer />
 </div>
