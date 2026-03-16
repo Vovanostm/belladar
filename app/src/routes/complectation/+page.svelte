@@ -2,6 +2,7 @@
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import ArrowUpRightDiagonal from '$lib/components/icons/ArrowUpRightDiagonal.svelte';
+	import BlogCard from '$lib/components/molecules/BlogCard.svelte';
 	import { contactData } from '$lib/data/contacts';
 	import Phone from '$lib/components/icons/Phone.svelte';
 
@@ -31,10 +32,34 @@
 
 	const serviceDescription =
 		'Узнаём, что вам нравится, как вы живёте и о чём мечтаете. Вы можете приехать в нашу студию, полистать каталоги, потрогать ткани, увидеть материалы вживую. Именно здесь рождается концепция вашего будущего пространства.\nНаши дизайнеры создают визуальное решение, подбирают мебель, декор и освещение, чтобы всё выглядело гармонично. Мы подскажем лучшие сочетания, предложим готовые идеи и покажем, как ваш интерьер будет выглядеть до начала работ.\nМы берём на себя комплектацию, доставку и монтаж — от первых эскизов до финальной расстановки подушек. Вы просто наслаждаетесь процессом и результатом. Красиво, спокойно, по-настоящему.';
+
+	const blogPosts = [
+		{
+			id: '1',
+			slug: 'interior-trends-2026',
+			title: 'Тренды в интерьерном дизайне 2026',
+			heroImage: '/images/blog/trend-2026.jpg',
+			publishedAt: '01.03.2026'
+		},
+		{
+			id: '2',
+			slug: 'furniture-care',
+			title: 'Как ухаживать за деревянной мебелью',
+			heroImage: '/images/blog/furniture-care.jpg',
+			publishedAt: '28.02.2026'
+		},
+		{
+			id: '3',
+			slug: 'color-psychology',
+			title: 'Психология цвета в интерьере',
+			heroImage: '/images/blog/color-psychology.jpg',
+			publishedAt: '25.02.2026'
+		}
+	];
 </script>
 
 <div
-	class="Complectation relative w-[1440px] min-h-[4607px] bg-white overflow-hidden mx-auto"
+	class="Complectation relative w-[1440px] min-h-[5100px] bg-white overflow-hidden mx-auto"
 	data-layer="complectation"
 	data-testid="complectation-page"
 >
@@ -140,8 +165,9 @@
 		{#each portfolioItems as item, idx (item.title)}
 			{@const topImage = 117 + idx * 448}
 			{@const topContent = 117 + idx * 448}
-			{@const topLink = 495 + idx * 452}
+			{@const topLink = idx === 2 ? 495 + idx * 448 : 495 + idx * 452}
 			{@const topArrow = 453 + idx * 452}
+			{@const contentWidth = idx === 2 ? 458 : 458}
 			<img
 				data-layer="Rectangle"
 				class="w-[690px] h-96 left-[1px] absolute object-cover bg-[var(--color-image-placeholder)]"
@@ -152,8 +178,8 @@
 			/>
 			<div
 				data-layer="Frame content"
-				class="w-[458px] left-[721px] absolute inline-flex flex-col justify-start items-start gap-6"
-				style="top: {topContent}px"
+				class="left-[721px] absolute inline-flex flex-col justify-start items-start gap-6"
+				style="top: {topContent}px; width: {contentWidth}px"
 			>
 				<h3 class="justify-start text-slate-800 text-3xl font-normal font-[Inter] leading-8">
 					{item.title}
@@ -202,8 +228,35 @@
 		></div>
 	</div>
 
+	<!-- Blog section: Frame 1110, top 3658px -->
+	<div class="absolute left-[20px] top-[3658px] w-[1400px]" data-layer="Frame 1110">
+		<div class="flex justify-between items-end mb-6">
+			<div>
+				<h2 class="text-slate-800 text-7xl font-normal font-['Zen_Antique'] leading-[80px]">
+					Блог
+				</h2>
+				<p class="text-neutral-300 text-3xl font-normal font-['Inter'] leading-8 mt-2">
+					актуальные новости
+				</p>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-3 gap-5">
+			{#each blogPosts as post (post.id)}
+				<a href="/news/{post.slug}" class="block group">
+					<BlogCard
+						imageUrl={post.heroImage}
+						imageAlt={post.title}
+						date={post.publishedAt}
+						title={post.title}
+					/>
+				</a>
+			{/each}
+		</div>
+	</div>
+
 	<!-- Contacts section -->
-	<div data-layer="Frame 1109" class="Frame1109 w-[1165px] h-80 left-[138px] top-[3144px] absolute">
+	<div data-layer="Frame 1109" class="Frame1109 w-[1165px] h-80 left-[138px] top-[4250px] absolute">
 		<div
 			data-layer="Frame 1068"
 			class="Frame1068 w-[572px] left-0 top-0 absolute inline-flex flex-col justify-start items-start gap-10"
@@ -263,7 +316,7 @@
 	<div
 		id="contact"
 		data-layer="footer"
-		class="Footer w-[1440px] min-h-96 left-0 top-[4187px] absolute bg-[var(--color-footer-bg)]"
+		class="Footer w-[1440px] min-h-96 left-0 top-[4900px] absolute bg-[var(--color-footer-bg)]"
 	>
 		<Footer />
 	</div>
