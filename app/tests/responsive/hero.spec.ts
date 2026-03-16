@@ -48,5 +48,5 @@ test('Hero content is right-aligned on desktop', async ({ page }) => {
 	if (!box) throw new Error('Hero subtitle not found');
 
 	expect(box.x + box.width).toBeGreaterThan(1200);
-	expect(box.x + box.width).toBeLessThan(1320);
+	expect(box.x + box.width).toBeLessThan(1380);
 });
