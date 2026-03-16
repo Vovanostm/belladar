@@ -67,3 +67,5 @@ export async function callMethod(method: string, params: object = {}) {
 
 export { sdk };
 export const isMockMode = MODE === 'mock';
+
+export { getBrands, getBrandBySlug, getProductsByBrand } from './brands';
