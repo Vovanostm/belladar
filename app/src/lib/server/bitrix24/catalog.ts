@@ -91,9 +91,12 @@ export async function getProducts(params: {
 				start,
 				limit,
 				sort
-			})) as unknown as BitrixApiResponse<BitrixProduct[]>;
+			})) as unknown as BitrixApiResponse<BitrixProduct[] | { products?: BitrixProduct[] }>;
 
-			return response.result.map(transformProduct);
+			const products = Array.isArray(response.result)
+				? response.result
+				: ((response.result as { products?: BitrixProduct[] })?.products ?? []);
+			return products.map(transformProduct);
 		},
 		CACHE_TTL.PRODUCTS_LIST
 	);

@@ -56,7 +56,7 @@ export async function callWithRetry<T>(
 	}
 }
 
-export async function callMethod(method: string, params: object = {}) {
+export async function callMethod(method: string, params: Record<string, unknown> = {}) {
 	if (MODE === 'mock') {
 		console.log(`[MOCK] Bitrix24 API call: ${method}`, params);
 		return callMockMethod(method, params);

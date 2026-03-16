@@ -7,12 +7,12 @@ import {
 } from './fixtures/orders';
 import { generateMockLead } from './fixtures/leads';
 import { simulateDelay } from './delays';
-import type { BitrixApiResponse } from '../types';
+import type { BitrixApiResponse, BitrixProduct } from '../types';
 
 export async function callMockMethod(
 	method: string,
-	params: Record<string, any>
-): Promise<any> {
+	params: Record<string, unknown>
+): Promise<unknown> {
 	await simulateDelay(method);
 
 	switch (method) {
@@ -26,7 +26,7 @@ export async function callMockMethod(
 			return handleSectionList(params);
 
 		case 'sale.order.add':
-			return handleOrderAdd(params);
+			return handleOrderAdd();
 
 		case 'sale.order.get':
 			return handleOrderGet(params);
@@ -39,15 +39,29 @@ export async function callMockMethod(
 	}
 }
 
-function handleProductList(params: Record<string, any>): BitrixApiResponse<any[]> {
-	const { filter = {}, start = 0, limit = 50 } = params;
+function handleProductList(params: Record<string, unknown>): BitrixApiResponse<BitrixProduct[]> {
+	const {
+		filter = {},
+		start = 0,
+		limit = 50
+	} = params as {
+		filter?: Record<string, unknown>;
+		start?: number;
+		limit?: number;
+		sort?: string;
+	};
 
-	let filtered = mockProducts.filter((p) => {
-		if (filter.ACTIVE && p.ACTIVE !== filter.ACTIVE) return false;
-		if (filter.SECTION_ID && p.SECTION_ID !== filter.SECTION_ID) return false;
-		if (filter.PROPERTY_BRAND && p.PROPERTY_BRAND !== filter.PROPERTY_BRAND) return false;
-		if (filter.PROPERTY_COLOR && p.PROPERTY_COLOR !== filter.PROPERTY_COLOR) return false;
-		if (filter.PROPERTY_TAGS && (!p.PROPERTY_TAGS || !p.PROPERTY_TAGS.includes(filter.PROPERTY_TAGS)))
+	const filtered = mockProducts.filter((p) => {
+		const activeFilter = (filter as Record<string, unknown>).ACTIVE;
+		if (activeFilter && p.ACTIVE !== activeFilter) return false;
+		const f = filter as Record<string, unknown>;
+		if (f.SECTION_ID && p.SECTION_ID !== f.SECTION_ID) return false;
+		if (f.PROPERTY_BRAND && p.PROPERTY_BRAND !== f.PROPERTY_BRAND) return false;
+		if (f.PROPERTY_COLOR && p.PROPERTY_COLOR !== f.PROPERTY_COLOR) return false;
+		if (
+			f.PROPERTY_TAGS &&
+			(!p.PROPERTY_TAGS || !p.PROPERTY_TAGS.includes(f.PROPERTY_TAGS as string))
+		)
 			return false;
 		return true;
 	});
@@ -65,40 +79,58 @@ function handleProductList(params: Record<string, any>): BitrixApiResponse<any[]
 	return { result: paginated };
 }
 
-function handleProductGet(params: Record<string, any>): BitrixApiResponse<any> {
-	const product = mockProducts.find((p) => p.ID === params.id);
+function handleProductGet(params: Record<string, unknown>): BitrixApiResponse<BitrixProduct> {
+	const product = mockProducts.find((p) => p.ID === (params.id as string));
 	if (!product) {
 		throw new Error(`Product not found: ${params.id}`);
 	}
 	return { result: product };
 }
 
-function handleSectionList(params: Record<string, any>): BitrixApiResponse<any[]> {
-	const { filter = {} } = params;
+function handleSectionList(params: Record<string, unknown>): {
+	result: {
+		sections: Array<{ id: string; name: string; iblockSectionId: string | null; active: string }>;
+	};
+} {
+	const { filter = {} } = params as { filter?: Record<string, unknown> };
+	const activeFilter = (filter.active ?? filter.ACTIVE) as string | undefined;
 
-	let filtered = mockCategories.filter((c) => {
-		if (filter.ACTIVE && c.ACTIVE !== filter.ACTIVE) return false;
+	const filtered = mockCategories.filter((c) => {
+		if (activeFilter && c.ACTIVE !== activeFilter) return false;
 		return true;
 	});
 
-	return { result: filtered };
+	const sections = filtered.map((c) => ({
+		id: c.ID,
+		name: c.NAME,
+		iblockSectionId: c.IBLOCK_SECTION_ID,
+		active: c.ACTIVE
+	}));
+	return { result: { sections } };
 }
 
-function handleOrderAdd(params: Record<string, any>): any {
+function handleOrderAdd(): { result: { order: Record<string, unknown> } } {
 	const orderId = String(mockOrderIdCounter.current++);
 	return generateMockOrderResponse(orderId);
 }
 
-function handleOrderGet(params: Record<string, any>): any {
-	return generateOrderStatusResponse(params.ID);
+function handleOrderGet(params: Record<string, unknown>): {
+	result: { order: Record<string, unknown> };
+} {
+	return generateOrderStatusResponse(params.ID as string);
 }
 
-function handleLeadAdd(params: Record<string, any>): any {
-	const fields = params.fields || {};
+function handleLeadAdd(params: Record<string, unknown>): {
+	result: string;
+	lead: Record<string, unknown>;
+} {
+	const fields = (params.fields as Record<string, unknown>) || {};
+	const phoneArr = fields.PHONE as Array<{ VALUE?: string }> | undefined;
+	const emailArr = fields.EMAIL as Array<{ VALUE?: string }> | undefined;
 	return generateMockLead({
-		name: fields.NAME || '',
-		phone: fields.PHONE?.[0]?.VALUE || '',
-		email: fields.EMAIL?.[0]?.VALUE,
-		comments: fields.COMMENTS
+		name: (fields.NAME as string) || '',
+		phone: phoneArr?.[0]?.VALUE || '',
+		email: emailArr?.[0]?.VALUE,
+		comments: fields.COMMENTS as string | undefined
 	});
 }
