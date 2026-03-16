@@ -142,7 +142,7 @@
 			</div>
 
 			<!-- Column 5: Contact Form (HTML: fspan_35/36 placeholder rgba(255,255,255,0.5), line-14 border, frame-149 gap 12px) -->
-			<div class="flex flex-col gap-4 w-[320px]" id="contact-form">
+			<div class="flex flex-col gap-4 w-full lg:w-[320px]" id="contact-form">
 				<h3 class="text-[16px] font-secondary font-normal text-white leading-[20.8px]">
 					Связаться с нами
 				</h3>
@@ -177,7 +177,9 @@
 								class="mt-0.5 w-4 h-4 shrink-0 accent-[#c78c55]"
 								required
 							/>
-							<span>Нажимая кнопку «Отправить» я соглашаюсь с политикой конфиденциальности сайта</span>
+							<span
+								>Нажимая кнопку «Отправить» я соглашаюсь с политикой конфиденциальности сайта</span
+							>
 						</label>
 						<button
 							type="submit"
