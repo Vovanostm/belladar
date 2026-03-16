@@ -13,7 +13,11 @@
 	};
 </script>
 
-<a href="/product/{product.id}" class="w-[335px] inline-flex flex-col gap-2.5 group">
+<a
+	href="/product/{product.id}"
+	class="w-[335px] inline-flex flex-col gap-2.5 group"
+	data-testid="product-card"
+>
 	<div class="size-[335px] bg-zinc-100 rounded overflow-hidden">
 		<img
 			src={product.image}
@@ -30,7 +34,10 @@
 		/>
 	</div>
 	<div class="flex flex-col gap-4">
-		<div class="text-slate-800 text-base font-semibold font-['Inter'] leading-4">
+		<div
+			class="text-slate-800 text-base font-semibold font-['Inter'] leading-4"
+			data-testid="product-price"
+		>
 			{formatPrice(product.price)}
 		</div>
 		<div class="text-slate-800 text-base font-normal font-['Inter'] leading-4">
