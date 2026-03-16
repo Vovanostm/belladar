@@ -17,6 +17,7 @@ function transformProduct(bitrixProduct: BitrixProduct): Product {
 		name: bitrixProduct.NAME,
 		price: parseFloat(bitrixProduct.PRICE || '0'),
 		image: bitrixProduct.DETAIL_PICTURE?.SRC || PRODUCT_IMAGE_PLACEHOLDER_SVG,
+		images: bitrixProduct.DETAIL_PICTURES?.map((p) => p.SRC),
 		categoryId: bitrixProduct.SECTION_ID,
 		active: bitrixProduct.ACTIVE === 'Y',
 		slug: slugify(bitrixProduct.NAME),
@@ -25,7 +26,9 @@ function transformProduct(bitrixProduct: BitrixProduct): Product {
 		brand: bitrixProduct.PROPERTY_BRAND,
 		color: bitrixProduct.PROPERTY_COLOR,
 		tags: bitrixProduct.PROPERTY_TAGS,
-		article: `арт.${bitrixProduct.ID}`
+		article: `арт.${bitrixProduct.ID}`,
+		specs: bitrixProduct.PROPERTY_SPECS,
+		colors: bitrixProduct.PROPERTY_COLORS
 	};
 }
 
@@ -132,4 +135,51 @@ export async function getCategories(): Promise<Category[]> {
 		},
 		CACHE_TTL.CATEGORIES
 	);
+}
+
+import { mockBlogPosts } from './mock/fixtures/blog-posts';
+import type { BlogPost } from './types';
+
+async function simulateBlogDelay(): Promise<void> {
+	const delay = 80 + Math.random() * 40;
+	await new Promise((resolve) => setTimeout(resolve, delay));
+}
+
+export async function getBlogPosts(options?: {
+	limit?: number;
+	tag?: string;
+}): Promise<BlogPost[]> {
+	const mode = process.env.BITRIX24_MODE || 'mock';
+
+	if (mode === 'mock') {
+		let posts = mockBlogPosts.filter((p) => p.active);
+
+		const tagFilter = options?.tag;
+		if (tagFilter) {
+			posts = posts.filter((p) => p.tags?.includes(tagFilter));
+		}
+
+		posts.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+		if (options?.limit) {
+			posts = posts.slice(0, options.limit);
+		}
+
+		await simulateBlogDelay();
+		return posts;
+	}
+
+	throw new Error('Bitrix24 blog API not implemented');
+}
+
+export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
+	const mode = process.env.BITRIX24_MODE || 'mock';
+
+	if (mode === 'mock') {
+		await simulateBlogDelay();
+		const post = mockBlogPosts.find((p) => p.slug === slug && p.active);
+		return post || null;
+	}
+
+	throw new Error('Bitrix24 blog API not implemented');
 }
