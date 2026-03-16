@@ -58,12 +58,9 @@
 	<div class="w-full h-px bg-mid-gray mb-8"></div>
 
 	<!-- Product cards: Figma 1:725 — 3 cols × 452px, gap 20px, card 452×683, image 452×587 -->
-	<div class="flex flex-wrap gap-5 justify-start">
+	<div class="grid grid-cols-2 lg:grid-cols-3 gap-5">
 		{#each products as product (product.id)}
-			<a
-				href="/products/{product.slug}"
-				class="group w-full sm:w-[calc(50%-10px)] lg:w-[452px] lg:shrink-0 block"
-			>
+			<a href="/products/{product.slug}" class="group w-full min-w-0 block">
 				<div class="flex flex-col gap-[15px]">
 					<!-- Image: 452×587px per Figma -->
 					<div
