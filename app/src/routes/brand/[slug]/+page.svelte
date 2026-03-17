@@ -14,51 +14,61 @@
 
 <Header />
 
-<main data-testid="brand-detail-page" class="w-[1440px] mx-auto relative min-h-screen">
-	<div class="absolute left-[20px] top-[158px] text-slate-800/50 text-base">
-		<a href="/brands" class="hover:text-slate-800">Бренды</a> / {data.brand.name}
-	</div>
+<main data-testid="brand-detail-page" class="min-h-screen">
+	<div class="w-full max-w-[1400px] mx-auto px-5 lg:px-[30px] py-10 lg:py-20">
+		<div class="text-slate-800/50 text-sm lg:text-base mb-8">
+			<a href="/brands" class="hover:text-slate-800">Бренды</a> / {data.brand.name}
+		</div>
 
-	<div class="absolute left-[20px] top-[200px]">
-		{#if data.brand.logo}
-			<img src={data.brand.logo} alt={data.brand.name} class="w-[200px] h-[120px] object-contain" />
-		{/if}
-		<h1 class="text-orange-500 text-xl font-normal font-['Zen_Antique'] leading-[24px] mt-6">
-			{data.brand.name}
-		</h1>
-		<div class="w-24 h-0.5 bg-orange-500 mt-4"></div>
+		<div class="mb-16">
+			{#if data.brand.logo}
+				<img
+					src={data.brand.logo}
+					alt={data.brand.name}
+					class="w-[150px] lg:w-[200px] h-auto object-contain mb-6"
+				/>
+			{/if}
+			<h1 class="text-orange-500 text-lg lg:text-xl font-normal font-['Zen_Antique'] leading-tight">
+				{data.brand.name}
+			</h1>
+			<div class="w-24 h-0.5 bg-orange-500 mt-4"></div>
 
-		{#if data.brand.description}
-			<p class="text-slate-800 text-base font-normal font-['Onest'] leading-6 mt-4 max-w-[600px]">
-				{data.brand.description}
-			</p>
-		{/if}
-		{#if data.brand.foundedYear || data.brand.country}
-			<div class="flex gap-6 mt-4 text-slate-800/60 text-sm">
-				{#if data.brand.foundedYear}
-					<div>
-						<span class="font-semibold">Основан:</span>
-						{data.brand.foundedYear}
-					</div>
-				{/if}
-				{#if data.brand.country}
-					<div>
-						<span class="font-semibold">Страна:</span>
-						{data.brand.country}
-					</div>
-				{/if}
+			{#if data.brand.description}
+				<p
+					class="text-slate-800 text-base lg:text-lg font-normal font-['Onest'] leading-relaxed mt-6 max-w-full lg:max-w-[600px]"
+				>
+					{data.brand.description}
+				</p>
+			{/if}
+			{#if data.brand.foundedYear || data.brand.country}
+				<div class="flex flex-wrap gap-4 lg:gap-6 mt-6 text-slate-800/60 text-sm">
+					{#if data.brand.foundedYear}
+						<div>
+							<span class="font-semibold">Основан:</span>
+							{data.brand.foundedYear}
+						</div>
+					{/if}
+					{#if data.brand.country}
+						<div>
+							<span class="font-semibold">Страна:</span>
+							{data.brand.country}
+						</div>
+					{/if}
+				</div>
+			{/if}
+		</div>
+
+		<div>
+			<h2
+				class="text-slate-800 text-xl lg:text-2xl font-normal font-['Zen_Antique'] leading-tight mb-8"
+			>
+				Товары бренда ({data.products.length})
+			</h2>
+			<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+				{#each data.products as product (product.id)}
+					<ProductCard {product} />
+				{/each}
 			</div>
-		{/if}
-	</div>
-
-	<div class="absolute left-[20px] top-[400px]">
-		<h2 class="text-slate-800 text-2xl font-normal font-['Zen_Antique'] mb-6">
-			Товары бренда ({data.products.length})
-		</h2>
-		<div class="grid grid-cols-4 gap-5 w-[1400px]">
-			{#each data.products as product (product.id)}
-				<ProductCard {product} />
-			{/each}
 		</div>
 	</div>
 </main>
