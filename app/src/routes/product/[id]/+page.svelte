@@ -10,10 +10,10 @@
 	let { data }: { data: PageData } = $props();
 
 	const defaultSpecs = {
-		'Ширина': '—',
-		'Глубина': '—',
-		'Высота': '—',
-		'Материал': '—'
+		Ширина: '—',
+		Глубина: '—',
+		Высота: '—',
+		Материал: '—'
 	};
 </script>
 
@@ -24,54 +24,57 @@
 
 <Header />
 
-<main data-testid="product-detail-page" class="w-[1440px] mx-auto relative min-h-[2700px]">
-	<div class="absolute left-[20px] top-[158px] text-slate-800/50 text-base">
-		{data.breadcrumb}
-	</div>
+<main data-testid="product-detail-page" class="min-h-screen">
+	<div class="w-full max-w-[1400px] mx-auto px-5 lg:px-[30px] py-10 lg:py-20">
+		<!-- Breadcrumb -->
+		<div class="text-slate-800/50 text-sm lg:text-base mb-8">{data.breadcrumb}</div>
 
-	<div class="absolute left-[20px] top-[200px]">
-		<ProductImage images={data.product.images || [data.product.image]} productName={data.product.name} />
-	</div>
+		<!-- Product Hero: Image + Info -->
+		<div class="flex flex-col lg:flex-row gap-8 lg:gap-12 mb-12" data-testid="product-hero">
+			<!-- Product Image Gallery -->
+			<div class="w-full lg:w-[690px] lg:shrink-0">
+				<ProductImage
+					images={data.product.images || [data.product.image]}
+					productName={data.product.name}
+				/>
+			</div>
 
-	<div class="absolute left-[730px] top-[200px]">
-		<ProductInfo product={data.product} />
-	</div>
+			<!-- Product Info + Tabs Column -->
+			<div class="w-full flex flex-col gap-8">
+				<ProductInfo product={data.product} />
 
-	<div class="absolute left-[730px] top-[425px]">
-		<ProductTabs
-			description={data.product.description}
-			specs={data.product.specs || defaultSpecs}
-			colors={data.product.colors}
-			brand={data.product.brand}
-			article={data.product.article}
-			tags={data.product.tags}
-		/>
-	</div>
-
-	{#if data.product.description}
-		<div class="absolute left-[20px] top-[1369px] w-[1400px]">
-			<p class="text-slate-800 text-base leading-6">
-				{data.product.description}
-			</p>
+				<ProductTabs
+					description={data.product.description}
+					specs={data.product.specs || defaultSpecs}
+					colors={data.product.colors}
+					brand={data.product.brand}
+					article={data.product.article}
+					tags={data.product.tags}
+				/>
+			</div>
 		</div>
-	{/if}
 
-	<div class="sticky top-0 bg-white z-10 border-b mt-[1272px]">
-		<div class="w-[1440px] mx-auto px-[20px] py-4 flex gap-12">
-			<button class="text-orange-500 underline">Описание</button>
-			<button class="text-slate-800">Характеристики</button>
-			<button class="text-slate-800">Отзывы</button>
-		</div>
-	</div>
+		<!-- Sticky Nav (Optional - can be removed if not functional) -->
+		<!-- <div class="sticky top-0 bg-white z-10 border-b py-4 mb-8">
+			<div class="flex gap-8 lg:gap-12">
+				<button class="text-orange-500 underline">Описание</button>
+				<button class="text-slate-800">Характеристики</button>
+				<button class="text-slate-800">Отзывы</button>
+			</div>
+		</div> -->
 
-	<div class="absolute left-[20px] top-[1664px]">
-		<h2 class="text-slate-800 text-5xl font-normal font-['Zen_Antique'] mb-[86px]">
-			Похожие товары
-		</h2>
-		<div class="flex gap-5">
-			{#each data.relatedProducts as product (product.id)}
-				<ProductCard {product} />
-			{/each}
+		<!-- Related Products -->
+		<div class="mt-16 lg:mt-24">
+			<h2
+				class="text-slate-800 text-[clamp(32px,6vw,48px)] font-normal font-['Zen_Antique'] leading-tight mb-8 lg:mb-12"
+			>
+				Похожие товары
+			</h2>
+			<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+				{#each data.relatedProducts as product (product.id)}
+					<ProductCard {product} />
+				{/each}
+			</div>
 		</div>
 	</div>
 </main>
