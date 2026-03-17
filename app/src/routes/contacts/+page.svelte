@@ -11,7 +11,10 @@
 
 <svelte:head>
 	<title>Контакты - Belledar</title>
-	<meta name="description" content="Свяжитесь с нами: {contactData.address.full}, {contactData.hours}" />
+	<meta
+		name="description"
+		content="Свяжитесь с нами: {contactData.address.full}, {contactData.hours}"
+	/>
 </svelte:head>
 
 <Header />
@@ -39,7 +42,9 @@
 				</h1>
 
 				<div class="flex flex-col gap-5 w-full max-w-[269px]" data-layer="Frame 1067">
-					<p class="font-secondary text-[#D3D3D3] text-[32px] font-normal leading-[32px]">
+					<p
+						class="font-secondary text-[#D3D3D3] text-base lg:text-[32px] font-normal leading-tight"
+					>
 						{contactData.company}
 					</p>
 					<p
