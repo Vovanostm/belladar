@@ -23,11 +23,7 @@
 <div class="min-h-screen bg-white">
 	<Header />
 
-	<main
-		class="relative w-[1440px] min-h-screen mx-auto overflow-hidden mt-[132px]"
-		data-testid="news-page"
-		data-layer="news-page"
-	>
+	<main class="min-h-screen" data-testid="news-page" data-layer="news-page">
 		<SectionHero
 			title="Новости"
 			subtitle="блог"
@@ -35,48 +31,29 @@
 			backgroundImage="/images/hero-background.jpg"
 		/>
 
-		<div
-			class="absolute left-[20px] top-[516px] right-[20px] grid grid-cols-3 gap-5"
-			data-layer="blog-grid"
-		>
-			{#each data.posts as post (post.id)}
-				<a href="/news/{post.slug}" class="block group">
-					<BlogCard
-						imageUrl={post.heroImage}
-						imageAlt={post.title}
-						date={formatDate(post.publishedAt)}
-						title={post.title}
-					/>
-				</a>
-			{/each}
-		</div>
-
-		{#if data.totalPages > 1}
-			<div
-				class="absolute left-[20px] right-[20px] flex justify-center"
-				style="top: {516 + Math.ceil(data.posts.length / 3) * 320 + 40}px"
-			>
-				<Pagination baseUrl="/news" currentPage={data.page} totalPages={data.totalPages} />
+		<div class="w-full max-w-[1400px] mx-auto px-5 lg:px-[30px] py-10 lg:py-20">
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-layer="blog-grid">
+				{#each data.posts as post (post.id)}
+					<a href="/news/{post.slug}" class="block group">
+						<BlogCard
+							imageUrl={post.heroImage}
+							imageAlt={post.title}
+							date={formatDate(post.publishedAt)}
+							title={post.title}
+						/>
+					</a>
+				{/each}
 			</div>
-		{/if}
 
-		<div
-			class="absolute left-0 right-0 w-full"
-			style="top: {516 +
-				Math.ceil(data.posts.length / 3) * 320 +
-				(data.totalPages > 1 ? 120 : 80)}px"
-		>
-			<Contacts />
+			{#if data.totalPages > 1}
+				<div class="flex justify-center mt-10">
+					<Pagination baseUrl="/news" currentPage={data.page} totalPages={data.totalPages} />
+				</div>
+			{/if}
 		</div>
 
-		<div
-			class="absolute left-0 right-0 w-full"
-			style="top: {516 +
-				Math.ceil(data.posts.length / 3) * 320 +
-				(data.totalPages > 1 ? 120 : 80) +
-				600}px"
-		>
-			<Footer />
-		</div>
+		<Contacts />
 	</main>
+
+	<Footer />
 </div>
