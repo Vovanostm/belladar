@@ -17,31 +17,30 @@
 
 <div class="min-h-screen bg-white">
 	<Header />
-	
-	<main class="mt-[132px]">
+
+	<main>
 		<NewsHero imageUrl={data.post.heroImage} imageAlt={data.post.title} />
 		<NewsContent title={data.post.title} date={data.post.publishedAt} content={data.post.content} />
-		<BackButton />
+
+		<div class="w-full max-w-[1400px] mx-auto px-5 lg:px-[30px]">
+			<BackButton />
+		</div>
 
 		<section
-			class="relative"
-			style="margin-left: 20px; margin-top: 176px; margin-bottom: 175px;"
+			class="w-full max-w-[1400px] mx-auto px-5 lg:px-[30px] py-20 lg:py-[175px]"
 			data-layer="popular-products"
 			data-testid="popular-products"
 		>
 			<h2
-				class="mb-[86px]"
-				style="font-size: 48px; font-family: 'Zen Antique'; font-weight: 400; color: #1c1c1c; line-height: 50px;"
+				class="text-[clamp(32px,6vw,48px)] font-display font-normal text-primary-dark leading-tight mb-12 lg:mb-[86px]"
 				data-layer="section-title"
 			>
 				Популярные товары
 			</h2>
 
-			<div class="flex gap-5" data-layer="products-grid">
-				{#each data.popularProducts as product}
-					<div class="w-[335px]">
-						<ProductCard {product} />
-					</div>
+			<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5" data-layer="products-grid">
+				{#each data.popularProducts as product (product.id)}
+					<ProductCard {product} />
 				{/each}
 			</div>
 		</section>
