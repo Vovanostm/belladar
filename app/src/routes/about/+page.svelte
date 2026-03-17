@@ -14,10 +14,10 @@
 
 <main class="min-h-screen">
 	<section
-		class="bg-white max-w-[1165px] mx-auto px-[var(--container-padding-x)] pt-[183px] pb-[98px]"
+		class="bg-white max-w-[1165px] mx-auto px-5 lg:px-[var(--container-padding-x)] pt-[183px] pb-[98px]"
 	>
 		<h1
-			class="text-slate-800 text-4xl font-normal leading-10 mb-[67px]"
+			class="text-slate-800 text-[clamp(32px,8vw,72px)] font-normal leading-tight mb-[67px]"
 			style="font-family: 'Zen Antique', serif"
 		>
 			О нас
@@ -48,12 +48,12 @@
 	</section>
 
 	<section
-		class="bg-white max-w-[1165px] mx-auto px-[var(--container-padding-x)] pt-[80px] pb-[100px]"
+		class="bg-white max-w-[1165px] mx-auto px-5 lg:px-[var(--container-padding-x)] pt-[80px] pb-[100px]"
 	>
 		<div class="flex flex-col lg:flex-row gap-[27px] w-full">
 			<div class="flex flex-col gap-10 w-full lg:w-[572px] lg:shrink-0">
 				<h2
-					class="text-slate-800 text-7xl font-normal leading-[80px]"
+					class="text-slate-800 text-[clamp(40px,10vw,80px)] font-normal leading-tight"
 					style="font-family: 'Zen Antique', serif"
 				>
 					Контакты
@@ -61,7 +61,7 @@
 
 				<div class="flex flex-col gap-5 w-full max-w-[269px]">
 					<p
-						class="text-neutral-300 text-3xl font-normal leading-8"
+						class="text-neutral-300 text-base lg:text-[32px] font-normal leading-tight"
 						style="font-family: 'Inter', system-ui, sans-serif"
 					>
 						{contactData.company}
