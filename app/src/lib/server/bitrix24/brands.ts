@@ -1,11 +1,11 @@
-import { BITRIX24_MODE } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 import type { Brand } from './types';
 import type { Product } from '$lib/types/product';
 import { mockBrands } from './mock/fixtures/brands';
 import { getProducts } from './catalog';
 
 export async function getBrands(search?: string | null): Promise<Brand[]> {
-	if (BITRIX24_MODE === 'mock') {
+	if ((env.BITRIX24_MODE ?? 'mock') === 'mock') {
 		let brands = mockBrands.filter((b) => b.active);
 		if (search && search.trim()) {
 			const q = search.trim().toLowerCase();
@@ -34,7 +34,7 @@ export async function getProductCountsByBrand(): Promise<Record<string, number>>
 }
 
 export async function getBrandBySlug(slug: string): Promise<Brand | null> {
-	if (BITRIX24_MODE === 'mock') {
+	if ((env.BITRIX24_MODE ?? 'mock') === 'mock') {
 		const brand = mockBrands.find((b) => b.slug === slug && b.active);
 		return brand || null;
 	}
@@ -46,7 +46,7 @@ export async function getProductsByBrand(
 	brandSlug: string,
 	options?: { limit?: number; activeOnly?: boolean }
 ): Promise<Product[]> {
-	if (BITRIX24_MODE === 'mock') {
+	if ((env.BITRIX24_MODE ?? 'mock') === 'mock') {
 		const brand = await getBrandBySlug(brandSlug);
 		if (!brand) return [];
 

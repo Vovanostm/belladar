@@ -1,16 +1,28 @@
+import { env } from '$env/dynamic/private';
 import { B24Hook } from '@bitrix24/b24jssdk';
 import { callMockMethod } from './mock/mock-client';
 
-const MODE = process.env.BITRIX24_MODE || 'production';
-
-const webhookUrl = process.env.BITRIX24_WEBHOOK_URL ?? '';
-if (MODE === 'production' && !webhookUrl) {
-	throw new Error('BITRIX24_WEBHOOK_URL is required in production mode');
+function getMode(): string {
+	return env.BITRIX24_MODE ?? 'mock';
 }
 
-const sdk = MODE === 'production' ? B24Hook.fromWebhookUrl(webhookUrl) : null;
+let sdk: ReturnType<typeof B24Hook.fromWebhookUrl> | null = null;
 
-const RATE_LIMIT_MS = parseInt(process.env.BITRIX24_RATE_LIMIT_MS || '500', 10);
+function getSdk(): ReturnType<typeof B24Hook.fromWebhookUrl> {
+	if (getMode() === 'mock') {
+		throw new Error('Bitrix24 SDK is not available in mock mode');
+	}
+	const url = env.BITRIX24_WEBHOOK_URL ?? '';
+	if (!url) {
+		throw new Error('BITRIX24_WEBHOOK_URL is required in production mode');
+	}
+	if (!sdk) {
+		sdk = B24Hook.fromWebhookUrl(url);
+	}
+	return sdk;
+}
+
+const RATE_LIMIT_MS = parseInt(env.BITRIX24_RATE_LIMIT_MS ?? '500', 10);
 let lastCallTime = 0;
 
 async function sleep(ms: number): Promise<void> {
@@ -57,16 +69,19 @@ export async function callWithRetry<T>(
 }
 
 export async function callMethod(method: string, params: Record<string, unknown> = {}) {
-	if (MODE === 'mock') {
+	if (getMode() === 'mock') {
 		console.log(`[MOCK] Bitrix24 API call: ${method}`, params);
 		return callMockMethod(method, params);
 	}
 
-	return callWithRetry(sdk!.callMethod.bind(sdk), method, params);
+	const activeSdk = getSdk();
+	return callWithRetry(activeSdk.callMethod.bind(activeSdk), method, params);
 }
 
 export { sdk };
-export const isMockMode = MODE === 'mock';
+export function isMockMode(): boolean {
+	return getMode() === 'mock';
+}
 
 export { getBrands, getBrandBySlug, getProductsByBrand } from './brands';
 export { getBlogPosts, getBlogPostBySlug } from './blog';

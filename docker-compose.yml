@@ -1,0 +1,14 @@
+services:
+  web:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    ports:
+      - "8091:8091"
+    env_file:
+      - ./app/.env
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8091"
+      NODE_ENV: production
+    restart: unless-stopped
