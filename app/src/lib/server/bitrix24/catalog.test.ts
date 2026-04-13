@@ -90,8 +90,36 @@ describe('Catalog service', () => {
 
 			const products = await getProducts({ page: 1 });
 
-			expect(client.callMethod).toHaveBeenCalledWith('catalog.product.list', expect.any(Object));
+			expect(client.callMethod).toHaveBeenCalledWith(
+				'catalog.product.list',
+				expect.objectContaining({
+					filter: expect.objectContaining({
+						active: 'Y',
+						iblockId: 14
+					}),
+					order: { sort: 'desc' }
+				})
+			);
 			expect(products[0].price).toBe(299.99);
+		});
+
+		it('maps categoryId to filter iblockSectionId', async () => {
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
+			vi.mocked(client.callMethod).mockResolvedValue({
+				result: []
+			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+
+			await getProducts({ page: 1, categoryId: '10' });
+
+			expect(client.callMethod).toHaveBeenCalledWith(
+				'catalog.product.list',
+				expect.objectContaining({
+					filter: expect.objectContaining({
+						iblockSectionId: '10',
+						active: 'Y'
+					})
+				})
+			);
 		});
 
 		it('handles result.products format from real API', async () => {
@@ -115,6 +143,30 @@ describe('Catalog service', () => {
 			expect(products).toHaveLength(1);
 			expect(products[0].name).toBe('Sofa');
 			expect(products[0].price).toBe(999);
+		});
+
+		it('normalizes camelCase rows inside result.products', async () => {
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
+			vi.mocked(client.callMethod).mockResolvedValue({
+				result: {
+					products: [
+						{
+							id: 'cc-1',
+							name: 'Camel Case Chair',
+							price: 199.5,
+							sectionId: '12',
+							active: 'Y'
+						}
+					]
+				}
+			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+
+			const products = await getProducts({ page: 1 });
+
+			expect(products).toHaveLength(1);
+			expect(products[0].id).toBe('cc-1');
+			expect(products[0].name).toBe('Camel Case Chair');
+			expect(products[0].price).toBe(199.5);
 		});
 	});
 
@@ -191,6 +243,43 @@ describe('Catalog service', () => {
 			expect(categories).toHaveLength(2);
 			expect(categories[0].name).toBe('Furniture');
 			expect(categories[1].name).toBe('Decor');
+		});
+
+		it('handles result as array format from Bitrix24', async () => {
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
+			vi.mocked(client.callMethod).mockResolvedValue({
+				result: [
+					{ id: '1', name: 'Furniture', iblockSectionId: null, active: 'Y' },
+					{ id: '2', name: 'Decor', iblockSectionId: null, active: 'Y' }
+				]
+			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+
+			const categories = await getCategories();
+
+			expect(categories).toHaveLength(2);
+			expect(categories[0].name).toBe('Furniture');
+			expect(categories[1].name).toBe('Decor');
+		});
+
+		it('sends active filter in lowercase for section list', async () => {
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
+			vi.mocked(client.callMethod).mockResolvedValue({
+				result: {
+					sections: [{ id: '1', name: 'Test', iblockSectionId: null, active: 'Y' }]
+				}
+			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+
+			await getCategories();
+
+			expect(client.callMethod).toHaveBeenCalledWith(
+				'catalog.section.list',
+				expect.objectContaining({
+					filter: expect.objectContaining({
+						active: 'Y',
+						iblockId: 14
+					})
+				})
+			);
 		});
 	});
 });

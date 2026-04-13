@@ -605,6 +605,9 @@ Your `.env` should have:
 BITRIX24_WEBHOOK_URL=https://yourcompany.bitrix24.com/rest/123/abc/
 BITRIX24_WEBHOOK_SECRET=7f3a9b2c4e1d8f0a...
 
+# Trade catalog product iblock (must match productIblockId from catalog.catalog.list for your store)
+BITRIX24_CATALOG_IBLOCK_ID=23
+
 # Redis
 REDIS_URL=redis://default:password@host:6379
 
@@ -612,6 +615,8 @@ REDIS_URL=redis://default:password@host:6379
 BITRIX24_RATE_LIMIT_MS=500
 CACHE_TTL_PRODUCTS=900
 ```
+
+Set `BITRIX24_CATALOG_IBLOCK_ID` to the **`productIblockId`** value from `catalog.catalog.list` for the catalog you use for storefront products (not necessarily the same as `iblockId` on that row). Run `cd app && pnpm run bitrix:test` to print trade catalogs and a sample product list using your current env.
 
 ---
 

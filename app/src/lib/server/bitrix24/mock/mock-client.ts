@@ -1,5 +1,23 @@
 import { mockProducts } from './fixtures/products';
 import { mockCategories } from './fixtures/categories';
+
+function collectDescendantSectionIds(rootId: string): Set<string> {
+	const ids = new Set<string>([rootId]);
+	let frontier = [rootId];
+	while (frontier.length) {
+		const next: string[] = [];
+		for (const id of frontier) {
+			for (const c of mockCategories) {
+				if (c.IBLOCK_SECTION_ID === id && !ids.has(c.ID)) {
+					ids.add(c.ID);
+					next.push(c.ID);
+				}
+			}
+		}
+		frontier = next;
+	}
+	return ids;
+}
 import {
 	generateMockOrderResponse,
 	generateOrderStatusResponse,
@@ -43,30 +61,50 @@ function handleProductList(params: Record<string, unknown>): BitrixApiResponse<B
 	const {
 		filter = {},
 		start = 0,
-		limit = 50
+		limit = 50,
+		order
 	} = params as {
 		filter?: Record<string, unknown>;
 		start?: number;
 		limit?: number;
 		sort?: string;
+		order?: Record<string, string>;
 	};
 
+	const f = filter as Record<string, unknown>;
+	const sectionRaw = f.iblockSectionId ?? f.SECTION_ID;
+	const sectionFilter = sectionRaw != null && `${sectionRaw}` !== '' ? String(sectionRaw) : null;
+	const sectionIds = sectionFilter ? collectDescendantSectionIds(sectionFilter) : null;
+
 	const filtered = mockProducts.filter((p) => {
-		const activeFilter = (filter as Record<string, unknown>).ACTIVE;
+		const activeFilter = f.active ?? f.ACTIVE;
 		if (activeFilter && p.ACTIVE !== activeFilter) return false;
-		const f = filter as Record<string, unknown>;
-		if (f.SECTION_ID && p.SECTION_ID !== f.SECTION_ID) return false;
+		if (sectionIds && !sectionIds.has(p.SECTION_ID)) return false;
 		if (f.PROPERTY_BRAND && p.PROPERTY_BRAND !== f.PROPERTY_BRAND) return false;
 		if (f.PROPERTY_COLOR && p.PROPERTY_COLOR !== f.PROPERTY_COLOR) return false;
 		if (
 			f.PROPERTY_TAGS &&
 			(!p.PROPERTY_TAGS || !p.PROPERTY_TAGS.includes(f.PROPERTY_TAGS as string))
-		)
+		) {
 			return false;
+		}
 		return true;
 	});
 
-	if (params.sort === 'popularity') {
+	const ord = order ?? {};
+	const sortKey =
+		ord.sort === 'desc' || ord.sort === 'asc'
+			? 'sort'
+			: ord.purchasingPrice === 'asc' || ord.purchasingPrice === 'desc'
+				? 'purchasingPrice'
+				: null;
+	if (sortKey === 'sort' && ord.sort === 'desc') {
+		filtered.sort((a, b) => (b.SORT || 0) - (a.SORT || 0));
+	} else if (sortKey === 'purchasingPrice' && ord.purchasingPrice === 'asc') {
+		filtered.sort((a, b) => parseFloat(a.PRICE) - parseFloat(b.PRICE));
+	} else if (sortKey === 'purchasingPrice' && ord.purchasingPrice === 'desc') {
+		filtered.sort((a, b) => parseFloat(b.PRICE) - parseFloat(a.PRICE));
+	} else if (params.sort === 'popularity') {
 		filtered.sort((a, b) => (b.SORT || 0) - (a.SORT || 0));
 	} else if (params.sort === 'price_asc') {
 		filtered.sort((a, b) => parseFloat(a.PRICE) - parseFloat(b.PRICE));
@@ -104,7 +142,8 @@ function handleSectionList(params: Record<string, unknown>): {
 		id: c.ID,
 		name: c.NAME,
 		iblockSectionId: c.IBLOCK_SECTION_ID,
-		active: c.ACTIVE
+		active: c.ACTIVE,
+		code: c.CODE
 	}));
 	return { result: { sections } };
 }

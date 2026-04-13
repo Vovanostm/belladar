@@ -21,6 +21,25 @@ curl "https://acme.bitrix24.com/rest/123/abc/catalog.product.list"
 
 ## Catalog Methods
 
+### catalog.catalog.list
+
+Lists trade catalogs. Use it to confirm which **`productIblockId`** (product catalog iblock) matches `BITRIX24_CATALOG_IBLOCK_ID` in `.env`. The value in CRM “catalog URL” (`/shop/catalog/N`) may be the offers iblock, not the product iblock.
+
+**Endpoint:** `catalog.catalog.list`
+
+**Example:**
+
+```typescript
+await sdk.callMethod('catalog.catalog.list', {
+  select: ['id', 'name', 'iblockId', 'productIblockId', 'lid'],
+  start: 0
+});
+```
+
+Response includes `result.catalogs[]` with `productIblockId` per [Bitrix catalog_catalog](https://apidocs.bitrix24.com/api-reference/catalog/catalog/).
+
+---
+
 ### catalog.product.list
 
 Get list of products with filters and pagination.
@@ -32,7 +51,8 @@ Get list of products with filters and pagination.
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `select` | array | No | Fields to return (default: all) |
-| `filter` | object | No | Filter conditions |
+| `filter` | object | No | Filter conditions (`iblockId` required; use `active`, not `ACTIVE`) |
+| `order` | object | No | Sort, e.g. `{ sort: 'desc' }`, `{ purchasingPrice: 'asc' }` |
 | `start` | number | No | Pagination offset (default: 0) |
 | `limit` | number | No | Items per page (max: 50, default: 50) |
 
@@ -50,14 +70,15 @@ export async function getProducts(params: {
   const { page = 1, limit = 50, categoryId } = params;
   const start = (page - 1) * limit;
 
-  const filter: any = { ACTIVE: 'Y' };
+  const filter: Record<string, unknown> = { iblockId: 23, active: 'Y' };
   if (categoryId) {
-    filter.SECTION_ID = categoryId;
+    filter.iblockSectionId = categoryId;
   }
 
   const response = await sdk.callMethod('catalog.product.list', {
-    select: ['ID', 'NAME', 'PRICE', 'DETAIL_PICTURE', 'SECTION_ID', 'ACTIVE'],
+    select: ['id', 'name', 'iblockId', 'active', 'detailPicture', 'iblockSectionId', 'purchasingPrice', 'sort'],
     filter,
+    order: { sort: 'desc' },
     start,
     limit
   });
@@ -191,8 +212,8 @@ export async function getCategories(): Promise<Category[]> {
   if (cached) return JSON.parse(cached);
 
   const response = await sdk.callMethod('catalog.section.list', {
-    select: ['ID', 'NAME', 'IBLOCK_SECTION_ID', 'ACTIVE'],
-    filter: { ACTIVE: 'Y' }
+    select: ['id', 'name', 'iblockSectionId', 'active', 'code'],
+    filter: { iblockId: 23, active: 'Y' }
   });
 
   const categories = response.result.map((section: any) => ({
@@ -403,8 +424,8 @@ For better performance, use batch requests to fetch multiple resources:
 ```typescript
 export async function getProductsWithCategories() {
   const response = await sdk.callBatch({
-    products: ['catalog.product.list', { start: 0, limit: 50 }],
-    categories: ['catalog.section.list', { filter: { ACTIVE: 'Y' } }]
+    products: ['catalog.product.list', { filter: { iblockId: 23, active: 'Y' }, order: { sort: 'desc' }, start: 0, limit: 50 }],
+    categories: ['catalog.section.list', { filter: { iblockId: 23, active: 'Y' } }]
   });
 
   return {
