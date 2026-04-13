@@ -97,7 +97,7 @@ describe('Catalog service', () => {
 						active: 'Y',
 						iblockId: 14
 					}),
-					order: { sort: 'desc' }
+					order: { id: 'desc' }
 				})
 			);
 			expect(products[0].price).toBe(299.99);

@@ -34,7 +34,7 @@ async function testConnection() {
 		const response = await sdk.callMethod('catalog.product.list', {
 			filter: { iblockId: catalogIblockId, active: 'Y' },
 			select: ['id', 'name', 'iblockId', 'active'],
-			order: { sort: 'desc' },
+			order: { id: 'desc' },
 			start: 0,
 			limit: 1
 		});

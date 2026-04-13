@@ -93,12 +93,18 @@ function handleProductList(params: Record<string, unknown>): BitrixApiResponse<B
 
 	const ord = order ?? {};
 	const sortKey =
-		ord.sort === 'desc' || ord.sort === 'asc'
-			? 'sort'
-			: ord.purchasingPrice === 'asc' || ord.purchasingPrice === 'desc'
-				? 'purchasingPrice'
-				: null;
-	if (sortKey === 'sort' && ord.sort === 'desc') {
+		ord.id === 'desc' || ord.id === 'asc'
+			? 'id'
+			: ord.sort === 'desc' || ord.sort === 'asc'
+				? 'sort'
+				: ord.purchasingPrice === 'asc' || ord.purchasingPrice === 'desc'
+					? 'purchasingPrice'
+					: null;
+	if (sortKey === 'id' && ord.id === 'desc') {
+		filtered.sort((a, b) => parseInt(String(b.ID), 10) - parseInt(String(a.ID), 10));
+	} else if (sortKey === 'id' && ord.id === 'asc') {
+		filtered.sort((a, b) => parseInt(String(a.ID), 10) - parseInt(String(b.ID), 10));
+	} else if (sortKey === 'sort' && ord.sort === 'desc') {
 		filtered.sort((a, b) => (b.SORT || 0) - (a.SORT || 0));
 	} else if (sortKey === 'purchasingPrice' && ord.purchasingPrice === 'asc') {
 		filtered.sort((a, b) => parseFloat(a.PRICE) - parseFloat(b.PRICE));

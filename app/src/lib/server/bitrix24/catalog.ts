@@ -6,10 +6,72 @@ import type { Product, Category, BitrixProduct, BitrixSection, BitrixApiResponse
 import { PRODUCT_IMAGE_PLACEHOLDER_SVG } from '$lib/utils/placeholders';
 import { slugify } from '$lib/utils/slug';
 
-function catalogIblockId(): number {
+const DEFAULT_CATALOG_IBLOCK = 14;
+
+function configuredCatalogIblockId(): number | null {
 	const raw = env.BITRIX24_CATALOG_IBLOCK_ID;
-	const n = raw != null && raw !== '' ? parseInt(String(raw), 10) : NaN;
-	return Number.isFinite(n) && n > 0 ? n : 14;
+	if (raw == null || raw === '') return null;
+	const n = parseInt(String(raw), 10);
+	return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+function pickIblockFromCatalogListRow(row: unknown): number | null {
+	const r = asRecord(row);
+	if (!r) return null;
+	const p = r.productIblockId ?? r.product_iblock_id;
+	const i = r.iblockId ?? r.iblock_id;
+	const pn = p !== undefined && p !== null && `${p}` !== '' ? parseInt(String(p), 10) : NaN;
+	if (Number.isFinite(pn) && pn > 0) return pn;
+	const in_ = i !== undefined && i !== null && `${i}` !== '' ? parseInt(String(i), 10) : NaN;
+	if (Number.isFinite(in_) && in_ > 0) return in_;
+	return null;
+}
+
+let discoveredCatalogIblockId: number | undefined;
+let catalogDiscoveryPromise: Promise<number> | undefined;
+
+function isBitrixMockMode(): boolean {
+	return (env.BITRIX24_MODE ?? 'mock') === 'mock';
+}
+
+async function effectiveCatalogIblockId(): Promise<number> {
+	if (isBitrixMockMode()) {
+		return configuredCatalogIblockId() ?? DEFAULT_CATALOG_IBLOCK;
+	}
+	const configured = configuredCatalogIblockId();
+	if (configured != null) return configured;
+	if (discoveredCatalogIblockId !== undefined) return discoveredCatalogIblockId;
+	if (!catalogDiscoveryPromise) {
+		catalogDiscoveryPromise = (async () => {
+			try {
+				const response = (await callMethod('catalog.catalog.list', {
+					select: ['id', 'iblockId', 'productIblockId'],
+					start: 0
+				})) as unknown as { result?: { catalogs?: unknown[] } | unknown[] };
+				const raw = response.result;
+				const rows = Array.isArray(raw)
+					? raw
+					: raw != null &&
+						  typeof raw === 'object' &&
+						  'catalogs' in raw &&
+						  Array.isArray((raw as { catalogs: unknown[] }).catalogs)
+						? (raw as { catalogs: unknown[] }).catalogs
+						: [];
+				for (const row of rows) {
+					const id = pickIblockFromCatalogListRow(row);
+					if (id != null) {
+						discoveredCatalogIblockId = id;
+						return id;
+					}
+				}
+			} catch {
+				void 0;
+			}
+			discoveredCatalogIblockId = DEFAULT_CATALOG_IBLOCK;
+			return DEFAULT_CATALOG_IBLOCK;
+		})();
+	}
+	return catalogDiscoveryPromise;
 }
 
 function asRecord(raw: unknown): Record<string, unknown> | null {
@@ -168,7 +230,7 @@ function productListOrder(sort: string): Record<string, 'asc' | 'desc'> {
 			return { purchasingPrice: 'desc' };
 		case 'popularity':
 		default:
-			return { sort: 'desc' };
+			return { id: 'desc' };
 	}
 }
 
@@ -205,9 +267,10 @@ export async function getProducts(params: {
 	return getCached(
 		cacheKey,
 		async () => {
+			const iblockId = await effectiveCatalogIblockId();
 			const start = (page - 1) * limit;
 			const filter: Record<string, string | number> = {
-				iblockId: catalogIblockId(),
+				iblockId,
 				active: 'Y'
 			};
 			if (categoryId) filter.iblockSectionId = categoryId;
@@ -278,6 +341,7 @@ export async function getCategories(): Promise<Category[]> {
 	return getCached(
 		cacheKey,
 		async () => {
+			const iblockId = await effectiveCatalogIblockId();
 			interface SectionListItem {
 				id?: string;
 				name?: string;
@@ -287,7 +351,7 @@ export async function getCategories(): Promise<Category[]> {
 			}
 			const response = (await callMethod('catalog.section.list', {
 				select: ['id', 'name', 'iblockSectionId', 'active', 'iblockId', 'code'],
-				filter: { iblockId: catalogIblockId(), active: 'Y' }
+				filter: { iblockId, active: 'Y' }
 			})) as unknown as { result?: { sections?: SectionListItem[] } | SectionListItem[] };
 
 			const raw = response.result;
