@@ -9,6 +9,7 @@ vi.mock('$lib/server/logger', () => ({
 	}
 }));
 
+import type { BitrixCallMethod } from './catalog';
 import { createEmptyBlogSlice, createIblockBlogSlice, resolveRestBlogSlice } from './blog';
 
 describe('createEmptyBlogSlice', () => {
@@ -141,13 +142,14 @@ describe('createIblockBlogSlice', () => {
 			DATE_ACTIVE_FROM: '2025-06-01'
 		};
 		const callMethod = vi.fn(
-			async (_method: string, params: { filter: Record<string, unknown> }) => {
-				if ('CODE' in params.filter && params.filter.CODE === 'privet-mir') {
+			async (_method: string, params: Record<string, unknown> | undefined) => {
+				const filter = (params?.filter ?? {}) as Record<string, unknown>;
+				if ('CODE' in filter && filter.CODE === 'privet-mir') {
 					return { result: [] };
 				}
 				return { result: [row] };
 			}
-		);
+		) as unknown as BitrixCallMethod;
 		const blog = createIblockBlogSlice(callMethod, 3);
 		const posts = await blog.getBlogPosts({ limit: 10, offset: 0 });
 		expect(posts[0]?.slug).toBe('privet-mir');
@@ -166,16 +168,17 @@ describe('createIblockBlogSlice', () => {
 			DATE_ACTIVE_FROM: '2025-06-01'
 		};
 		const callMethod = vi.fn(
-			async (_method: string, params: { filter: Record<string, unknown> }) => {
-				if ('CODE' in params.filter && params.filter.CODE === '99') {
+			async (_method: string, params: Record<string, unknown> | undefined) => {
+				const filter = (params?.filter ?? {}) as Record<string, unknown>;
+				if ('CODE' in filter && filter.CODE === '99') {
 					return { result: [] };
 				}
-				if ('ID' in params.filter && params.filter.ID === 99) {
+				if ('ID' in filter && filter.ID === 99) {
 					return { result: [row] };
 				}
 				return { result: [] };
 			}
-		);
+		) as unknown as BitrixCallMethod;
 		const blog = createIblockBlogSlice(callMethod, 8);
 		const post = await blog.getBlogPostBySlug('99');
 		expect(post?.id).toBe('99');
@@ -202,15 +205,16 @@ describe('createIblockBlogSlice', () => {
 			}
 		];
 		const callMethod = vi.fn(
-			async (_method: string, params: { filter: Record<string, unknown> }) => {
-				if ('CODE' in params.filter) {
-					const code = params.filter.CODE;
+			async (_method: string, params: Record<string, unknown> | undefined) => {
+				const filter = (params?.filter ?? {}) as Record<string, unknown>;
+				if ('CODE' in filter) {
+					const code = filter.CODE;
 					const hit = rows.find((r) => r.CODE === code);
 					return { result: hit ? [hit] : [] };
 				}
 				return { result: rows, total: 2 };
 			}
-		);
+		) as unknown as BitrixCallMethod;
 		const blog = createIblockBlogSlice(callMethod, 1);
 		const list = await blog.getBlogPosts({ limit: 10, offset: 0 });
 		for (const p of list) {
