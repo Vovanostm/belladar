@@ -1,5 +1,13 @@
-import { mockProducts } from './fixtures/products';
-import { mockCategories } from './fixtures/categories';
+import {
+	generateMockLead,
+	generateMockOrderResponse,
+	generateOrderStatusResponse,
+	mockCategories,
+	mockOrderIdCounter,
+	mockProducts
+} from './fixtures';
+import { simulateDelay } from './delays';
+import type { BitrixApiResponse, BitrixProduct } from '../types';
 
 function collectDescendantSectionIds(rootId: string): Set<string> {
 	const ids = new Set<string>([rootId]);
@@ -18,14 +26,6 @@ function collectDescendantSectionIds(rootId: string): Set<string> {
 	}
 	return ids;
 }
-import {
-	generateMockOrderResponse,
-	generateOrderStatusResponse,
-	mockOrderIdCounter
-} from './fixtures/orders';
-import { generateMockLead } from './fixtures/leads';
-import { simulateDelay } from './delays';
-import type { BitrixApiResponse, BitrixProduct } from '../types';
 
 export async function callMockMethod(
 	method: string,
