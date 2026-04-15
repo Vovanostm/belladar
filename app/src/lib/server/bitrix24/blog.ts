@@ -4,6 +4,7 @@ import type { BlogPostsQuery } from './bitrix-contracts';
 import type { BitrixCallMethod } from './catalog';
 import { slugify } from '$lib/utils/slug';
 import { PRODUCT_IMAGE_PLACEHOLDER_SVG } from '$lib/utils/placeholders';
+import { logger } from '$lib/server/logger';
 
 export type RestBlogEnvPick = {
 	BITRIX24_BLOG_SOURCE?: string;
@@ -188,12 +189,19 @@ function excerptFromRow(r: Record<string, unknown>, content: string): string {
 	return content.slice(0, 200);
 }
 
-function mapRowToBlogPost(row: Record<string, unknown>): BlogPost | null {
+function slugFromRowFields(row: Record<string, unknown>): string | null {
 	const id = pickStr(row, 'ID', 'id');
 	const name = pickStr(row, 'NAME', 'name');
 	const code = pickStr(row, 'CODE', 'code');
-	const slug = code || slugify(name) || id;
 	if (!id || !name) return null;
+	return code || slugify(name) || id;
+}
+
+function mapRowToBlogPost(row: Record<string, unknown>): BlogPost | null {
+	const id = pickStr(row, 'ID', 'id');
+	const name = pickStr(row, 'NAME', 'name');
+	const slug = slugFromRowFields(row);
+	if (!slug) return null;
 	const active = normalizeActive(row.ACTIVE ?? row.active);
 	const content = pickStr(row, 'DETAIL_TEXT', 'detailText', 'PREVIEW_TEXT', 'previewText');
 	const excerpt = excerptFromRow(row, content);
@@ -211,6 +219,42 @@ function mapRowToBlogPost(row: Record<string, unknown>): BlogPost | null {
 
 export function createIblockBlogSlice(callMethod: BitrixCallMethod, iblockId: number) {
 	const baseFilter: Record<string, unknown> = { IBLOCK_ID: iblockId, ACTIVE: 'Y' };
+
+	async function fetchFirstRowForFilter(
+		filter: Record<string, unknown>
+	): Promise<Record<string, unknown> | null> {
+		const response = (await callMethod('iblock.element.list', {
+			filter,
+			select: [...IBLOCK_SELECT],
+			limit: 1
+		})) as { result?: unknown; total?: number };
+
+		const parsed = parseListRowsAndTotal(response.result);
+		const first = mergeResponseTotal(response, parsed).rows[0];
+		return first ?? null;
+	}
+
+	async function scanRowsForComputedSlug(slug: string): Promise<Record<string, unknown> | null> {
+		let start = 0;
+		while (start < IBLOCK_COUNT_MAX_START) {
+			const response = (await callMethod('iblock.element.list', {
+				filter: baseFilter,
+				select: [...IBLOCK_SELECT],
+				order: { DATE_ACTIVE_FROM: 'DESC', ID: 'DESC' },
+				start,
+				limit: IBLOCK_COUNT_PAGE
+			})) as { result?: unknown; total?: number };
+
+			const parsed = parseListRowsAndTotal(response.result);
+			const { rows } = mergeResponseTotal(response, parsed);
+			for (const row of rows) {
+				if (slugFromRowFields(row) === slug) return row;
+			}
+			if (rows.length < IBLOCK_COUNT_PAGE) break;
+			start += IBLOCK_COUNT_PAGE;
+		}
+		return null;
+	}
 
 	return {
 		async getBlogPosts(options?: BlogPostsQuery): Promise<BlogPost[]> {
@@ -269,27 +313,21 @@ export function createIblockBlogSlice(callMethod: BitrixCallMethod, iblockId: nu
 			options?: { simulateDelay?: boolean }
 		): Promise<BlogPost | null> {
 			void options;
-			const response = (await callMethod('iblock.element.list', {
-				filter: { ...baseFilter, CODE: slug },
-				select: [...IBLOCK_SELECT],
-				limit: 1
-			})) as { result?: unknown };
-
-			const parsed = parseListRowsAndTotal(response.result);
-			const first = mergeResponseTotal(response, parsed).rows[0];
-			if (first) {
-				const post = mapRowToBlogPost(first);
-				return post?.active ? post : null;
+			let row = (await fetchFirstRowForFilter({ ...baseFilter, CODE: slug })) ?? null;
+			if (!row && /^\d+$/.test(slug)) {
+				const idNum = parseInt(slug, 10);
+				if (Number.isFinite(idNum) && idNum > 0) {
+					row = (await fetchFirstRowForFilter({ ...baseFilter, ID: idNum })) ?? null;
+				}
 			}
-			return null;
+			if (!row) {
+				row = (await scanRowsForComputedSlug(slug)) ?? null;
+			}
+			if (!row) return null;
+			const post = mapRowToBlogPost(row);
+			return post?.active ? post : null;
 		}
 	};
-}
-
-function normalizeBlogSource(raw: string | undefined): 'empty' | 'bitrix' {
-	const s = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
-	if (s === 'bitrix') return 'bitrix';
-	return 'empty';
 }
 
 function parsePositiveIblockId(raw: string | undefined): number | null {
@@ -298,11 +336,40 @@ function parsePositiveIblockId(raw: string | undefined): number | null {
 	return Number.isFinite(n) && n > 0 ? n : null;
 }
 
-export function resolveRestBlogSlice(callMethod: BitrixCallMethod, env: RestBlogEnvPick) {
-	const source = normalizeBlogSource(env.BITRIX24_BLOG_SOURCE);
+type RestBlogResolution = { mode: 'bitrix'; iblockId: number } | { mode: 'empty'; reason: string };
+
+function resolveRestBlogEnv(env: RestBlogEnvPick): RestBlogResolution {
 	const iblockId = parsePositiveIblockId(env.BITRIX24_NEWS_IBLOCK_ID);
-	if (source === 'bitrix' && iblockId !== null) {
-		return createIblockBlogSlice(callMethod, iblockId);
+	const raw = env.BITRIX24_BLOG_SOURCE;
+	const s = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+
+	if (s === 'empty' || s === 'none' || s === 'off') {
+		return { mode: 'empty', reason: 'blog_source_explicit_off' };
+	}
+	if (s === 'bitrix') {
+		if (iblockId !== null) return { mode: 'bitrix', iblockId };
+		return { mode: 'empty', reason: 'bitrix_without_news_iblock' };
+	}
+	if (s !== '') {
+		logger.warn({ msg: 'bitrix_blog_source_unrecognized', source: raw });
+		return { mode: 'empty', reason: 'blog_source_invalid' };
+	}
+	if (iblockId !== null) return { mode: 'bitrix', iblockId };
+	return { mode: 'empty', reason: 'news_iblock_unset' };
+}
+
+export function resolveRestBlogSlice(callMethod: BitrixCallMethod, env: RestBlogEnvPick) {
+	const resolved = resolveRestBlogEnv(env);
+	if (resolved.mode === 'bitrix') {
+		return createIblockBlogSlice(callMethod, resolved.iblockId);
+	}
+	if (
+		resolved.reason === 'bitrix_without_news_iblock' ||
+		resolved.reason === 'blog_source_invalid'
+	) {
+		logger.warn({ msg: 'bitrix_blog_misconfigured', reason: resolved.reason });
+	} else if (resolved.reason !== 'blog_source_explicit_off') {
+		logger.debug({ msg: 'bitrix_blog_rest_empty_slice', reason: resolved.reason });
 	}
 	return createEmptyBlogSlice();
 }
