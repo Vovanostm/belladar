@@ -1,17 +1,18 @@
 import type { PageServerLoad } from './$types';
 import type { Brand } from '$lib/server/bitrix24/types';
-import { getBrands } from '$lib/server/bitrix24/brands';
-import { getBlogPosts } from '$lib/server/bitrix24/blog';
 
-export const load: PageServerLoad = async ({ url }) => {
+export const load: PageServerLoad = async ({ url, locals }) => {
 	const searchQuery = url.searchParams.get('q');
 	const letterFilter = url.searchParams.get('letter');
 
-	let brands = await getBrands(searchQuery);
+	let brands = await locals.bitrix.brands.getBrands(searchQuery);
+	brands = brands.filter((b) => b.name.trim().length > 0);
 
 	if (letterFilter) {
 		brands = brands.filter((b) => {
-			const firstLetter = b.name[0].toUpperCase();
+			const first = b.name.trim()[0];
+			if (!first) return false;
+			const firstLetter = first.toUpperCase();
 			if (letterFilter === '#') {
 				return /[0-9]/.test(firstLetter);
 			}
@@ -24,7 +25,8 @@ export const load: PageServerLoad = async ({ url }) => {
 
 	const grouped = brands.reduce(
 		(acc, brand) => {
-			const letter = brand.name[0].toUpperCase();
+			const first = brand.name.trim()[0];
+			const letter = first ? first.toUpperCase() : '#';
 			if (!acc[letter]) acc[letter] = [];
 			acc[letter].push(brand);
 			return acc;
@@ -32,7 +34,7 @@ export const load: PageServerLoad = async ({ url }) => {
 		{} as Record<string, Brand[]>
 	);
 
-	const blogPosts = await getBlogPosts({ limit: 3 });
+	const blogPosts = await locals.bitrix.blog.getBlogPosts({ limit: 3 });
 
 	return {
 		groupedBrands: grouped,
