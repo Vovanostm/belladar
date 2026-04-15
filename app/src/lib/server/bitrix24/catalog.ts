@@ -1,12 +1,25 @@
 import { env } from '$env/dynamic/private';
-import { callMethod } from './client';
 import { getCached } from '../cache/redis';
 import { CACHE_KEYS, CACHE_TTL } from '../cache/keys';
 import type { Product, Category, BitrixProduct, BitrixSection, BitrixApiResponse } from './types';
 import { PRODUCT_IMAGE_PLACEHOLDER_SVG } from '$lib/utils/placeholders';
 import { slugify } from '$lib/utils/slug';
+import type { GetProductsParams } from './bitrix-contracts';
+import {
+	buildPictureDelivery,
+	catalogMediaProxyPath,
+	resolvePictureSrc,
+	type PictureDelivery
+} from './bitrix-public-url';
+
+export type { PictureDelivery } from './bitrix-public-url';
 
 const DEFAULT_CATALOG_IBLOCK = 14;
+
+export type BitrixCallMethod = (
+	method: string,
+	params?: Record<string, unknown>
+) => Promise<unknown>;
 
 function configuredCatalogIblockId(): number | null {
 	const raw = env.BITRIX24_CATALOG_IBLOCK_ID;
@@ -27,51 +40,52 @@ function pickIblockFromCatalogListRow(row: unknown): number | null {
 	return null;
 }
 
-let discoveredCatalogIblockId: number | undefined;
-let catalogDiscoveryPromise: Promise<number> | undefined;
-
-function isBitrixMockMode(): boolean {
-	return (env.BITRIX24_MODE ?? 'mock') === 'mock';
+export function createMockEffectiveCatalogIblockId(): () => Promise<number> {
+	return async () => configuredCatalogIblockId() ?? DEFAULT_CATALOG_IBLOCK;
 }
 
-async function effectiveCatalogIblockId(): Promise<number> {
-	if (isBitrixMockMode()) {
-		return configuredCatalogIblockId() ?? DEFAULT_CATALOG_IBLOCK;
-	}
-	const configured = configuredCatalogIblockId();
-	if (configured != null) return configured;
-	if (discoveredCatalogIblockId !== undefined) return discoveredCatalogIblockId;
-	if (!catalogDiscoveryPromise) {
-		catalogDiscoveryPromise = (async () => {
-			try {
-				const response = (await callMethod('catalog.catalog.list', {
-					select: ['id', 'iblockId', 'productIblockId'],
-					start: 0
-				})) as unknown as { result?: { catalogs?: unknown[] } | unknown[] };
-				const raw = response.result;
-				const rows = Array.isArray(raw)
-					? raw
-					: raw != null &&
-						  typeof raw === 'object' &&
-						  'catalogs' in raw &&
-						  Array.isArray((raw as { catalogs: unknown[] }).catalogs)
-						? (raw as { catalogs: unknown[] }).catalogs
-						: [];
-				for (const row of rows) {
-					const id = pickIblockFromCatalogListRow(row);
-					if (id != null) {
-						discoveredCatalogIblockId = id;
-						return id;
+export function createRestEffectiveCatalogIblockId(
+	callMethod: BitrixCallMethod
+): () => Promise<number> {
+	let discoveredCatalogIblockId: number | undefined;
+	let catalogDiscoveryPromise: Promise<number> | undefined;
+
+	return async () => {
+		const configured = configuredCatalogIblockId();
+		if (configured != null) return configured;
+		if (discoveredCatalogIblockId !== undefined) return discoveredCatalogIblockId;
+		if (!catalogDiscoveryPromise) {
+			catalogDiscoveryPromise = (async () => {
+				try {
+					const response = (await callMethod('catalog.catalog.list', {
+						select: ['id', 'iblockId', 'productIblockId'],
+						start: 0
+					})) as unknown as { result?: { catalogs?: unknown[] } | unknown[] };
+					const raw = response.result;
+					const rows = Array.isArray(raw)
+						? raw
+						: raw != null &&
+							  typeof raw === 'object' &&
+							  'catalogs' in raw &&
+							  Array.isArray((raw as { catalogs: unknown[] }).catalogs)
+							? (raw as { catalogs: unknown[] }).catalogs
+							: [];
+					for (const row of rows) {
+						const id = pickIblockFromCatalogListRow(row);
+						if (id != null) {
+							discoveredCatalogIblockId = id;
+							return id;
+						}
 					}
+				} catch {
+					void 0;
 				}
-			} catch {
-				void 0;
-			}
-			discoveredCatalogIblockId = DEFAULT_CATALOG_IBLOCK;
-			return DEFAULT_CATALOG_IBLOCK;
-		})();
-	}
-	return catalogDiscoveryPromise;
+				discoveredCatalogIblockId = DEFAULT_CATALOG_IBLOCK;
+				return DEFAULT_CATALOG_IBLOCK;
+			})();
+		}
+		return catalogDiscoveryPromise;
+	};
 }
 
 function asRecord(raw: unknown): Record<string, unknown> | null {
@@ -123,6 +137,52 @@ function normalizePictures(arr: unknown): BitrixProduct['DETAIL_PICTURES'] {
 		.map((item) => normalizePicture(item))
 		.filter((p): p is { ID: string; SRC: string } => p != null);
 	return out.length ? out : undefined;
+}
+
+function mapPictureToClientUrl(
+	productId: string,
+	pic: { ID: string; SRC: string } | undefined,
+	fieldName: string,
+	delivery: PictureDelivery
+): string {
+	if (!pic) return '';
+	if (delivery.useMediaProxy && pic.ID) {
+		return catalogMediaProxyPath(productId, pic.ID, fieldName);
+	}
+	return resolvePictureSrc(pic.SRC, delivery.publicOrigin);
+}
+
+function buildTransformProduct(delivery: PictureDelivery) {
+	return function transformProduct(bitrixProduct: BitrixProduct): Product {
+		const mainUrl = mapPictureToClientUrl(
+			bitrixProduct.ID,
+			bitrixProduct.DETAIL_PICTURE,
+			'detailPicture',
+			delivery
+		);
+		const image = mainUrl || PRODUCT_IMAGE_PLACEHOLDER_SVG;
+		const images = bitrixProduct.DETAIL_PICTURES?.map((p) =>
+			mapPictureToClientUrl(bitrixProduct.ID, p, 'detailPicture', delivery)
+		).filter((u) => u.length > 0);
+		return {
+			id: bitrixProduct.ID,
+			name: bitrixProduct.NAME,
+			price: parseFloat(bitrixProduct.PRICE || '0'),
+			image,
+			...(images?.length ? { images } : {}),
+			categoryId: bitrixProduct.SECTION_ID,
+			active: bitrixProduct.ACTIVE === 'Y',
+			slug: bitrixProduct.PROPERTY_SLUG || slugify(bitrixProduct.NAME),
+			description: bitrixProduct.DETAIL_TEXT,
+			quantity: bitrixProduct.QUANTITY ? parseInt(bitrixProduct.QUANTITY) : undefined,
+			brand: bitrixProduct.PROPERTY_BRAND,
+			color: bitrixProduct.PROPERTY_COLOR,
+			tags: bitrixProduct.PROPERTY_TAGS,
+			article: `арт.${bitrixProduct.ID}`,
+			specs: bitrixProduct.PROPERTY_SPECS,
+			colors: bitrixProduct.PROPERTY_COLORS
+		};
+	};
 }
 
 function normalizeBitrixProductRow(raw: unknown): BitrixProduct {
@@ -201,27 +261,6 @@ function normalizeBitrixProductRow(raw: unknown): BitrixProduct {
 	};
 }
 
-function transformProduct(bitrixProduct: BitrixProduct): Product {
-	return {
-		id: bitrixProduct.ID,
-		name: bitrixProduct.NAME,
-		price: parseFloat(bitrixProduct.PRICE || '0'),
-		image: bitrixProduct.DETAIL_PICTURE?.SRC || PRODUCT_IMAGE_PLACEHOLDER_SVG,
-		images: bitrixProduct.DETAIL_PICTURES?.map((p) => p.SRC),
-		categoryId: bitrixProduct.SECTION_ID,
-		active: bitrixProduct.ACTIVE === 'Y',
-		slug: bitrixProduct.PROPERTY_SLUG || slugify(bitrixProduct.NAME),
-		description: bitrixProduct.DETAIL_TEXT,
-		quantity: bitrixProduct.QUANTITY ? parseInt(bitrixProduct.QUANTITY) : undefined,
-		brand: bitrixProduct.PROPERTY_BRAND,
-		color: bitrixProduct.PROPERTY_COLOR,
-		tags: bitrixProduct.PROPERTY_TAGS,
-		article: `арт.${bitrixProduct.ID}`,
-		specs: bitrixProduct.PROPERTY_SPECS,
-		colors: bitrixProduct.PROPERTY_COLORS
-	};
-}
-
 function productListOrder(sort: string): Record<string, 'asc' | 'desc'> {
 	switch (sort) {
 		case 'price_asc':
@@ -244,185 +283,144 @@ function transformCategory(bitrixSection: BitrixSection): Category {
 	};
 }
 
-export async function getProducts(params: {
-	page?: number;
-	limit?: number;
-	categoryId?: string | null;
-	brand?: string | null;
-	color?: string | null;
-	tags?: string | null;
-	sort?: string;
-}): Promise<Product[]> {
-	const { page = 1, limit = 50, categoryId, brand, color, tags, sort = 'popularity' } = params;
-	const cacheKey = CACHE_KEYS.products.list(
-		page,
-		limit,
-		categoryId || undefined,
-		brand || undefined,
-		color || undefined,
-		tags || undefined,
-		sort
-	);
+export function createCatalogSlice(deps: {
+	callMethod: BitrixCallMethod;
+	effectiveCatalogIblockId: () => Promise<number>;
+	pictureDelivery?: PictureDelivery;
+}) {
+	const { callMethod, effectiveCatalogIblockId } = deps;
+	const pictureDelivery = deps.pictureDelivery ?? buildPictureDelivery(env);
+	const transformProduct = buildTransformProduct(pictureDelivery);
 
-	return getCached(
-		cacheKey,
-		async () => {
-			const iblockId = await effectiveCatalogIblockId();
-			const start = (page - 1) * limit;
-			const filter: Record<string, string | number> = {
-				iblockId,
-				active: 'Y'
-			};
-			if (categoryId) filter.iblockSectionId = categoryId;
-			if (brand) filter.PROPERTY_BRAND = brand;
-			if (color) filter.PROPERTY_COLOR = color;
-			if (tags) filter.PROPERTY_TAGS = tags;
-
-			const response = (await callMethod('catalog.product.list', {
-				select: [
-					'id',
-					'iblockId',
-					'name',
-					'active',
-					'detailPicture',
-					'iblockSectionId',
-					'sort',
-					'detailText',
-					'quantity',
-					'purchasingPrice',
-					'previewPicture',
-					'code',
-					'PROPERTY_BRAND',
-					'PROPERTY_COLOR',
-					'PROPERTY_TAGS',
-					'PROPERTY_SLUG'
-				],
-				filter,
-				start,
+	const slice = {
+		async getProducts(params: GetProductsParams): Promise<Product[]> {
+			const { page = 1, limit = 50, categoryId, brand, color, tags, sort = 'popularity' } = params;
+			const cacheKey = CACHE_KEYS.products.list(
+				page,
 				limit,
-				order: productListOrder(sort)
-			})) as unknown as BitrixApiResponse<BitrixProduct[] | { products?: BitrixProduct[] }>;
+				categoryId || undefined,
+				brand || undefined,
+				color || undefined,
+				tags || undefined,
+				sort
+			);
 
-			const products = Array.isArray(response.result)
-				? response.result
-				: ((response.result as { products?: unknown[] })?.products ?? []);
-			return products.map((row) => transformProduct(normalizeBitrixProductRow(row)));
-		},
-		CACHE_TTL.PRODUCTS_LIST
-	);
-}
+			return getCached(
+				cacheKey,
+				async () => {
+					const iblockId = await effectiveCatalogIblockId();
+					const start = (page - 1) * limit;
+					const filter: Record<string, string | number> = {
+						iblockId,
+						active: 'Y'
+					};
+					if (categoryId) filter.iblockSectionId = categoryId;
+					if (brand) filter.PROPERTY_BRAND = brand;
+					if (color) filter.PROPERTY_COLOR = color;
+					if (tags) filter.PROPERTY_TAGS = tags;
 
-export async function getProductById(id: string): Promise<Product> {
-	const cacheKey = CACHE_KEYS.products.detail(id);
+					const response = (await callMethod('catalog.product.list', {
+						select: [
+							'id',
+							'iblockId',
+							'name',
+							'active',
+							'detailPicture',
+							'iblockSectionId',
+							'sort',
+							'detailText',
+							'quantity',
+							'purchasingPrice',
+							'previewPicture',
+							'code',
+							'PROPERTY_BRAND',
+							'PROPERTY_COLOR',
+							'PROPERTY_TAGS',
+							'PROPERTY_SLUG'
+						],
+						filter,
+						start,
+						limit,
+						order: productListOrder(sort)
+					})) as unknown as BitrixApiResponse<BitrixProduct[] | { products?: BitrixProduct[] }>;
 
-	return getCached(
-		cacheKey,
-		async () => {
-			const response = (await callMethod('catalog.product.get', {
-				id
-			})) as unknown as BitrixApiResponse<unknown>;
-			const res = response.result;
-			const rec = asRecord(res);
-			const row = rec && 'product' in rec && rec.product != null ? rec.product : res;
-			return transformProduct(normalizeBitrixProductRow(row));
-		},
-		CACHE_TTL.PRODUCT_DETAIL
-	);
-}
-
-export async function getProductBySlug(slug: string): Promise<Product | null> {
-	const products = await getProducts({ page: 1, limit: 500, sort: 'popularity' });
-	return products.find((p) => p.slug === slug) ?? null;
-}
-
-export async function getCategories(): Promise<Category[]> {
-	const cacheKey = CACHE_KEYS.categories.tree();
-
-	return getCached(
-		cacheKey,
-		async () => {
-			const iblockId = await effectiveCatalogIblockId();
-			interface SectionListItem {
-				id?: string;
-				name?: string;
-				iblockSectionId?: string | number | null;
-				active?: string;
-				code?: string;
-			}
-			const response = (await callMethod('catalog.section.list', {
-				select: ['id', 'name', 'iblockSectionId', 'active', 'iblockId', 'code'],
-				filter: { iblockId, active: 'Y' }
-			})) as unknown as { result?: { sections?: SectionListItem[] } | SectionListItem[] };
-
-			const raw = response.result;
-			let sections: SectionListItem[] = [];
-
-			if (Array.isArray(raw)) {
-				sections = raw;
-			} else if (raw?.sections) {
-				sections = raw.sections;
-			} else if (raw) {
-				sections = ((raw as Record<string, unknown>).sections as SectionListItem[]) ?? [];
-			}
-
-			return sections.map((section: SectionListItem) =>
-				transformCategory({
-					ID: String(section.id ?? ''),
-					NAME: section.name ?? '',
-					IBLOCK_SECTION_ID:
-						section.iblockSectionId != null ? String(section.iblockSectionId) : null,
-					ACTIVE: (section.active ?? 'Y') as 'Y' | 'N',
-					CODE: section.code
-				})
+					const products = Array.isArray(response.result)
+						? response.result
+						: ((response.result as { products?: unknown[] })?.products ?? []);
+					return products.map((row) => transformProduct(normalizeBitrixProductRow(row)));
+				},
+				CACHE_TTL.PRODUCTS_LIST
 			);
 		},
-		CACHE_TTL.CATEGORIES
-	);
-}
 
-import { mockBlogPosts } from './mock/fixtures/blog-posts';
-import type { BlogPost } from './types';
+		async getProductById(id: string): Promise<Product> {
+			const cacheKey = CACHE_KEYS.products.detail(id);
 
-async function simulateBlogDelay(): Promise<void> {
-	const delay = 80 + Math.random() * 40;
-	await new Promise((resolve) => setTimeout(resolve, delay));
-}
+			return getCached(
+				cacheKey,
+				async () => {
+					const response = (await callMethod('catalog.product.get', {
+						id
+					})) as unknown as BitrixApiResponse<unknown>;
+					const res = response.result;
+					const rec = asRecord(res);
+					const row = rec && 'product' in rec && rec.product != null ? rec.product : res;
+					return transformProduct(normalizeBitrixProductRow(row));
+				},
+				CACHE_TTL.PRODUCT_DETAIL
+			);
+		},
 
-export async function getBlogPosts(options?: {
-	limit?: number;
-	tag?: string;
-}): Promise<BlogPost[]> {
-	const mode = env.BITRIX24_MODE ?? 'mock';
+		async getProductBySlug(slug: string): Promise<Product | null> {
+			const products = await slice.getProducts({ page: 1, limit: 500, sort: 'popularity' });
+			return products.find((p) => p.slug === slug) ?? null;
+		},
 
-	if (mode === 'mock') {
-		let posts = mockBlogPosts.filter((p) => p.active);
+		async getCategories(): Promise<Category[]> {
+			const cacheKey = CACHE_KEYS.categories.tree();
 
-		const tagFilter = options?.tag;
-		if (tagFilter) {
-			posts = posts.filter((p) => p.tags?.includes(tagFilter));
+			return getCached(
+				cacheKey,
+				async () => {
+					const iblockId = await effectiveCatalogIblockId();
+					interface SectionListItem {
+						id?: string;
+						name?: string;
+						iblockSectionId?: string | number | null;
+						active?: string;
+						code?: string;
+					}
+					const response = (await callMethod('catalog.section.list', {
+						select: ['id', 'name', 'iblockSectionId', 'active', 'iblockId', 'code'],
+						filter: { iblockId, active: 'Y' }
+					})) as unknown as { result?: { sections?: SectionListItem[] } | SectionListItem[] };
+
+					const raw = response.result;
+					let sections: SectionListItem[] = [];
+
+					if (Array.isArray(raw)) {
+						sections = raw;
+					} else if (raw?.sections) {
+						sections = raw.sections;
+					} else if (raw) {
+						sections = ((raw as Record<string, unknown>).sections as SectionListItem[]) ?? [];
+					}
+
+					return sections.map((section: SectionListItem) =>
+						transformCategory({
+							ID: String(section.id ?? ''),
+							NAME: section.name ?? '',
+							IBLOCK_SECTION_ID:
+								section.iblockSectionId != null ? String(section.iblockSectionId) : null,
+							ACTIVE: (section.active ?? 'Y') as 'Y' | 'N',
+							CODE: section.code
+						})
+					);
+				},
+				CACHE_TTL.CATEGORIES
+			);
 		}
+	};
 
-		posts.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
-
-		if (options?.limit) {
-			posts = posts.slice(0, options.limit);
-		}
-
-		await simulateBlogDelay();
-		return posts;
-	}
-
-	throw new Error('Bitrix24 blog API not implemented');
-}
-
-export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
-	const mode = env.BITRIX24_MODE ?? 'mock';
-
-	if (mode === 'mock') {
-		await simulateBlogDelay();
-		const post = mockBlogPosts.find((p) => p.slug === slug && p.active);
-		return post || null;
-	}
-
-	throw new Error('Bitrix24 blog API not implemented');
+	return slice;
 }

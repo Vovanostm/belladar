@@ -19,6 +19,14 @@ curl "https://acme.bitrix24.com/rest/123/abc/catalog.product.list"
 
 ---
 
+## Product images (storefront)
+
+1. **Default**: `catalog.product.list` / `catalog.product.get` return `detailPicture` with `SRC`. When `SRC` is already an absolute `https://` URL, the storefront uses it in `img` tags as-is.
+2. **Relative `SRC`**: Set `BITRIX24_PUBLIC_ORIGIN` to your portal origin, or rely on the origin parsed from `BITRIX24_WEBHOOK_URL`, so paths like `/upload/...` become absolute URLs server-side.
+3. **BFF proxy (optional)**: Set `BITRIX24_MEDIA_PROXY` to `1`, `true`, or `yes`. Product `image` / `images` URLs become `/api/bitrix/media?productId=…&fileId=…&fieldName=detailPicture`. The SvelteKit handler calls `catalog.product.download` with the incoming webhook (not the dev server host). Do not call `http://localhost:.../rest/...` for Bitrix REST.
+
+---
+
 ## Catalog Methods
 
 ### catalog.catalog.list

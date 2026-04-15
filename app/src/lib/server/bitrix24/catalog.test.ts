@@ -6,12 +6,18 @@ vi.hoisted(() => {
 		process.env.BITRIX24_WEBHOOK_URL || 'https://test.bitrix24.com/rest/1/xxx';
 });
 
-import { getProducts, getProductById, getCategories } from './catalog';
+import { createCatalogSlice, type BitrixCallMethod, type PictureDelivery } from './catalog';
 import * as cache from '../cache/redis';
-import * as client from './client';
 
 vi.mock('../cache/redis');
-vi.mock('./client');
+
+function makeCatalog(callMethod: BitrixCallMethod, pictureDelivery?: PictureDelivery) {
+	return createCatalogSlice({
+		callMethod,
+		effectiveCatalogIblockId: async () => 14,
+		...(pictureDelivery ? { pictureDelivery } : {})
+	});
+}
 
 describe('Catalog service', () => {
 	beforeEach(() => {
@@ -32,7 +38,8 @@ describe('Catalog service', () => {
 				}
 			]);
 
-			const products = await getProducts({ page: 1 });
+			const catalog = makeCatalog(vi.fn() as unknown as BitrixCallMethod);
+			const products = await catalog.getProducts({ page: 1 });
 
 			expect(products).toHaveLength(1);
 			expect(products[0].name).toBe('Chair');
@@ -67,16 +74,16 @@ describe('Catalog service', () => {
 				return fetcher();
 			});
 
-			const products10 = await getProducts({ page: 1, limit: 10 });
-			const products50 = await getProducts({ page: 1, limit: 50 });
+			const catalog = makeCatalog(vi.fn() as unknown as BitrixCallMethod);
+			const products10 = await catalog.getProducts({ page: 1, limit: 10 });
+			const products50 = await catalog.getProducts({ page: 1, limit: 50 });
 
 			expect(products10[0].name).toBe('A');
 			expect(products50[0].name).toBe('B');
 		});
 
 		it('fetches from Bitrix24 on cache miss (result as array)', async () => {
-			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
-			vi.mocked(client.callMethod).mockResolvedValue({
+			const callMethod = vi.fn().mockResolvedValue({
 				result: [
 					{
 						ID: '1',
@@ -86,11 +93,13 @@ describe('Catalog service', () => {
 						ACTIVE: 'Y'
 					}
 				]
-			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+			}) as unknown as BitrixCallMethod;
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
-			const products = await getProducts({ page: 1 });
+			const catalog = makeCatalog(callMethod);
+			const products = await catalog.getProducts({ page: 1 });
 
-			expect(client.callMethod).toHaveBeenCalledWith(
+			expect(callMethod).toHaveBeenCalledWith(
 				'catalog.product.list',
 				expect.objectContaining({
 					filter: expect.objectContaining({
@@ -104,14 +113,15 @@ describe('Catalog service', () => {
 		});
 
 		it('maps categoryId to filter iblockSectionId', async () => {
-			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
-			vi.mocked(client.callMethod).mockResolvedValue({
+			const callMethod = vi.fn().mockResolvedValue({
 				result: []
-			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+			}) as unknown as BitrixCallMethod;
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
-			await getProducts({ page: 1, categoryId: '10' });
+			const catalog = makeCatalog(callMethod);
+			await catalog.getProducts({ page: 1, categoryId: '10' });
 
-			expect(client.callMethod).toHaveBeenCalledWith(
+			expect(callMethod).toHaveBeenCalledWith(
 				'catalog.product.list',
 				expect.objectContaining({
 					filter: expect.objectContaining({
@@ -123,8 +133,7 @@ describe('Catalog service', () => {
 		});
 
 		it('handles result.products format from real API', async () => {
-			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
-			vi.mocked(client.callMethod).mockResolvedValue({
+			const callMethod = vi.fn().mockResolvedValue({
 				result: {
 					products: [
 						{
@@ -136,18 +145,69 @@ describe('Catalog service', () => {
 						}
 					]
 				}
-			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+			}) as unknown as BitrixCallMethod;
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
-			const products = await getProducts({ page: 1 });
+			const catalog = makeCatalog(callMethod);
+			const products = await catalog.getProducts({ page: 1 });
 
 			expect(products).toHaveLength(1);
 			expect(products[0].name).toBe('Sofa');
 			expect(products[0].price).toBe(999);
 		});
 
+		it('resolves relative detailPicture SRC with public origin', async () => {
+			const callMethod = vi.fn().mockResolvedValue({
+				result: [
+					{
+						ID: '1',
+						NAME: 'P',
+						PRICE: '1',
+						SECTION_ID: '1',
+						ACTIVE: 'Y',
+						DETAIL_PICTURE: { ID: '99', SRC: '/upload/x.jpg' }
+					}
+				]
+			}) as unknown as BitrixCallMethod;
+			vi.mocked(cache.getCached).mockImplementation(async (_, fetcher) => fetcher());
+
+			const catalog = makeCatalog(callMethod, {
+				publicOrigin: 'https://bx.example.com',
+				useMediaProxy: false
+			});
+			const products = await catalog.getProducts({ page: 1 });
+
+			expect(products[0].image).toBe('https://bx.example.com/upload/x.jpg');
+		});
+
+		it('uses media proxy path when enabled and file id present', async () => {
+			const callMethod = vi.fn().mockResolvedValue({
+				result: [
+					{
+						ID: '7',
+						NAME: 'P',
+						PRICE: '1',
+						SECTION_ID: '1',
+						ACTIVE: 'Y',
+						DETAIL_PICTURE: { ID: '134', SRC: 'https://ignored.example/upload/x.jpg' }
+					}
+				]
+			}) as unknown as BitrixCallMethod;
+			vi.mocked(cache.getCached).mockImplementation(async (_, fetcher) => fetcher());
+
+			const catalog = makeCatalog(callMethod, {
+				publicOrigin: 'https://bx.example.com',
+				useMediaProxy: true
+			});
+			const products = await catalog.getProducts({ page: 1 });
+
+			expect(products[0].image).toBe(
+				'/api/bitrix/media?productId=7&fileId=134&fieldName=detailPicture'
+			);
+		});
+
 		it('normalizes camelCase rows inside result.products', async () => {
-			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
-			vi.mocked(client.callMethod).mockResolvedValue({
+			const callMethod = vi.fn().mockResolvedValue({
 				result: {
 					products: [
 						{
@@ -159,9 +219,11 @@ describe('Catalog service', () => {
 						}
 					]
 				}
-			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+			}) as unknown as BitrixCallMethod;
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
-			const products = await getProducts({ page: 1 });
+			const catalog = makeCatalog(callMethod);
+			const products = await catalog.getProducts({ page: 1 });
 
 			expect(products).toHaveLength(1);
 			expect(products[0].id).toBe('cc-1');
@@ -182,15 +244,15 @@ describe('Catalog service', () => {
 				slug: 'test-chair'
 			});
 
-			const product = await getProductById('123');
+			const catalog = makeCatalog(vi.fn() as unknown as BitrixCallMethod);
+			const product = await catalog.getProductById('123');
 
 			expect(product.name).toBe('Test Chair');
 			expect(product.price).toBe(299.99);
 		});
 
 		it('fetches from Bitrix24 on cache miss', async () => {
-			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
-			vi.mocked(client.callMethod).mockResolvedValue({
+			const callMethod = vi.fn().mockResolvedValue({
 				result: {
 					ID: '123',
 					NAME: 'Sofa',
@@ -198,11 +260,13 @@ describe('Catalog service', () => {
 					SECTION_ID: '5',
 					ACTIVE: 'Y'
 				}
-			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+			}) as unknown as BitrixCallMethod;
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
-			const product = await getProductById('123');
+			const catalog = makeCatalog(callMethod);
+			const product = await catalog.getProductById('123');
 
-			expect(client.callMethod).toHaveBeenCalledWith('catalog.product.get', { id: '123' });
+			expect(callMethod).toHaveBeenCalledWith('catalog.product.get', { id: '123' });
 			expect(product.name).toBe('Sofa');
 			expect(product.price).toBe(1499);
 		});
@@ -220,41 +284,44 @@ describe('Catalog service', () => {
 				}
 			]);
 
-			const categories = await getCategories();
+			const catalog = makeCatalog(vi.fn() as unknown as BitrixCallMethod);
+			const categories = await catalog.getCategories();
 
 			expect(categories).toHaveLength(1);
 			expect(categories[0].name).toBe('Furniture');
 		});
 
 		it('fetches from Bitrix24 on cache miss with result.sections format', async () => {
-			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
-			vi.mocked(client.callMethod).mockResolvedValue({
+			const callMethod = vi.fn().mockResolvedValue({
 				result: {
 					sections: [
 						{ id: '1', name: 'Furniture', iblockSectionId: null, active: 'Y' },
 						{ id: '2', name: 'Decor', iblockSectionId: null, active: 'Y' }
 					]
 				}
-			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+			}) as unknown as BitrixCallMethod;
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
-			const categories = await getCategories();
+			const catalog = makeCatalog(callMethod);
+			const categories = await catalog.getCategories();
 
-			expect(client.callMethod).toHaveBeenCalledWith('catalog.section.list', expect.any(Object));
+			expect(callMethod).toHaveBeenCalledWith('catalog.section.list', expect.any(Object));
 			expect(categories).toHaveLength(2);
 			expect(categories[0].name).toBe('Furniture');
 			expect(categories[1].name).toBe('Decor');
 		});
 
 		it('handles result as array format from Bitrix24', async () => {
-			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
-			vi.mocked(client.callMethod).mockResolvedValue({
+			const callMethod = vi.fn().mockResolvedValue({
 				result: [
 					{ id: '1', name: 'Furniture', iblockSectionId: null, active: 'Y' },
 					{ id: '2', name: 'Decor', iblockSectionId: null, active: 'Y' }
 				]
-			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+			}) as unknown as BitrixCallMethod;
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
-			const categories = await getCategories();
+			const catalog = makeCatalog(callMethod);
+			const categories = await catalog.getCategories();
 
 			expect(categories).toHaveLength(2);
 			expect(categories[0].name).toBe('Furniture');
@@ -262,16 +329,17 @@ describe('Catalog service', () => {
 		});
 
 		it('sends active filter in lowercase for section list', async () => {
-			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
-			vi.mocked(client.callMethod).mockResolvedValue({
+			const callMethod = vi.fn().mockResolvedValue({
 				result: {
 					sections: [{ id: '1', name: 'Test', iblockSectionId: null, active: 'Y' }]
 				}
-			} as unknown as Awaited<ReturnType<typeof client.callMethod>>);
+			}) as unknown as BitrixCallMethod;
+			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
-			await getCategories();
+			const catalog = makeCatalog(callMethod);
+			await catalog.getCategories();
 
-			expect(client.callMethod).toHaveBeenCalledWith(
+			expect(callMethod).toHaveBeenCalledWith(
 				'catalog.section.list',
 				expect.objectContaining({
 					filter: expect.objectContaining({

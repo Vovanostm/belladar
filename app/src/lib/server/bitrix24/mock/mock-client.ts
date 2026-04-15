@@ -40,6 +40,9 @@ export async function callMockMethod(
 		case 'catalog.product.get':
 			return handleProductGet(params);
 
+		case 'catalog.product.download':
+			return handleProductDownload(params);
+
 		case 'catalog.section.list':
 			return handleSectionList(params);
 
@@ -129,6 +132,22 @@ function handleProductGet(params: Record<string, unknown>): BitrixApiResponse<Bi
 		throw new Error(`Product not found: ${params.id}`);
 	}
 	return { result: product };
+}
+
+const MOCK_PNG_BASE64 =
+	'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGfKQIZXwAAAABJRU5ErkJggg==';
+
+function handleProductDownload(params: Record<string, unknown>): { result: string } {
+	const fields = params.fields as Record<string, unknown> | undefined;
+	if (!fields) {
+		throw new Error('catalog.product.download: missing fields');
+	}
+	const productId = String(fields.productId ?? fields.product_id ?? '');
+	const product = mockProducts.find((p) => p.ID === productId);
+	if (!product) {
+		throw new Error(`Product not found: ${productId}`);
+	}
+	return { result: MOCK_PNG_BASE64 };
 }
 
 function handleSectionList(params: Record<string, unknown>): {
