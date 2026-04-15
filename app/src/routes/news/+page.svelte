@@ -45,6 +45,20 @@
 				{/each}
 			</div>
 
+			{#if data.posts.length === 0}
+				<p
+					class="text-center text-[#1c1c1c]/70 text-base lg:text-lg max-w-xl mx-auto py-8"
+					data-testid="news-empty-state"
+					data-layer="news-empty"
+				>
+					{#if data.loadError}
+						Не удалось загрузить новости. Попробуйте позже.
+					{:else}
+						Пока нет публикаций.
+					{/if}
+				</p>
+			{/if}
+
 			{#if data.totalPages > 1}
 				<div class="flex justify-center mt-10">
 					<Pagination baseUrl="/news" currentPage={data.page} totalPages={data.totalPages} />
