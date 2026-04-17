@@ -36,7 +36,7 @@
 		class="w-full max-w-[var(--max-width-screen)] mx-auto px-[var(--container-padding-x)] lg:px-[30px] py-[var(--section-padding-y-fluid)]"
 	>
 		<!-- Title & Breadcrumb -->
-		<div class="mb-6 lg:mb-8 text-center lg:text-left">
+		<div class="mb-10 lg:mb-16 text-center lg:text-left">
 			<h1
 				class="text-[var(--color-primary-dark)] text-[length:var(--text-h1-fluid)] font-normal font-[family-name:var(--font-family-display)] leading-[var(--leading-tight)] mb-3 lg:mb-4"
 			>
@@ -47,6 +47,18 @@
 			>
 				{getCategoryBreadcrumb()}
 			</div>
+		</div>
+
+		<!-- Divider -->
+		<div class="border-t border-[var(--color-divider)] mb-8 lg:mb-10"></div>
+
+		<!-- Categories Label -->
+		<div class="mb-4 lg:mb-6">
+			<span
+				class="text-[length:var(--text-lg)] lg:text-[length:var(--text-xl)] font-normal font-[family-name:var(--font-family-secondary)] text-[var(--color-mid-gray)] tracking-tight lg:tracking-[-0.5px]"
+			>
+				категории
+			</span>
 		</div>
 
 		<!-- Category Carousel (horizontal scroll mobile, grid desktop) -->
