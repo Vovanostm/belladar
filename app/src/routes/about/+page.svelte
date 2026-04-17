@@ -2,7 +2,7 @@
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import ArrowDownRight from '$lib/components/icons/ArrowDownRight.svelte';
-	import Phone from '$lib/components/icons/Phone.svelte';
+	import PhoneLink from '$lib/components/molecules/PhoneLink.svelte';
 	import { contactData } from '$lib/data/contacts';
 </script>
 
@@ -14,7 +14,7 @@
 
 <main class="min-h-screen">
 	<section
-		class="bg-white max-w-[1165px] mx-auto px-5 lg:px-[var(--container-padding-x)] pt-[183px] pb-[98px]"
+		class="bg-white max-w-[var(--max-width-screen)] mx-auto px-5 lg:px-[var(--container-padding-x)] pt-[183px] pb-[98px]"
 	>
 		<h1
 			class="text-slate-800 text-[clamp(32px,8vw,72px)] font-normal leading-tight mb-[67px]"
@@ -48,7 +48,7 @@
 	</section>
 
 	<section
-		class="bg-white max-w-[1165px] mx-auto px-5 lg:px-[var(--container-padding-x)] pt-[80px] pb-[100px]"
+		class="bg-white max-w-[var(--max-width-screen)] mx-auto px-5 lg:px-[var(--container-padding-x)] pt-[80px] pb-[100px]"
 	>
 		<div class="flex flex-col lg:flex-row gap-[27px] w-full">
 			<div class="flex flex-col gap-10 w-full lg:w-[572px] lg:shrink-0">
@@ -82,14 +82,11 @@
 
 				<div class="flex flex-wrap items-center gap-5">
 					{#each contactData.phones as phone (phone.tel)}
-						<a
-							href={`tel:${phone.tel}`}
-							class="flex items-center gap-[5px] py-2.5 rounded-[50px] outline outline-1 outline-slate-800 outline-offset-[-1px] text-slate-800 text-base font-normal leading-4 hover:text-accent hover:outline-accent transition-colors"
-							style="font-family: 'Inter', system-ui, sans-serif"
-						>
-							<Phone class="w-4 h-4 shrink-0" />
-							<span>{phone.display}</span>
-						</a>
+						<PhoneLink
+							display={phone.display}
+							tel={phone.tel}
+							class="flex items-center gap-[5px] py-2.5 rounded-[50px] outline outline-1 outline-slate-800 outline-offset-[-1px] text-slate-800 text-base font-normal leading-4 hover:text-accent hover:outline-accent transition-colors [font-family:Inter,system-ui,sans-serif]"
+						/>
 					{/each}
 				</div>
 

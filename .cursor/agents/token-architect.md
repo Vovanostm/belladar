@@ -1,8 +1,7 @@
 ---
-tools: Read, Write, Edit, Glob, Grep
 name: token-architect
-model: sonnet
 description: Converts extracted Figma tokens into CSS custom properties, global styles, reset, and breakpoint utilities.
+mode: subagent
 ---
 
 # Token Architect

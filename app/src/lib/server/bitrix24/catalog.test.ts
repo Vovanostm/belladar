@@ -19,6 +19,29 @@ function makeCatalog(callMethod: BitrixCallMethod, pictureDelivery?: PictureDeli
 	});
 }
 
+function mockCatalogCalls(opts: {
+	productList?: unknown;
+	priceList?: unknown[];
+	productGet?: unknown;
+	sectionList?: unknown;
+}): BitrixCallMethod {
+	return vi.fn(async (method: string) => {
+		if (method === 'catalog.price.list') {
+			return { result: { prices: opts.priceList ?? [] } };
+		}
+		if (method === 'catalog.product.list' && opts.productList !== undefined) {
+			return { result: opts.productList };
+		}
+		if (method === 'catalog.product.get' && opts.productGet !== undefined) {
+			return { result: opts.productGet };
+		}
+		if (method === 'catalog.section.list' && opts.sectionList !== undefined) {
+			return opts.sectionList;
+		}
+		throw new Error(`Unexpected mock method: ${method}`);
+	}) as unknown as BitrixCallMethod;
+}
+
 describe('Catalog service', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
@@ -83,8 +106,8 @@ describe('Catalog service', () => {
 		});
 
 		it('fetches from Bitrix24 on cache miss (result as array)', async () => {
-			const callMethod = vi.fn().mockResolvedValue({
-				result: [
+			const callMethod = mockCatalogCalls({
+				productList: [
 					{
 						ID: '1',
 						NAME: 'Chair',
@@ -93,7 +116,7 @@ describe('Catalog service', () => {
 						ACTIVE: 'Y'
 					}
 				]
-			}) as unknown as BitrixCallMethod;
+			});
 			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
 			const catalog = makeCatalog(callMethod);
@@ -113,9 +136,7 @@ describe('Catalog service', () => {
 		});
 
 		it('maps categoryId to filter iblockSectionId', async () => {
-			const callMethod = vi.fn().mockResolvedValue({
-				result: []
-			}) as unknown as BitrixCallMethod;
+			const callMethod = mockCatalogCalls({ productList: [] });
 			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
 			const catalog = makeCatalog(callMethod);
@@ -133,8 +154,8 @@ describe('Catalog service', () => {
 		});
 
 		it('handles result.products format from real API', async () => {
-			const callMethod = vi.fn().mockResolvedValue({
-				result: {
+			const callMethod = mockCatalogCalls({
+				productList: {
 					products: [
 						{
 							ID: '2',
@@ -145,7 +166,7 @@ describe('Catalog service', () => {
 						}
 					]
 				}
-			}) as unknown as BitrixCallMethod;
+			});
 			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
 			const catalog = makeCatalog(callMethod);
@@ -157,8 +178,8 @@ describe('Catalog service', () => {
 		});
 
 		it('resolves relative detailPicture SRC with public origin', async () => {
-			const callMethod = vi.fn().mockResolvedValue({
-				result: [
+			const callMethod = mockCatalogCalls({
+				productList: [
 					{
 						ID: '1',
 						NAME: 'P',
@@ -168,7 +189,7 @@ describe('Catalog service', () => {
 						DETAIL_PICTURE: { ID: '99', SRC: '/upload/x.jpg' }
 					}
 				]
-			}) as unknown as BitrixCallMethod;
+			});
 			vi.mocked(cache.getCached).mockImplementation(async (_, fetcher) => fetcher());
 
 			const catalog = makeCatalog(callMethod, {
@@ -181,8 +202,8 @@ describe('Catalog service', () => {
 		});
 
 		it('uses media proxy path when enabled and file id present', async () => {
-			const callMethod = vi.fn().mockResolvedValue({
-				result: [
+			const callMethod = mockCatalogCalls({
+				productList: [
 					{
 						ID: '7',
 						NAME: 'P',
@@ -192,7 +213,7 @@ describe('Catalog service', () => {
 						DETAIL_PICTURE: { ID: '134', SRC: 'https://ignored.example/upload/x.jpg' }
 					}
 				]
-			}) as unknown as BitrixCallMethod;
+			});
 			vi.mocked(cache.getCached).mockImplementation(async (_, fetcher) => fetcher());
 
 			const catalog = makeCatalog(callMethod, {
@@ -207,8 +228,8 @@ describe('Catalog service', () => {
 		});
 
 		it('normalizes camelCase rows inside result.products', async () => {
-			const callMethod = vi.fn().mockResolvedValue({
-				result: {
+			const callMethod = mockCatalogCalls({
+				productList: {
 					products: [
 						{
 							id: 'cc-1',
@@ -219,7 +240,7 @@ describe('Catalog service', () => {
 						}
 					]
 				}
-			}) as unknown as BitrixCallMethod;
+			});
 			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
 			const catalog = makeCatalog(callMethod);
@@ -229,6 +250,59 @@ describe('Catalog service', () => {
 			expect(products[0].id).toBe('cc-1');
 			expect(products[0].name).toBe('Camel Case Chair');
 			expect(products[0].price).toBe(199.5);
+		});
+
+		it('merges catalog.price.list over zero purchasing fields', async () => {
+			const callMethod = mockCatalogCalls({
+				productList: [
+					{
+						id: '501',
+						name: 'P',
+						purchasingPrice: '0',
+						iblockSectionId: '1',
+						active: 'Y'
+					}
+				],
+				priceList: [{ productId: 501, price: 12345.5, currency: 'RUB', catalogGroupId: 1 }]
+			});
+			vi.mocked(cache.getCached).mockImplementation(async (_, fetcher) => fetcher());
+
+			const catalog = makeCatalog(callMethod);
+			const products = await catalog.getProducts({ page: 1 });
+
+			expect(products[0].price).toBe(12345.5);
+			expect(callMethod).toHaveBeenCalledWith(
+				'catalog.price.list',
+				expect.objectContaining({
+					filter: { '@productId': [501] }
+				})
+			);
+		});
+
+		it('uses previewPicture when detail picture is absent', async () => {
+			const callMethod = mockCatalogCalls({
+				productList: [
+					{
+						ID: '9',
+						NAME: 'Q',
+						PRICE: '1',
+						SECTION_ID: '1',
+						ACTIVE: 'Y',
+						PREVIEW_PICTURE: { ID: '77', SRC: '/upload/pv.jpg' }
+					}
+				]
+			});
+			vi.mocked(cache.getCached).mockImplementation(async (_, fetcher) => fetcher());
+
+			const catalog = makeCatalog(callMethod, {
+				publicOrigin: 'https://bx.example.com',
+				useMediaProxy: true
+			});
+			const products = await catalog.getProducts({ page: 1 });
+
+			expect(products[0].image).toBe(
+				'/api/bitrix/media?productId=9&fileId=77&fieldName=previewPicture'
+			);
 		});
 	});
 
@@ -252,15 +326,15 @@ describe('Catalog service', () => {
 		});
 
 		it('fetches from Bitrix24 on cache miss', async () => {
-			const callMethod = vi.fn().mockResolvedValue({
-				result: {
+			const callMethod = mockCatalogCalls({
+				productGet: {
 					ID: '123',
 					NAME: 'Sofa',
 					PRICE: '1499.00',
 					SECTION_ID: '5',
 					ACTIVE: 'Y'
 				}
-			}) as unknown as BitrixCallMethod;
+			});
 			vi.mocked(cache.getCached).mockImplementation(async (key, fetcher) => fetcher());
 
 			const catalog = makeCatalog(callMethod);
@@ -345,9 +419,100 @@ describe('Catalog service', () => {
 					filter: expect.objectContaining({
 						active: 'Y',
 						iblockId: 14
-					})
+					}),
+					select: expect.arrayContaining([
+						'id',
+						'name',
+						'iblockSectionId',
+						'active',
+						'iblockId',
+						'code',
+						'detailPicture',
+						'previewPicture'
+					])
 				})
 			);
+		});
+
+		it('maps section detailPicture to Category.image using resolvePictureSrc only', async () => {
+			const callMethod = mockCatalogCalls({
+				sectionList: {
+					result: {
+						sections: [
+							{
+								id: '10',
+								name: 'Sofas',
+								iblockSectionId: null,
+								active: 'Y',
+								detailPicture: { id: '55', SRC: '/upload/section.jpg' }
+							}
+						]
+					}
+				}
+			});
+			vi.mocked(cache.getCached).mockImplementation(async (_, fetcher) => fetcher());
+
+			const catalog = makeCatalog(callMethod, {
+				publicOrigin: 'https://bx.example.com',
+				useMediaProxy: true
+			});
+			const categories = await catalog.getCategories();
+
+			expect(categories[0].image).toBe('https://bx.example.com/upload/section.jpg');
+		});
+
+		it('maps section previewPicture when detail is absent', async () => {
+			const callMethod = mockCatalogCalls({
+				sectionList: {
+					result: {
+						sections: [
+							{
+								id: '11',
+								name: 'Chairs',
+								iblockSectionId: null,
+								active: 'Y',
+								previewPicture: { id: '66', src: '/upload/pv.jpg' }
+							}
+						]
+					}
+				}
+			});
+			vi.mocked(cache.getCached).mockImplementation(async (_, fetcher) => fetcher());
+
+			const catalog = makeCatalog(callMethod, {
+				publicOrigin: 'https://bx.example.com',
+				useMediaProxy: false
+			});
+			const categories = await catalog.getCategories();
+
+			expect(categories[0].image).toBe('https://bx.example.com/upload/pv.jpg');
+		});
+
+		it('omits Category.image when picture has empty src', async () => {
+			const callMethod = mockCatalogCalls({
+				sectionList: {
+					result: {
+						sections: [
+							{
+								id: '12',
+								name: 'EmptyPic',
+								iblockSectionId: null,
+								active: 'Y',
+								detailPicture: { id: '77', src: '' }
+							}
+						]
+					}
+				}
+			});
+			vi.mocked(cache.getCached).mockImplementation(async (_, fetcher) => fetcher());
+
+			const catalog = makeCatalog(callMethod, {
+				publicOrigin: 'https://bx.example.com',
+				useMediaProxy: false
+			});
+			const categories = await catalog.getCategories();
+
+			expect(categories[0].image).toBeUndefined();
 		});
 	});
 });

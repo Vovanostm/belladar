@@ -19,10 +19,10 @@
 <Story name="WithErrors">
 	<ContactForm
 		initialErrors={{
-			name: 'Обязательное поле',
-			phone: 'Обязательное поле',
-			email: 'Введите корректный e-mail',
-			message: 'Обязательное поле'
+			name: 'Укажите имя.',
+			phone: 'Укажите телефон.',
+			email: 'Укажите корректный адрес электронной почты.',
+			feedback: 'Введите сообщение.'
 		}}
 	/>
 </Story>

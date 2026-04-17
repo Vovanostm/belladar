@@ -21,7 +21,7 @@ export function createRestBitrixRepository(opts: {
 		pictureDelivery
 	});
 	const brands = createRestBrandsSlice((params) => catalog.getProducts(params));
-	const media = createMediaSlice(callRestMethod);
+	const media = createMediaSlice(callRestMethod, { preferWebhookFetch: true });
 
 	return {
 		catalog,

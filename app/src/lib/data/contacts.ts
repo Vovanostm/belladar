@@ -4,6 +4,7 @@ interface ContactData {
 	address: { full: string; city: string; street: string };
 	hours: string;
 	company: string;
+	map: { lng: number; lat: number; zoom: number };
 }
 
 export const contactData: ContactData = {
@@ -18,5 +19,6 @@ export const contactData: ContactData = {
 		street: 'Винницкая, дом 8, корпус 3'
 	},
 	hours: 'С 11:00 до 20:00',
-	company: 'BELLEDAR'
+	company: 'BELLEDAR',
+	map: { lng: 37.493057, lat: 55.701425, zoom: 17 }
 };

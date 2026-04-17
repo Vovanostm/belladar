@@ -22,12 +22,12 @@
 		<NewsHero imageUrl={data.post.heroImage} imageAlt={data.post.title} />
 		<NewsContent title={data.post.title} date={data.post.publishedAt} content={data.post.content} />
 
-		<div class="w-full max-w-[1400px] mx-auto px-5 lg:px-[30px]">
+		<div class="w-full max-w-[var(--max-width-screen)] mx-auto px-5 lg:px-[30px]">
 			<BackButton />
 		</div>
 
 		<section
-			class="w-full max-w-[1400px] mx-auto px-5 lg:px-[30px] py-20 lg:py-[175px]"
+			class="w-full max-w-[var(--max-width-screen)] mx-auto px-5 lg:px-[30px] py-20 lg:py-[175px]"
 			data-layer="popular-products"
 			data-testid="popular-products"
 		>

@@ -1,7 +1,6 @@
 ---
 name: visual-validator
 description: Runs Playwright visual regression tests comparing implementation screenshots against Figma baseline screenshots. Use this agent after components are built to verify pixel-perfect accuracy. Identifies specific mismatched regions and generates actionable fix reports.
-tools: Read, Write, StrReplace, Shell, Glob, Grep
 model: default
 ---
 

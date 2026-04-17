@@ -1,8 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { getProducts, getCategories } from '$lib/server/bitrix24/catalog';
-
-export const load: PageServerLoad = async ({ url }) => {
+export const load: PageServerLoad = async ({ url, locals }) => {
 	const categoryId = url.searchParams.get('category');
 	const brand = url.searchParams.get('brand');
 	const color = url.searchParams.get('color');
@@ -11,7 +9,7 @@ export const load: PageServerLoad = async ({ url }) => {
 
 	try {
 		const [products, categories] = await Promise.all([
-			getProducts({
+			locals.bitrix.catalog.getProducts({
 				page: 1,
 				limit: 50,
 				categoryId,
@@ -20,7 +18,7 @@ export const load: PageServerLoad = async ({ url }) => {
 				tags,
 				sort
 			}),
-			getCategories()
+			locals.bitrix.catalog.getCategories()
 		]);
 
 		// Extract filter options from currently filtered products (cascading filters)
@@ -39,7 +37,7 @@ export const load: PageServerLoad = async ({ url }) => {
 			tagsList
 		};
 	} catch (err: unknown) {
-		console.error('Catalog load error:', err);
+		locals.log.error({ err }, 'catalog_load_failed');
 		throw error(500, 'Не удалось загрузить каталог');
 	}
 };

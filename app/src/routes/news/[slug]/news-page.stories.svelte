@@ -1,5 +1,6 @@
-<script module>
+<script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import type { Product } from '$lib/types/product';
 	import Page from './+page.svelte';
 
 	const { Story } = defineMeta({
@@ -15,6 +16,9 @@
 	});
 
 	const mockData = {
+		categories: [],
+		footerCategoryLinks: [{ name: 'Каталог', href: '/catalog' }],
+		decorCatalogHref: '/catalog',
 		post: {
 			id: '1',
 			slug: 'trends-2025',
@@ -36,35 +40,43 @@
 				id: '1',
 				name: 'Диван Chester',
 				price: 125000,
-				imageUrl: '/images/products/product-1.jpg',
-				isNew: false,
-				isFavorite: false
+				image: '/images/catalog/product-1.png',
+				categoryId: '1',
+				active: true,
+				slug: 'divan-chester',
+				brand: 'Belledar'
 			},
 			{
 				id: '2',
 				name: 'Кресло Barcelona',
 				price: 85000,
-				imageUrl: '/images/products/product-2.jpg',
-				isNew: true,
-				isFavorite: false
+				image: '/images/catalog/product-2.png',
+				categoryId: '1',
+				active: true,
+				slug: 'kreslo-barcelona',
+				brand: 'Belledar'
 			},
 			{
 				id: '3',
 				name: 'Стол Oak',
 				price: 65000,
-				imageUrl: '/images/products/product-3.jpg',
-				isNew: false,
-				isFavorite: true
+				image: '/images/catalog/product-3.png',
+				categoryId: '1',
+				active: true,
+				slug: 'stol-oak',
+				brand: 'Belledar'
 			},
 			{
 				id: '4',
 				name: 'Лампа Modern',
 				price: 45000,
-				imageUrl: '/images/products/product-4.jpg',
-				isNew: true,
-				isFavorite: false
+				image: '/images/catalog/product-4.png',
+				categoryId: '1',
+				active: true,
+				slug: 'lampa-modern',
+				brand: 'Belledar'
 			}
-		]
+		] satisfies Product[]
 	};
 </script>
 

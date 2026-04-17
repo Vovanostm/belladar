@@ -1,7 +1,6 @@
 ---
 name: ssr-enhancer
 description: Adds production SSR optimizations including lazy-loading, font preloading, code-splitting, and SSR-safe patterns for SvelteKit. Use after components are built to prepare for production deployment.
-tools: Read, Write, StrReplace, Grep, Glob
 model: default
 ---
 

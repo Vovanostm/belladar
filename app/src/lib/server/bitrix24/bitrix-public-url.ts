@@ -10,6 +10,7 @@ function resolveIncomingWebhookBase(env: {
 }
 
 export type BitrixPublicEnv = {
+	BITRIX24_MODE?: string;
 	BITRIX24_PUBLIC_ORIGIN?: string;
 	BITRIX24_WEBHOOK_URL?: string;
 	BITRIX24_INCOMING_WEBHOOK_URL?: string;
@@ -35,7 +36,10 @@ export function resolveBitrixPublicOrigin(env: BitrixPublicEnv): string | null {
 
 export function isBitrixMediaProxyEnabled(env: BitrixPublicEnv): boolean {
 	const v = env.BITRIX24_MEDIA_PROXY?.trim().toLowerCase();
-	return v === '1' || v === 'true' || v === 'yes';
+	if (v === '0' || v === 'false' || v === 'no' || v === 'off') return false;
+	if (v === '1' || v === 'true' || v === 'yes') return true;
+	const mode = env.BITRIX24_MODE?.trim().toLowerCase() ?? '';
+	return mode === 'production';
 }
 
 export function buildPictureDelivery(env: BitrixPublicEnv): PictureDelivery {

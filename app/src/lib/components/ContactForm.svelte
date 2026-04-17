@@ -1,90 +1,132 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
+
 	interface ContactFormData {
 		name: string;
 		phone: string;
 		email: string;
-		message: string;
+		feedback: string;
+		agreed: boolean;
 	}
+
+	interface ContactActionFeedback {
+		name?: string;
+		phone?: string;
+		email?: string | null;
+		feedback?: string;
+		error?: string;
+		message?: string;
+	}
+
+	type ContactFieldError = Partial<
+		Record<'name' | 'phone' | 'email' | 'feedback' | 'agreed', string>
+	>;
 
 	interface Props {
-		initialErrors?: Partial<Record<keyof ContactFormData, string>>;
+		initialErrors?: ContactFieldError;
+		actionData?: ContactActionFeedback | null;
 	}
 
-	let { initialErrors = {} }: Props = $props();
+	let { initialErrors = {}, actionData = null }: Props = $props();
+
+	const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	const MAX_FEEDBACK_LEN = 4000;
 
 	let formData = $state<ContactFormData>({
 		name: '',
 		phone: '',
 		email: '',
-		message: ''
+		feedback: '',
+		agreed: false
 	});
-
-	let errors = $state<Partial<Record<keyof ContactFormData, string>>>({});
-	let hasInitializedFromProps = $state(false);
+	let errors = $state<ContactFieldError>({});
+	let submitMessage = $state('');
 
 	$effect(() => {
-		if (hasInitializedFromProps) return;
-		const e = initialErrors;
-		if (Object.keys(e).length > 0) {
-			errors = { ...e };
-			hasInitializedFromProps = true;
-		}
+		if (Object.keys(initialErrors).length === 0) return;
+		errors = { ...initialErrors };
 	});
 
-	const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	$effect(() => {
+		if (!actionData) return;
+		formData.name = actionData.name ?? '';
+		formData.phone = actionData.phone ?? '';
+		formData.email = actionData.email ?? '';
+		formData.feedback = actionData.feedback ?? '';
+		if (!actionData.error || !actionData.message) return;
+		if (actionData.error === 'server') {
+			submitMessage = actionData.message;
+			return;
+		}
+		errors = {
+			...errors,
+			[actionData.error]: actionData.message
+		};
+	});
 
 	function validate(): boolean {
-		const next: Partial<Record<keyof ContactFormData, string>> = {};
+		const next: ContactFieldError = {};
+		submitMessage = '';
 
 		if (!formData.name.trim()) {
-			next.name = 'Обязательное поле';
+			next.name = 'Укажите имя.';
 		}
-
 		if (!formData.phone.trim()) {
-			next.phone = 'Обязательное поле';
+			next.phone = 'Укажите телефон.';
 		}
-
-		if (!formData.email.trim()) {
-			next.email = 'Обязательное поле';
-		} else if (!EMAIL_REGEX.test(formData.email)) {
-			next.email = 'Введите корректный e-mail';
+		if (formData.email.trim() && !EMAIL_REGEX.test(formData.email.trim())) {
+			next.email = 'Укажите корректный адрес электронной почты.';
 		}
-
-		if (!formData.message.trim()) {
-			next.message = 'Обязательное поле';
+		if (!formData.feedback.trim()) {
+			next.feedback = 'Введите сообщение.';
+		}
+		if (formData.feedback.trim().length > MAX_FEEDBACK_LEN) {
+			next.feedback = `Сообщение — не более ${MAX_FEEDBACK_LEN} символов.`;
+		}
+		if (!formData.agreed) {
+			next.agreed = 'Подтвердите согласие с политикой конфиденциальности.';
 		}
 
 		errors = next;
 		return Object.keys(next).length === 0;
 	}
 
-	function handleSubmit(e: SubmitEvent) {
-		e.preventDefault();
-
+	function handleSubmit(event: SubmitEvent): void {
 		if (!validate()) {
-			return;
+			event.preventDefault();
 		}
-
-		// TODO: Backend integration
-		console.log('Form submitted:', formData);
 	}
 </script>
 
 <section
-	class="py-[var(--section-padding-y-fluid)] px-[var(--container-padding-x)] max-w-[1440px] mx-auto"
-	data-testid="contact-form"
+	id="contact-form"
+	class="mx-auto w-full min-w-0 max-w-[var(--max-width-screen)] px-[var(--container-padding-x)] py-[var(--section-padding-y-fluid)]"
+	data-testid="contact-form-section"
 >
-	<form onsubmit={handleSubmit} class="flex flex-col gap-6 w-full max-w-[572px] mx-auto sm:mx-0">
+	<form
+		id="contact-form-submit"
+		method="POST"
+		action="?/submit"
+		use:enhance
+		onsubmit={handleSubmit}
+		class="mx-auto flex min-w-0 w-full max-w-[572px] flex-col gap-6"
+		data-testid="contact-form"
+	>
 		<h2
 			class="font-display text-primary-dark text-[clamp(40px,10vw,80px)] sm:text-h1-fluid font-normal leading-none tracking-6xl mb-2"
 		>
 			Оставить заявку
 		</h2>
 
+		{#if submitMessage}
+			<p role="alert" class="text-sm text-[var(--color-error)]">{submitMessage}</p>
+		{/if}
+
 		<div class="flex flex-col gap-1">
-			<label for="contact-name" class="text-primary-dark text-sm font-medium"> Имя </label>
+			<label for="contact-name" class="text-primary-dark text-sm font-medium">Имя</label>
 			<input
 				id="contact-name"
+				name="name"
 				type="text"
 				bind:value={formData.name}
 				placeholder="Ваше имя"
@@ -96,16 +138,15 @@
 				aria-describedby={errors.name ? 'contact-name-error' : undefined}
 			/>
 			{#if errors.name}
-				<span id="contact-name-error" class="text-sm text-[var(--color-error)]">
-					{errors.name}
-				</span>
+				<span id="contact-name-error" class="text-sm text-[var(--color-error)]">{errors.name}</span>
 			{/if}
 		</div>
 
 		<div class="flex flex-col gap-1">
-			<label for="contact-phone" class="text-primary-dark text-sm font-medium"> Телефон </label>
+			<label for="contact-phone" class="text-primary-dark text-sm font-medium">Телефон</label>
 			<input
 				id="contact-phone"
+				name="phone"
 				type="tel"
 				bind:value={formData.phone}
 				placeholder="+7 (999) 123-45-67"
@@ -117,53 +158,71 @@
 				aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
 			/>
 			{#if errors.phone}
-				<span id="contact-phone-error" class="text-sm text-[var(--color-error)]">
-					{errors.phone}
-				</span>
+				<span id="contact-phone-error" class="text-sm text-[var(--color-error)]"
+					>{errors.phone}</span
+				>
 			{/if}
 		</div>
 
 		<div class="flex flex-col gap-1">
-			<label for="contact-email" class="text-primary-dark text-sm font-medium"> E-mail </label>
+			<label for="contact-email" class="text-primary-dark text-sm font-medium">Эл. почта</label>
 			<input
 				id="contact-email"
+				name="email"
 				type="email"
 				bind:value={formData.email}
-				placeholder="example@mail.ru"
+				placeholder="you@example.com"
 				class="w-full h-[59px] px-4 bg-white border rounded-lg text-primary placeholder:text-placeholder-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-colors {errors.email
 					? 'border-[var(--color-error)]'
 					: 'border-divider'}"
-				required
 				aria-invalid={!!errors.email}
 				aria-describedby={errors.email ? 'contact-email-error' : undefined}
 			/>
 			{#if errors.email}
-				<span id="contact-email-error" class="text-sm text-[var(--color-error)]">
-					{errors.email}
-				</span>
+				<span id="contact-email-error" class="text-sm text-[var(--color-error)]"
+					>{errors.email}</span
+				>
 			{/if}
 		</div>
 
 		<div class="flex flex-col gap-1">
-			<label for="contact-message" class="text-primary-dark text-sm font-medium"> Сообщение </label>
+			<label for="contact-feedback" class="text-primary-dark text-sm font-medium">Сообщение</label>
 			<textarea
-				id="contact-message"
-				bind:value={formData.message}
-				placeholder="Опишите ваш запрос..."
+				id="contact-feedback"
+				name="feedback"
+				bind:value={formData.feedback}
+				placeholder="Опишите задачу или вопрос..."
 				rows="5"
-				class="w-full min-h-[120px] px-4 py-3 bg-white border rounded-lg text-primary placeholder:text-placeholder-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-colors resize-y {errors.message
+				class="w-full min-h-[120px] px-4 py-3 bg-white border rounded-lg text-primary placeholder:text-placeholder-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-colors resize-y {errors.feedback
 					? 'border-[var(--color-error)]'
 					: 'border-divider'}"
 				required
-				aria-invalid={!!errors.message}
-				aria-describedby={errors.message ? 'contact-message-error' : undefined}
+				aria-invalid={!!errors.feedback}
+				aria-describedby={errors.feedback ? 'contact-feedback-error' : undefined}
 			></textarea>
-			{#if errors.message}
-				<span id="contact-message-error" class="text-sm text-[var(--color-error)]">
-					{errors.message}
-				</span>
+			{#if errors.feedback}
+				<span id="contact-feedback-error" class="text-sm text-[var(--color-error)]"
+					>{errors.feedback}</span
+				>
 			{/if}
 		</div>
+
+		<label class="flex w-full min-w-0 cursor-pointer items-start gap-2 text-sm text-primary-dark">
+			<input
+				type="checkbox"
+				name="agreed"
+				bind:checked={formData.agreed}
+				class="mt-0.5 h-4 w-4 shrink-0 accent-[#c78c55]"
+				aria-invalid={!!errors.agreed}
+				aria-describedby={errors.agreed ? 'contact-agreed-error' : undefined}
+			/>
+			<span class="min-w-0">Соглашаюсь с политикой конфиденциальности.</span>
+		</label>
+		{#if errors.agreed}
+			<span id="contact-agreed-error" class="text-sm text-[var(--color-error)]"
+				>{errors.agreed}</span
+			>
+		{/if}
 
 		<button
 			type="submit"

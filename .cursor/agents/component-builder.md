@@ -1,7 +1,6 @@
 ---
 name: component-builder
 description: Implements Svelte components from Figma design specs. Use this agent when spec files exist in figma/specs/ and you need to create or update Svelte components. Reads spec files, builds components with exact CSS values, and ensures structural accuracy.
-tools: Read, Write, StrReplace, Glob, Grep
 model: default
 ---
 

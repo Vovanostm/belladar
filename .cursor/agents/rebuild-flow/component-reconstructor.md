@@ -1,7 +1,6 @@
 ---
 name: component-reconstructor
 description: Converts HTML fragments from Figma export into production-ready Svelte 5 components with TypeScript, Tailwind v4, and SSR-safe patterns. Use when you need to rebuild components from HTML fragments.
-tools: Read, Write, StrReplace, Glob
 model: default
 ---
 

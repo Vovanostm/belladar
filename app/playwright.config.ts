@@ -1,6 +1,14 @@
 import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
 
+function devServerPort(): string {
+	if (process.env.PORT) return process.env.PORT;
+	if (process.env.PLAYWRIGHT_E2E) return '5680';
+	return '5674';
+}
+
+const devPort = devServerPort();
+
 export default defineConfig({
 	testDir: './tests',
 	fullyParallel: true,
@@ -16,7 +24,7 @@ export default defineConfig({
 	outputDir: 'test-results/artifacts',
 	reporter: [['html', { outputFolder: 'playwright-report' }], ['list']],
 	use: {
-		baseURL: 'http://localhost:5674',
+		baseURL: `http://localhost:${devPort}`,
 		trace: 'on-first-retry',
 		screenshot: 'only-on-failure'
 	},
@@ -26,12 +34,13 @@ export default defineConfig({
 			name: 'integration',
 			testDir: './tests/integration',
 			use: {
-				baseURL: `http://localhost:${process.env.PORT || 5674}`
+				baseURL: `http://localhost:${devPort}`
 			}
 		},
 		// Legacy projects for backward compatibility
 		{
 			name: 'mobile',
+			testIgnore: ['**/e2e/**'],
 			use: {
 				...devices['iPhone SE'],
 				viewport: { width: 375, height: 667 }
@@ -39,9 +48,42 @@ export default defineConfig({
 		},
 		{
 			name: 'desktop',
+			testIgnore: ['**/e2e/**'],
 			use: {
 				...devices['Desktop Chrome'],
 				viewport: { width: 1440, height: 900 }
+			}
+		},
+		{
+			name: 'e2e',
+			testDir: './tests/e2e',
+			testIgnore: ['**/click-internal-links.spec.ts'],
+			fullyParallel: false,
+			workers: 1,
+			timeout: 120_000,
+			expect: {
+				timeout: 2000
+			},
+			use: {
+				...devices['Desktop Chrome'],
+				viewport: { width: 1440, height: 900 },
+				actionTimeout: 2000,
+				navigationTimeout: 2000
+			}
+		},
+		{
+			name: 'e2e-links',
+			testDir: './tests/e2e',
+			testMatch: '**/click-internal-links.spec.ts',
+			fullyParallel: false,
+			workers: 1,
+			timeout: 900_000,
+			expect: { timeout: 15_000 },
+			use: {
+				...devices['Desktop Chrome'],
+				viewport: { width: 1440, height: 900 },
+				actionTimeout: 60_000,
+				navigationTimeout: 60_000
 			}
 		},
 		// Regression testing (dev vs dev-baseline)
@@ -120,13 +162,19 @@ export default defineConfig({
 		}
 	],
 	webServer: {
-		command: process.env.PORT ? `pnpm exec vite dev --port ${process.env.PORT}` : 'pnpm run dev',
-		url: `http://localhost:${process.env.PORT || 5674}`,
-		reuseExistingServer: !process.env.INTEGRATION_TEST,
+		command: `pnpm exec vite dev --port ${devPort}`,
+		url: `http://localhost:${devPort}`,
+		reuseExistingServer:
+			process.env.PLAYWRIGHT_REUSE_SERVER === '1' &&
+			!process.env.INTEGRATION_TEST &&
+			!process.env.PLAYWRIGHT_E2E,
 		timeout: 120000,
 		env: {
 			...process.env,
-			...(process.env.INTEGRATION_TEST ? { BITRIX24_MODE: 'mock' } : {})
+			BITRIX24_MODE: process.env.BITRIX24_MODE ?? 'mock',
+			...(process.env.INTEGRATION_TEST ? { BITRIX24_MODE: 'mock' } : {}),
+			...(process.env.PLAYWRIGHT_E2E ? { BITRIX24_MODE: 'mock', REDIS_URL: '' } : {}),
+			...(!process.env.INTEGRATION_TEST && !process.env.PLAYWRIGHT_E2E ? { REDIS_URL: '' } : {})
 		}
 	}
 });

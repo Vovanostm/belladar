@@ -1,5 +1,24 @@
 import type { BitrixProduct } from '../../types';
 
+function catalogSlotIndicesForProductId(id: string): [number, number, number] {
+	const parsed = parseInt(id, 10);
+	let base: number;
+	if (Number.isFinite(parsed)) {
+		base = Math.abs(parsed) % 9;
+	} else {
+		let h = 0;
+		for (let i = 0; i < id.length; i += 1) {
+			h = (h * 31 + id.charCodeAt(i)) >>> 0;
+		}
+		base = h % 9;
+	}
+	return [base + 1, ((base + 2) % 9) + 1, ((base + 4) % 9) + 1];
+}
+
+function catalogImageSrc(slot: number): string {
+	return `/images/catalog/product-${slot}.png`;
+}
+
 const createProduct = (
 	id: string,
 	name: string,
@@ -8,41 +27,46 @@ const createProduct = (
 	imageId: string,
 	brand: string = 'Generic',
 	color: string = 'Разноцветный',
-	tags: string[] = []
-): BitrixProduct => ({
-	ID: id,
-	NAME: name,
-	PRICE: price,
-	SECTION_ID: sectionId,
-	ACTIVE: 'Y',
-	DETAIL_PICTURE: {
-		ID: imageId,
-		SRC: `/images/products/${imageId}.jpg`
-	},
-	DETAIL_PICTURES: [
-		{ ID: `${imageId}-1`, SRC: `/images/products/${imageId}.jpg` },
-		{ ID: `${imageId}-2`, SRC: `/images/products/${imageId}-alt1.jpg` },
-		{ ID: `${imageId}-3`, SRC: `/images/products/${imageId}-alt2.jpg` }
-	],
-	DETAIL_TEXT: `Описание товара: ${name}. Высокое качество, современный дизайн. Изготовлено из премиальных материалов с соблюдением всех стандартов качества. Идеально подходит для современного интерьера.`,
-	QUANTITY: String(Math.floor(Math.random() * 50) + 1),
-	PROPERTY_BRAND: brand,
-	PROPERTY_COLOR: color,
-	PROPERTY_TAGS: tags,
-	PROPERTY_SPECS: {
-		Ширина: '800 мм',
-		Глубина: '600 мм',
-		Высота: '750 мм',
-		Материал: 'Массив дуба'
-	},
-	PROPERTY_COLORS: [
-		{ name: 'Американский орех', value: '#654321' },
-		{ name: 'Белый', value: '#ffffff' },
-		{ name: 'Нубук', value: '#c8a882' },
-		{ name: 'Латунь', value: '#d4af37' }
-	],
-	SORT: Math.floor(Math.random() * 1000)
-});
+	tags: string[] = [],
+	extra?: Partial<BitrixProduct>
+): BitrixProduct => {
+	const [s0, s1, s2] = catalogSlotIndicesForProductId(id);
+	return {
+		ID: id,
+		NAME: name,
+		PRICE: price,
+		SECTION_ID: sectionId,
+		ACTIVE: 'Y',
+		DETAIL_PICTURE: {
+			ID: imageId,
+			SRC: catalogImageSrc(s0)
+		},
+		DETAIL_PICTURES: [
+			{ ID: `${imageId}-1`, SRC: catalogImageSrc(s0) },
+			{ ID: `${imageId}-2`, SRC: catalogImageSrc(s1) },
+			{ ID: `${imageId}-3`, SRC: catalogImageSrc(s2) }
+		],
+		DETAIL_TEXT: `Описание товара: ${name}. Высокое качество, современный дизайн. Изготовлено из премиальных материалов с соблюдением всех стандартов качества. Идеально подходит для современного интерьера.`,
+		QUANTITY: String(Math.floor(Math.random() * 50) + 1),
+		PROPERTY_BRAND: brand,
+		PROPERTY_COLOR: color,
+		PROPERTY_TAGS: tags,
+		PROPERTY_SPECS: {
+			Ширина: '800 мм',
+			Глубина: '600 мм',
+			Высота: '750 мм',
+			Материал: 'Массив дуба'
+		},
+		PROPERTY_COLORS: [
+			{ name: 'Американский орех', value: '#654321' },
+			{ name: 'Белый', value: '#ffffff' },
+			{ name: 'Нубук', value: '#c8a882' },
+			{ name: 'Латунь', value: '#d4af37' }
+		],
+		SORT: Math.floor(Math.random() * 1000),
+		...extra
+	};
+};
 
 export const mockProducts: BitrixProduct[] = [
 	// Chairs (SECTION_ID: 11) - 15 items
@@ -243,5 +267,287 @@ export const mockProducts: BitrixProduct[] = [
 	createProduct('1001', 'Торшер с абажуром тканевый', '12000', '32', 'floor-lamp-01', 'H&M Home'),
 	createProduct('1002', 'Торшер-треножник деревянный', '15000', '32', 'floor-lamp-02', 'Zara Home'),
 	createProduct('1003', 'Торшер с диммером LED', '18500', '32', 'floor-lamp-03', 'Herman Miller'),
-	createProduct('1004', 'Торшер для чтения с кронштейном', '9800', '32', 'floor-lamp-04', 'IKEA')
+	createProduct('1004', 'Торшер для чтения с кронштейном', '9800', '32', 'floor-lamp-04', 'IKEA'),
+
+	createProduct(
+		'1101',
+		'Эспрессо смесь Arabica',
+		'890',
+		'40',
+		'chair-01',
+		'Lavazza',
+		'Коричневый',
+		['Новинка']
+	),
+	createProduct('1102', 'Кофе в зернах 1 кг', '2100', '40', 'chair-02', 'Illy', 'Черный', []),
+	createProduct('1103', 'Капсулы для кофемашины', '1200', '40', 'chair-03', 'Nespresso', 'Черный', [
+		'Хит'
+	]),
+
+	createProduct(
+		'1201',
+		'Крем для рук увлажняющий',
+		'650',
+		'41',
+		'pillow-01',
+		'L Occitane',
+		'Белый',
+		[]
+	),
+	createProduct('1202', 'Набор ухода для лица', '4200', '41', 'pillow-02', "Kiehl's", 'Бежевый', [
+		'Новинка'
+	]),
+	createProduct(
+		'1203',
+		'Мицеллярная вода 400 мл',
+		'890',
+		'41',
+		'pillow-03',
+		'Bioderma',
+		'Розовый',
+		[]
+	),
+
+	createProduct(
+		'1301',
+		'Парфюмированная вода 50 мл',
+		'8900',
+		'42',
+		'vase-01',
+		'Diptyque',
+		'Прозрачный',
+		[]
+	),
+	createProduct(
+		'1302',
+		'Аромат для дома диффузор',
+		'4500',
+		'42',
+		'vase-02',
+		'Jo Malone',
+		'Бежевый',
+		['Хит']
+	),
+	createProduct(
+		'1303',
+		'Набор миниатюр ароматов',
+		'3200',
+		'42',
+		'vase-03',
+		'Maison',
+		'Разноцветный',
+		[]
+	),
+
+	createProduct(
+		'1401',
+		'Сервиз столовый 12 предметов',
+		'12500',
+		'43',
+		'table-01',
+		'Villeroy',
+		'Белый',
+		[]
+	),
+	createProduct(
+		'1402',
+		'Кастрюля нержавейка 5 л',
+		'6800',
+		'43',
+		'table-02',
+		'WMF',
+		'Серебристый',
+		[]
+	),
+	createProduct('1403', 'Набор ножей кухонных', '5400', '43', 'table-03', 'Zwilling', 'Черный', [
+		'Новинка'
+	]),
+
+	createProduct(
+		'1501',
+		'Краска интерьерная матовая',
+		'3200',
+		'44',
+		'cabinet-01',
+		'Tikkurila',
+		'Белый',
+		[]
+	),
+	createProduct(
+		'1502',
+		'Обои виниловые рулон',
+		'4800',
+		'44',
+		'cabinet-02',
+		'Marburg',
+		'Бежевый',
+		[]
+	),
+	createProduct('1503', 'Ламинат 33 класс м²', '2100', '44', 'cabinet-03', 'Quick-Step', 'Дуб', [
+		'Хит'
+	]),
+
+	{
+		ID: '2001',
+		NAME: 'Кресло фабрика Vittorio Grifoni',
+		PRICE: '40000',
+		SECTION_ID: '11',
+		ACTIVE: 'Y',
+		DETAIL_PICTURE: { ID: 'nov-1', SRC: '/images/novinki/product-1.png' },
+		DETAIL_PICTURES: [{ ID: 'nov-1', SRC: '/images/novinki/product-1.png' }],
+		DETAIL_TEXT:
+			'Кресло Vittorio Grifoni — акцентная модель для гостиной и кабинета. Обивка премиум, каркас из массива.',
+		QUANTITY: '4',
+		PROPERTY_BRAND: 'Vittorio Grifoni',
+		PROPERTY_COLOR: 'Бежевый',
+		PROPERTY_TAGS: ['Новинка'],
+		PROPERTY_SLUG: 'kreslo-fabrika-vittorio-grifoni',
+		PROPERTY_SPECS: {
+			Ширина: '780 мм',
+			Глубина: '820 мм',
+			Высота: '920 мм',
+			Материал: 'Текстиль, массив'
+		},
+		PROPERTY_COLORS: [
+			{ name: 'Бежевый', value: '#c8a882' },
+			{ name: 'Графит', value: '#4a4a4a' }
+		],
+		SORT: 999
+	},
+	{
+		ID: '2002',
+		NAME: 'Подсвечник Vittorio Grifoni',
+		PRICE: '20000',
+		SECTION_ID: '23',
+		ACTIVE: 'Y',
+		DETAIL_PICTURE: { ID: 'nov-2', SRC: '/images/novinki/product-2.png' },
+		DETAIL_PICTURES: [{ ID: 'nov-2', SRC: '/images/novinki/product-2.png' }],
+		DETAIL_TEXT: 'Подсвечник из коллекции Vittorio Grifoni для декора стола и камина.',
+		QUANTITY: '12',
+		PROPERTY_BRAND: 'Vittorio Grifoni',
+		PROPERTY_COLOR: 'Латунь',
+		PROPERTY_TAGS: ['Новинка'],
+		PROPERTY_SLUG: 'podsvechnik-vittorio-grifoni',
+		PROPERTY_SPECS: {
+			Ширина: '120 мм',
+			Глубина: '120 мм',
+			Высота: '280 мм',
+			Материал: 'Латунь, стекло'
+		},
+		PROPERTY_COLORS: [{ name: 'Латунь', value: '#d4af37' }],
+		SORT: 998
+	},
+	{
+		ID: '2003',
+		NAME: 'Диффузор Vittorio Grifoni',
+		PRICE: '5000',
+		SECTION_ID: '23',
+		ACTIVE: 'Y',
+		DETAIL_PICTURE: { ID: 'nov-3', SRC: '/images/novinki/product-3.png' },
+		DETAIL_PICTURES: [{ ID: 'nov-3', SRC: '/images/novinki/product-3.png' }],
+		DETAIL_TEXT: 'Ароматический диффузор для дома, стойкий шлейф до 8 недель.',
+		QUANTITY: '20',
+		PROPERTY_BRAND: 'Vittorio Grifoni',
+		PROPERTY_COLOR: 'Янтарь',
+		PROPERTY_TAGS: ['Новинка'],
+		PROPERTY_SLUG: 'diffuzor-vittorio-grifoni',
+		PROPERTY_SPECS: {
+			Объем: '200 мл',
+			Материал: 'Стекло'
+		},
+		PROPERTY_COLORS: [{ name: 'Янтарь', value: '#b8860b' }],
+		SORT: 997
+	},
+	{
+		ID: '2004',
+		NAME: 'Кресло фабрика Vittorio Grifoni',
+		PRICE: '40000',
+		SECTION_ID: '11',
+		ACTIVE: 'Y',
+		DETAIL_PICTURE: { ID: 'dec-1', SRC: '/images/decor/decor-1.png' },
+		DETAIL_PICTURES: [{ ID: 'dec-1', SRC: '/images/decor/decor-1.png' }],
+		DETAIL_TEXT: 'Кресло из линейки декора — комфортная посадка и выразительный силуэт.',
+		QUANTITY: '6',
+		PROPERTY_BRAND: 'Vittorio Grifoni',
+		PROPERTY_COLOR: 'Серый',
+		PROPERTY_TAGS: ['Новинка'],
+		PROPERTY_SLUG: 'kreslo-vittorio-grifoni-1',
+		PROPERTY_SPECS: {
+			Ширина: '780 мм',
+			Глубина: '820 мм',
+			Высота: '920 мм',
+			Материал: 'Текстиль'
+		},
+		PROPERTY_COLORS: [{ name: 'Серый', value: '#808080' }],
+		SORT: 996
+	},
+	{
+		ID: '2005',
+		NAME: 'Кресло фабрика Vittorio Grifoni',
+		PRICE: '40000',
+		SECTION_ID: '11',
+		ACTIVE: 'Y',
+		DETAIL_PICTURE: { ID: 'dec-2', SRC: '/images/decor/decor-2.png' },
+		DETAIL_PICTURES: [{ ID: 'dec-2', SRC: '/images/decor/decor-2.png' }],
+		DETAIL_TEXT: 'Кресло из линейки декора — комфортная посадка и выразительный силуэт.',
+		QUANTITY: '5',
+		PROPERTY_BRAND: 'Vittorio Grifoni',
+		PROPERTY_COLOR: 'Синий',
+		PROPERTY_TAGS: ['Новинка'],
+		PROPERTY_SLUG: 'kreslo-vittorio-grifoni-2',
+		PROPERTY_SPECS: {
+			Ширина: '780 мм',
+			Глубина: '820 мм',
+			Высота: '920 мм',
+			Материал: 'Текстиль'
+		},
+		PROPERTY_COLORS: [{ name: 'Синий', value: '#1e3a5f' }],
+		SORT: 995
+	},
+	{
+		ID: '2006',
+		NAME: 'Кресло фабрика Vittorio Grifoni',
+		PRICE: '40000',
+		SECTION_ID: '11',
+		ACTIVE: 'Y',
+		DETAIL_PICTURE: { ID: 'dec-3', SRC: '/images/decor/decor-3.png' },
+		DETAIL_PICTURES: [{ ID: 'dec-3', SRC: '/images/decor/decor-3.png' }],
+		DETAIL_TEXT: 'Кресло из линейки декора — комфортная посадка и выразительный силуэт.',
+		QUANTITY: '5',
+		PROPERTY_BRAND: 'Vittorio Grifoni',
+		PROPERTY_COLOR: 'Оливковый',
+		PROPERTY_TAGS: ['Новинка'],
+		PROPERTY_SLUG: 'kreslo-vittorio-grifoni-3',
+		PROPERTY_SPECS: {
+			Ширина: '780 мм',
+			Глубина: '820 мм',
+			Высота: '920 мм',
+			Материал: 'Текстиль'
+		},
+		PROPERTY_COLORS: [{ name: 'Оливковый', value: '#6b7c3f' }],
+		SORT: 994
+	},
+	{
+		ID: '2007',
+		NAME: 'Кресло фабрика Vittorio Grifoni',
+		PRICE: '40000',
+		SECTION_ID: '11',
+		ACTIVE: 'Y',
+		DETAIL_PICTURE: { ID: 'dec-4', SRC: '/images/decor/decor-4.png' },
+		DETAIL_PICTURES: [{ ID: 'dec-4', SRC: '/images/decor/decor-4.png' }],
+		DETAIL_TEXT: 'Кресло из линейки декора — комфортная посадка и выразительный силуэт.',
+		QUANTITY: '4',
+		PROPERTY_BRAND: 'Vittorio Grifoni',
+		PROPERTY_COLOR: 'Песочный',
+		PROPERTY_TAGS: ['Новинка'],
+		PROPERTY_SLUG: 'kreslo-vittorio-grifoni-4',
+		PROPERTY_SPECS: {
+			Ширина: '780 мм',
+			Глубина: '820 мм',
+			Высота: '920 мм',
+			Материал: 'Текстиль'
+		},
+		PROPERTY_COLORS: [{ name: 'Песочный', value: '#d4c4a8' }],
+		SORT: 993
+	}
 ];

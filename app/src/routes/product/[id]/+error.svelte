@@ -4,9 +4,9 @@
 	import Footer from '$lib/components/Footer.svelte';
 </script>
 
-<Header />
+<Header theme="light" />
 
-<main class="w-[1440px] mx-auto py-40 text-center">
+<main class="w-full max-w-[var(--max-width-screen)] mx-auto px-4 py-40 text-center">
 	<h1 class="text-5xl font-normal font-['Zen_Antique'] mb-6">Товар не найден</h1>
 	<p class="text-slate-800/60 text-lg mb-8">
 		К сожалению, товар с ID {$page.params.id} не существует или был удален.

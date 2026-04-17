@@ -183,7 +183,7 @@ export async function load() {
     limit: 50,
     categoryId: null
   });
-  
+
   return { products };
 }
 ```
@@ -203,14 +203,14 @@ import * as orders from '$lib/server/bitrix24/orders';
 
 export async function POST({ request }) {
   const { items, address, phone } = await request.json();
-  
+
   const bitrixOrder = await orders.createOrder({
     items,
     address,
     phone,
     email: 'customer@example.com'
   });
-  
+
   return json({
     success: true,
     orderId: crypto.randomUUID(),
@@ -236,14 +236,14 @@ export async function POST({ request }) {
   if (secret !== process.env.BITRIX24_WEBHOOK_SECRET) {
     return json({ error: 'Unauthorized' }, { status: 401 });
   }
-  
+
   const event = await request.json();
-  
+
   if (event.event.startsWith('CATALOG.PRODUCT')) {
     await cache.invalidate('products:*');
     await cache.invalidate(`product:${event.data.ID}`);
   }
-  
+
   return json({ success: true });
 }
 ```

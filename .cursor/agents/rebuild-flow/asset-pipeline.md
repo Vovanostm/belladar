@@ -1,7 +1,6 @@
 ---
 name: asset-pipeline
 description: Extracts, optimizes, and prepares images and fonts from HTML export for production SSR with lazy-loading and preloading strategies. Use when you need to process assets from raw HTML export.
-tools: Read, Write, Shell, Grep, Glob
 model: default
 ---
 

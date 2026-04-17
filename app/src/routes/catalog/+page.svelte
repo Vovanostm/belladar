@@ -29,27 +29,37 @@
 	<meta name="description" content="Каталог товаров Belledar - мебель, декор, освещение" />
 </svelte:head>
 
-<Header />
+<Header theme="light" />
 
 <main class="min-h-screen bg-white" data-testid="catalog-page">
-	<div class="w-full max-w-[1451px] mx-auto px-5 lg:px-[30px] py-10 lg:py-20">
+	<div
+		class="w-full max-w-[var(--max-width-screen)] mx-auto px-[var(--container-padding-x)] lg:px-[30px] py-[var(--section-padding-y-fluid)]"
+	>
 		<!-- Title & Breadcrumb -->
-		<div class="mb-8 text-center lg:text-left">
+		<div class="mb-6 lg:mb-8 text-center lg:text-left">
 			<h1
-				class="text-slate-800 text-[clamp(40px,10vw,80px)] font-normal font-['Zen_Antique'] leading-tight mb-4"
+				class="text-[var(--color-primary-dark)] text-[length:var(--text-h1-fluid)] font-normal font-[family-name:var(--font-family-display)] leading-[var(--leading-tight)] mb-3 lg:mb-4"
 			>
 				Каталог
 			</h1>
-			<div class="text-slate-800/50 text-sm lg:text-base font-normal font-['Inter']">
+			<div
+				class="text-[var(--color-mid-gray)] text-[length:var(--text-sm)] lg:text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] leading-[var(--leading-relaxed)] tracking-[var(--tracking-xs)]"
+			>
 				{getCategoryBreadcrumb()}
 			</div>
 		</div>
 
 		<!-- Category Carousel (horizontal scroll mobile, grid desktop) -->
-		<div class="mb-8 overflow-x-auto lg:overflow-visible scrollbar-hide">
-			<div class="flex lg:grid lg:grid-cols-5 gap-5 pb-4 lg:pb-0">
+		<div
+			class="mb-6 lg:mb-8 overflow-x-auto lg:overflow-visible scrollbar-hide -mx-[var(--container-padding-x)] px-[var(--container-padding-x)] lg:mx-0 lg:px-0"
+		>
+			<div
+				class="flex lg:grid lg:grid-cols-5 gap-[var(--space-filter-gap)] lg:gap-5 pb-2 lg:pb-0 snap-x snap-mandatory lg:snap-none"
+			>
 				{#each data.categories as category (category.id)}
-					<div class="shrink-0 lg:shrink w-full lg:w-auto min-w-[150px] lg:min-w-0">
+					<div
+						class="shrink-0 lg:shrink w-[min(264px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-auto min-w-0 snap-start"
+					>
 						<CategoryTile {category} active={category.id === data.activeFilters.category} />
 					</div>
 				{/each}
@@ -57,17 +67,18 @@
 		</div>
 
 		<!-- Filters Bar -->
-		<div class="mb-8">
+		<div class="mb-6 lg:mb-8">
 			<CatalogFilters
 				activeFilters={data.activeFilters}
 				brands={data.brands}
 				colors={data.colors}
 				tagsList={data.tagsList}
+				categories={data.categories}
 			/>
 		</div>
 
 		<!-- Product Grid -->
-		<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5" data-testid="product-grid">
+		<div class="grid grid-cols-2 lg:grid-cols-4 gap-5" data-testid="product-grid">
 			{#each data.products as product (product.id)}
 				<ProductCard {product} />
 			{/each}
@@ -75,9 +86,10 @@
 
 		<!-- Load More / Pagination -->
 		{#if data.products.length >= 8}
-			<div class="flex justify-center mt-12">
+			<div class="flex justify-center mt-10 lg:mt-12">
 				<button
-					class="px-8 py-4 bg-orange-500 text-white text-base font-normal hover:bg-orange-600 transition-colors"
+					type="button"
+					class="px-8 py-4 rounded-[var(--radius-md)] bg-[var(--color-accent-catalog)] text-[var(--color-text-on-dark)] text-[length:var(--text-md)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-base)] transition-colors duration-[var(--duration-normal)] ease-[var(--ease-default)] hover:bg-[var(--color-accent-hover)] active:opacity-90"
 				>
 					Показать ещё
 				</button>

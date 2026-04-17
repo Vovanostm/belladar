@@ -1,8 +1,7 @@
 ---
-tools: Read, Write, Edit, Glob, Grep
 name: page-assembler
-model: sonnet
 description: Composes built components into SvelteKit pages and layouts. Creates routes, passes content via props.
+mode: subagent
 ---
 
 # Page Assembler

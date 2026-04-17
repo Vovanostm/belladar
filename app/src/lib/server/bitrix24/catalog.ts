@@ -111,6 +111,146 @@ function pickStr(r: Record<string, unknown>, ...keys: string[]): string {
 	return '';
 }
 
+function configuredPriceCatalogGroupId(): number | null {
+	const raw = env.BITRIX24_PRICE_CATALOG_GROUP_ID;
+	if (raw == null || raw === '') return null;
+	const n = parseInt(String(raw), 10);
+	return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+function preferredPriceCurrency(): string {
+	return (env.BITRIX24_PRICE_CURRENCY?.trim() || 'RUB').toUpperCase();
+}
+
+function extractPriceListPayload(result: unknown): unknown[] {
+	if (Array.isArray(result)) return result;
+	const rec = asRecord(result);
+	if (rec && Array.isArray(rec.prices)) return rec.prices;
+	return [];
+}
+
+function pickBestPriceFromRows(
+	rows: unknown[],
+	preferredGroup: number | null,
+	preferredCurrency: string
+): string {
+	const parsed: { price: number; catalogGroupId: number; currency: string }[] = [];
+	for (const row of rows) {
+		const r = asRecord(row);
+		if (!r) continue;
+		const raw = pickStr(r, 'price', 'PRICE');
+		const price = parseFloat(raw || '0');
+		if (!Number.isFinite(price)) continue;
+		const gid = parseInt(
+			pickStr(r, 'catalogGroupId', 'catalogGroupID', 'CATALOG_GROUP_ID') || '0',
+			10
+		);
+		const currency = (pickStr(r, 'currency', 'CURRENCY') || 'RUB').toUpperCase();
+		parsed.push({
+			price,
+			catalogGroupId: Number.isFinite(gid) ? gid : 0,
+			currency
+		});
+	}
+	if (!parsed.length) return '';
+	let cands = parsed;
+	const cur = preferredCurrency.toUpperCase();
+	if (cur) {
+		const matchCur = parsed.filter((p) => p.currency === cur);
+		if (matchCur.length) cands = matchCur;
+	}
+	if (preferredGroup != null) {
+		const matchG = cands.filter((p) => p.catalogGroupId === preferredGroup);
+		if (matchG.length) cands = matchG;
+	}
+	cands.sort((a, b) => a.catalogGroupId - b.catalogGroupId);
+	return String(cands[0].price);
+}
+
+function mergeSellingPricesIntoMap(
+	rows: unknown[],
+	preferredGroup: number | null,
+	preferredCurrency: string,
+	target: Map<string, string>
+): void {
+	const byProduct = new Map<string, unknown[]>();
+	for (const row of rows) {
+		const r = asRecord(row);
+		if (!r) continue;
+		const pid = pickStr(r, 'productId', 'PRODUCT_ID');
+		if (!pid) continue;
+		const list = byProduct.get(pid) ?? [];
+		list.push(row);
+		byProduct.set(pid, list);
+	}
+	for (const [pid, list] of byProduct) {
+		const p = pickBestPriceFromRows(list, preferredGroup, preferredCurrency);
+		if (p !== '') target.set(pid, p);
+	}
+}
+
+async function fetchSellingPricesByProductIds(
+	callMethod: BitrixCallMethod,
+	productIds: string[]
+): Promise<Map<string, string>> {
+	const preferredGroup = configuredPriceCatalogGroupId();
+	const currency = preferredPriceCurrency();
+	const ids = [...new Set(productIds.filter(Boolean))];
+	const out = new Map<string, string>();
+	if (!ids.length) return out;
+
+	const numericIds = ids.map((id) => parseInt(id, 10)).filter((n) => Number.isFinite(n));
+	if (!numericIds.length) return out;
+
+	const pullRows = async (filter: Record<string, unknown>): Promise<unknown[]> => {
+		const response = (await callMethod('catalog.price.list', {
+			select: ['productId', 'price', 'currency', 'catalogGroupId'],
+			filter,
+			start: 0
+		})) as unknown as BitrixApiResponse<unknown>;
+		return extractPriceListPayload(response.result);
+	};
+
+	let rows: unknown[];
+	try {
+		rows = await pullRows({ '@productId': numericIds });
+	} catch {
+		rows = [];
+	}
+
+	if (!rows.length) {
+		const chunk = 12;
+		for (let i = 0; i < numericIds.length; i += chunk) {
+			const part = numericIds.slice(i, i + chunk);
+			await Promise.all(
+				part.map(async (n) => {
+					try {
+						const chunkRows = await pullRows({ productId: n });
+						mergeSellingPricesIntoMap(chunkRows, preferredGroup, currency, out);
+					} catch {
+						void 0;
+					}
+				})
+			);
+		}
+		return out;
+	}
+
+	mergeSellingPricesIntoMap(rows, preferredGroup, currency, out);
+	return out;
+}
+
+function applySellingPrice(
+	bitrixProduct: BitrixProduct,
+	selling: Map<string, string>
+): BitrixProduct {
+	const sell = selling.get(bitrixProduct.ID);
+	if (sell != null && sell !== '') {
+		return { ...bitrixProduct, PRICE: sell };
+	}
+	return bitrixProduct;
+}
+
 function normalizeActive(v: unknown): 'Y' | 'N' {
 	if (v === true || v === 'Y' || v === 'y' || v === 1 || v === '1') return 'Y';
 	if (v === false || v === 'N' || v === 'n' || v === 0 || v === '0') return 'N';
@@ -154,12 +294,19 @@ function mapPictureToClientUrl(
 
 function buildTransformProduct(delivery: PictureDelivery) {
 	return function transformProduct(bitrixProduct: BitrixProduct): Product {
-		const mainUrl = mapPictureToClientUrl(
-			bitrixProduct.ID,
-			bitrixProduct.DETAIL_PICTURE,
-			'detailPicture',
-			delivery
-		);
+		const mainUrl =
+			mapPictureToClientUrl(
+				bitrixProduct.ID,
+				bitrixProduct.DETAIL_PICTURE,
+				'detailPicture',
+				delivery
+			) ||
+			mapPictureToClientUrl(
+				bitrixProduct.ID,
+				bitrixProduct.PREVIEW_PICTURE,
+				'previewPicture',
+				delivery
+			);
 		const image = mainUrl || PRODUCT_IMAGE_PLACEHOLDER_SVG;
 		const images = bitrixProduct.DETAIL_PICTURES?.map((p) =>
 			mapPictureToClientUrl(bitrixProduct.ID, p, 'detailPicture', delivery)
@@ -203,6 +350,8 @@ function normalizeBitrixProductRow(raw: unknown): BitrixProduct {
 	const ACTIVE = normalizeActive(r.ACTIVE ?? r.active);
 	const detailPic = r.DETAIL_PICTURE ?? r.detailPicture;
 	const DETAIL_PICTURE = normalizePicture(detailPic);
+	const previewPic = r.PREVIEW_PICTURE ?? r.previewPicture;
+	const PREVIEW_PICTURE = normalizePicture(previewPic);
 	const DETAIL_PICTURES = normalizePictures(r.DETAIL_PICTURES ?? r.detailPictures);
 	const PROPERTY_SLUG = pickStr(r, 'PROPERTY_SLUG', 'propertySlug', 'slug', 'code') || undefined;
 	const DETAIL_TEXT = pickStr(r, 'DETAIL_TEXT', 'detailText') || undefined;
@@ -248,6 +397,7 @@ function normalizeBitrixProductRow(raw: unknown): BitrixProduct {
 		SECTION_ID,
 		ACTIVE,
 		...(DETAIL_PICTURE ? { DETAIL_PICTURE } : {}),
+		...(PREVIEW_PICTURE ? { PREVIEW_PICTURE } : {}),
 		...(DETAIL_PICTURES ? { DETAIL_PICTURES } : {}),
 		...(PROPERTY_SLUG ? { PROPERTY_SLUG } : {}),
 		...(DETAIL_TEXT ? { DETAIL_TEXT } : {}),
@@ -273,13 +423,61 @@ function productListOrder(sort: string): Record<string, 'asc' | 'desc'> {
 	}
 }
 
-function transformCategory(bitrixSection: BitrixSection): Category {
+interface SectionListItem {
+	id?: string;
+	name?: string;
+	iblockSectionId?: string | number | null;
+	active?: string;
+	code?: string;
+	detailPicture?: unknown;
+	previewPicture?: unknown;
+	DETAIL_PICTURE?: unknown;
+	PREVIEW_PICTURE?: unknown;
+}
+
+function normalizeSectionListRow(section: SectionListItem): BitrixSection {
+	const detailPic = section.detailPicture ?? section.DETAIL_PICTURE;
+	const previewPic = section.previewPicture ?? section.PREVIEW_PICTURE;
+	const DETAIL_PICTURE = normalizePicture(detailPic);
+	const PREVIEW_PICTURE = normalizePicture(previewPic);
 	return {
-		id: bitrixSection.ID,
-		name: bitrixSection.NAME,
-		parentId: bitrixSection.IBLOCK_SECTION_ID,
-		slug: bitrixSection.CODE ? slugify(bitrixSection.CODE) : slugify(bitrixSection.NAME),
-		active: bitrixSection.ACTIVE === 'Y'
+		ID: String(section.id ?? ''),
+		NAME: section.name ?? '',
+		IBLOCK_SECTION_ID: section.iblockSectionId != null ? String(section.iblockSectionId) : null,
+		ACTIVE: (section.active ?? 'Y') as 'Y' | 'N',
+		CODE: section.code,
+		...(DETAIL_PICTURE ? { DETAIL_PICTURE } : {}),
+		...(PREVIEW_PICTURE ? { PREVIEW_PICTURE } : {})
+	};
+}
+
+function categoryImageFromSectionPictures(
+	detail: BitrixSection['DETAIL_PICTURE'],
+	preview: BitrixSection['PREVIEW_PICTURE'],
+	delivery: PictureDelivery
+): string | undefined {
+	const fromDetail = detail ? resolvePictureSrc(detail.SRC, delivery.publicOrigin) : '';
+	if (fromDetail) return fromDetail;
+	const fromPreview = preview ? resolvePictureSrc(preview.SRC, delivery.publicOrigin) : '';
+	if (fromPreview) return fromPreview;
+	return undefined;
+}
+
+function buildTransformCategory(delivery: PictureDelivery) {
+	return function transformCategory(bitrixSection: BitrixSection): Category {
+		const image = categoryImageFromSectionPictures(
+			bitrixSection.DETAIL_PICTURE,
+			bitrixSection.PREVIEW_PICTURE,
+			delivery
+		);
+		return {
+			id: bitrixSection.ID,
+			name: bitrixSection.NAME,
+			parentId: bitrixSection.IBLOCK_SECTION_ID,
+			slug: bitrixSection.CODE ? slugify(bitrixSection.CODE) : slugify(bitrixSection.NAME),
+			active: bitrixSection.ACTIVE === 'Y',
+			...(image ? { image } : {})
+		};
 	};
 }
 
@@ -291,6 +489,7 @@ export function createCatalogSlice(deps: {
 	const { callMethod, effectiveCatalogIblockId } = deps;
 	const pictureDelivery = deps.pictureDelivery ?? buildPictureDelivery(env);
 	const transformProduct = buildTransformProduct(pictureDelivery);
+	const transformCategory = buildTransformCategory(pictureDelivery);
 
 	const slice = {
 		async getProducts(params: GetProductsParams): Promise<Product[]> {
@@ -347,7 +546,15 @@ export function createCatalogSlice(deps: {
 					const products = Array.isArray(response.result)
 						? response.result
 						: ((response.result as { products?: unknown[] })?.products ?? []);
-					return products.map((row) => transformProduct(normalizeBitrixProductRow(row)));
+					const normalized = products.map((row) => normalizeBitrixProductRow(row));
+					const selling = await fetchSellingPricesByProductIds(
+						callMethod,
+						normalized.map((p) => p.ID)
+					);
+					const mapped = normalized.map((bp) => transformProduct(applySellingPrice(bp, selling)));
+					if (sort === 'price_asc') mapped.sort((a, b) => a.price - b.price);
+					if (sort === 'price_desc') mapped.sort((a, b) => b.price - a.price);
+					return mapped;
 				},
 				CACHE_TTL.PRODUCTS_LIST
 			);
@@ -365,7 +572,9 @@ export function createCatalogSlice(deps: {
 					const res = response.result;
 					const rec = asRecord(res);
 					const row = rec && 'product' in rec && rec.product != null ? rec.product : res;
-					return transformProduct(normalizeBitrixProductRow(row));
+					const bp = normalizeBitrixProductRow(row);
+					const selling = await fetchSellingPricesByProductIds(callMethod, [bp.ID]);
+					return transformProduct(applySellingPrice(bp, selling));
 				},
 				CACHE_TTL.PRODUCT_DETAIL
 			);
@@ -383,15 +592,17 @@ export function createCatalogSlice(deps: {
 				cacheKey,
 				async () => {
 					const iblockId = await effectiveCatalogIblockId();
-					interface SectionListItem {
-						id?: string;
-						name?: string;
-						iblockSectionId?: string | number | null;
-						active?: string;
-						code?: string;
-					}
 					const response = (await callMethod('catalog.section.list', {
-						select: ['id', 'name', 'iblockSectionId', 'active', 'iblockId', 'code'],
+						select: [
+							'id',
+							'name',
+							'iblockSectionId',
+							'active',
+							'iblockId',
+							'code',
+							'detailPicture',
+							'previewPicture'
+						],
 						filter: { iblockId, active: 'Y' }
 					})) as unknown as { result?: { sections?: SectionListItem[] } | SectionListItem[] };
 
@@ -406,16 +617,7 @@ export function createCatalogSlice(deps: {
 						sections = ((raw as Record<string, unknown>).sections as SectionListItem[]) ?? [];
 					}
 
-					return sections.map((section: SectionListItem) =>
-						transformCategory({
-							ID: String(section.id ?? ''),
-							NAME: section.name ?? '',
-							IBLOCK_SECTION_ID:
-								section.iblockSectionId != null ? String(section.iblockSectionId) : null,
-							ACTIVE: (section.active ?? 'Y') as 'Y' | 'N',
-							CODE: section.code
-						})
-					);
+					return sections.map((section) => transformCategory(normalizeSectionListRow(section)));
 				},
 				CACHE_TTL.CATEGORIES
 			);

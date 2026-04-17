@@ -1,8 +1,10 @@
 ---
-tools: Read, Glob, Grep
 name: responsive-auditor
-model: sonnet
 description: Reviews all Svelte components and pages for responsive design quality, fluid scaling, breakpoint behavior. Read-only.
+mode: subagent
+permission:
+  edit: deny
+  bash: deny
 ---
 
 # Responsive Auditor

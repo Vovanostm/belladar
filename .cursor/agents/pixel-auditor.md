@@ -1,8 +1,10 @@
 ---
-tools: Read, Glob, Grep
 name: pixel-auditor
-model: sonnet
 description: Compares generated Svelte CSS values against Figma node data for pixel-perfect accuracy at design resolution. Read-only.
+mode: subagent
+permission:
+  edit: deny
+  bash: deny
 ---
 
 # Pixel Auditor

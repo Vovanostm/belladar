@@ -35,7 +35,7 @@
 
 <!-- Figma Frame 1099: 1400×812px, max-w 1400px, NO padding (positioned at page left:20px in Figma) -->
 <section
-	class="py-[var(--section-padding-y-fluid)] px-5 w-full max-w-[1400px] mx-auto"
+	class="py-[var(--section-padding-y-fluid)] px-5 w-full max-w-[var(--max-width-screen)] mx-auto"
 	data-testid="novinki"
 >
 	<!-- Header: Figma 1:718–720 — brand left, title right, gap 20px between cards row -->

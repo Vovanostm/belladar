@@ -35,7 +35,7 @@
 	class="w-full px-[var(--container-padding-x)] py-[var(--section-padding-y-fluid)]"
 	data-testid="portfolio"
 >
-	<div class="mx-auto w-full max-w-[1406px]">
+	<div class="mx-auto w-full max-w-[var(--max-width-screen)]">
 		<!-- Section headings: Figma 1:648 title right, 1:649 label left -->
 		<div class="mb-12 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
 			<p
@@ -103,7 +103,7 @@
 							</a>
 						{/if}
 
-						<!-- Arrow icon: Figma 1:669, 1:672, 1:675 - diagonal arrow (↗) 60×60px -->
+						<!-- Arrow icon: Figma 1:669, 1:672, 1:675 - diagonal arrow (↗) 20×20px -->
 						{#if item.link}
 							<a
 								href={item.link}
@@ -111,7 +111,7 @@
 								aria-label="View project"
 							>
 								<svg
-									class="w-[60px] h-[60px] shrink-0 text-[var(--color-primary-dark)] group-hover:text-[var(--color-accent)] transition-colors"
+									class="h-5 w-5 shrink-0 text-[var(--color-primary-dark)] group-hover:text-[var(--color-accent)] transition-colors"
 									viewBox="0 0 62.1667 62.1667"
 									fill="none"
 									xmlns="http://www.w3.org/2000/svg"

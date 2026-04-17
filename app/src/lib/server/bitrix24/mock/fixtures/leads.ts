@@ -2,7 +2,7 @@ import type { CreateLeadParams } from '../../leads';
 
 export function generateMockLead(params: CreateLeadParams) {
 	const leadId = Math.random().toString(36).substring(2, 11).toUpperCase();
-	
+
 	return {
 		result: leadId,
 		lead: {

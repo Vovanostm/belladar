@@ -1,5 +1,11 @@
 # Belledar Agent Rules
 
+## Product
+
+Belledar is a **full e-commerce storefront** for **furniture and decor**: catalog, product discovery, content pages, checkout-related flows, and lead capture. Treat every change as **production-ready**: correct error handling, SSR-safe data access, predictable caching, and no placeholder shortcuts that would not ship. Prefer **widely accepted practices** for the stack (SvelteKit load boundaries, semantic HTML, accessible components, REST contracts, typed boundaries). **Server-side rendering** is first-class so public pages stay **SEO- and crawler-friendly** (meaningful HTML without relying on client-only data).
+
+**Backend**: **Bitrix24** via incoming webhooks — catalog and products, **orders** (`sale.*`), **leads** / CRM-style capture, optional **blog/news** iblock, brands, and related integrations. The app maps Bitrix REST to domain types in `app/src/lib/server/bitrix24/`; see the Bitrix section below.
+
 ## Stack
 SvelteKit 2, Svelte 5 Runes, TypeScript 5.7, Tailwind v4, Vite 7
 - Dev: http://localhost:5674
@@ -13,31 +19,36 @@ SvelteKit 2, Svelte 5 Runes, TypeScript 5.7, Tailwind v4, Vite 7
 4. Tailwind v4: `@import "tailwindcss";` with `@tailwindcss/postcss`
 5. TypeScript strict mode, all `.svelte` files use `<script lang="ts">`
 6. Repository must always be clean: commit useful changes, delete garbage immediately
+7. **Production mindset**: ship behavior that works under load, with real Bitrix and Redis where applicable; avoid demo-only paths on public routes
+8. **SSR for SEO**: put indexable content and metadata in `+page.server.ts` / layouts where appropriate; do not hide primary copy behind client-only gates
 
-## Bitrix24 Mock Server
+## Bitrix24
 
-**Quick switch**: Set `BITRIX24_MODE=mock` in `.env` (default in `.env.template`)
+**Project skill**: [.cursor/skills/belledar-bitrix24-api/SKILL.md](.cursor/skills/belledar-bitrix24-api/SKILL.md) — REST patterns, env, troubleshooting.
 
-**Modes**:
-- `mock`: Local fixtures from `app/src/lib/server/bitrix24/mock/fixtures/`
-- `production`: Real Bitrix24 API (requires `BITRIX24_WEBHOOK_URL`)
+**Role in the product**: Bitrix24 is the **system of record** for commerce data: **catalog** (products, sections), **orders**, **leads**, and optional **news/blog** (iblock) when configured. Integrations must stay **consistent and resilient** (typed mappers, stable JSON for APIs, graceful empty states when a slice is not wired).
 
-**Mock data**:
-- Products: `mock/fixtures/products.ts` (~50 products)
-- Categories: `mock/fixtures/categories.ts` (~10 categories)
-- Orders: `mock/fixtures/orders.ts` (generated on-the-fly)
+**Quick switch**: `BITRIX24_MODE` in `app/.env` (see `.env.template`)
 
-**Switching**:
-```bash
-# Development (mock)
-echo "BITRIX24_MODE=mock" >> app/.env
+**Modes** (single switch in [`create-bitrix-repository.ts`](app/src/lib/server/bitrix24/create-bitrix-repository.ts); `hooks.server.ts` sets `event.locals.bitrix`):
+- `mock`: [`mock-bitrix-repository.ts`](app/src/lib/server/bitrix24/mock-bitrix-repository.ts) → [`mock/mock-client.ts`](app/src/lib/server/bitrix24/mock/mock-client.ts) and fixtures
+- `production`: [`rest-bitrix-repository.ts`](app/src/lib/server/bitrix24/rest-bitrix-repository.ts) → [`callRestMethod`](app/src/lib/server/bitrix24/client.ts) (`BITRIX24_WEBHOOK_URL` required)
 
-# Production (real API)
-echo "BITRIX24_MODE=production" >> app/.env
-echo "BITRIX24_WEBHOOK_URL=https://company.bitrix24.com/rest/1/xxx/" >> app/.env
-```
+**Env (never commit secrets)**:
+- `BITRIX24_WEBHOOK_URL` — single incoming webhook base URL from Bitrix (**Торговый каталог**, **Интернет-магазин**, **CRM** in webhook rights, plus **iblock** if blog/news REST); listed under `https://{portal}/devops/list/`
+- `BITRIX24_CATALOG_IBLOCK_ID` — trade catalog `iblockId` (default **14** if unset); confirm with `catalog.catalog.list` on the portal
+- `BITRIX24_RATE_LIMIT_MS`, optional `REDIS_URL`
 
-**Implementation**: [`app/src/lib/server/bitrix24/client.ts`](app/src/lib/server/bitrix24/client.ts) lines 60-62
+**SDK envelope**: `@bitrix24/b24jssdk` returns payloads under `_data.result`. [`callRestMethod`](app/src/lib/server/bitrix24/client.ts) unwraps to `{ result }` for REST slices built in [`catalog.ts`](app/src/lib/server/bitrix24/catalog.ts) (`createCatalogSlice`).
+
+**Catalog pipeline**:
+- Lists: `catalog.product.list`, `catalog.section.list` — filters use **`active`** (not `ACTIVE`), **`order`** (not raw `sort` string), category filter **`iblockSectionId`**
+- Domain mapping: `locals.bitrix.catalog` (from `createCatalogSlice`); homepage catalog tiles in [`app/src/routes/+page.server.ts`](app/src/routes/+page.server.ts) use **root** sections with products in **subtree** (matches Figma grid intent)
+- Smoke: `cd app && node scripts/utils/bitrix-test-connection.mjs` (loads `dotenv`; masks webhook in output)
+
+**Docs**: [`docs/bitrix/`](docs/bitrix/) — API notes, webhooks, setup
+
+**After webhook rotate or empty grids**: update server `app/.env`, redeploy; if `REDIS_URL` is set run `cd app && pnpm run cache:clear`
 
 ## Redis Cache
 
@@ -51,6 +62,8 @@ echo "BITRIX24_WEBHOOK_URL=https://company.bitrix24.com/rest/1/xxx/" >> app/.env
 **Implementation**: [`app/src/lib/server/cache/redis.ts`](app/src/lib/server/cache/redis.ts)
 
 **Fallback**: If Redis unavailable, app calls Bitrix24 API directly without caching.
+
+**Full flush**: With `REDIS_URL` set, `cd app && pnpm run cache:clear` removes **all** keys in that Redis database — use when catalog or product lists look stale or empty after Bitrix or env changes.
 
 ## File Structure
 ```
@@ -123,6 +136,9 @@ tests/visual/      # Playwright visual regression
 ```
 
 ### Testing
+
+**Playwright timeouts (fast smoke)**  
+In `app/playwright.config.ts`, the **`e2e`** project uses **2000 ms** for `expect`, `actionTimeout`, and `navigationTimeout`; API checks in `tests/e2e/link-helpers.ts` use the same per-request budget. Default **`pnpm run test:e2e`** (mock) runs **sample** Bitrix routes only. Full category/brand/news/product matrices need **`E2E_FULL_BITRIX_SWEEP=1`** (`pnpm run test:e2e:sweep` locally; **`test:e2e:prod`** / **`test:smoke:staging`** set it). Deep internal-link clicking is **`pnpm run test:e2e:links`** (separate **`e2e-links`** project with relaxed timeouts).
 
 **Visual Regression**
 ```bash
@@ -477,6 +493,8 @@ Task(generalPurpose, "Extract Figma tokens")
 - [.cursor/commands/](.cursor/commands/) - Custom commands (orchestrate-figma, rebuild-from-export)
 
 ### Docs
+- [Belledar Bitrix24 skill](.cursor/skills/belledar-bitrix24-api/SKILL.md)
+- [docs/bitrix/](docs/bitrix/)
 - [Svelte 5 Migration](https://svelte.dev/docs/svelte/v5-migration-guide)
 - [Svelte Actions](https://svelte.dev/docs/svelte/svelte-action)
 - [Command Pattern](https://refactoring.guru/design-patterns/command)

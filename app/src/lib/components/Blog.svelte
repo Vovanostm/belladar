@@ -8,25 +8,25 @@
 			image: '/images/blog-rectangle-15.jpg',
 			date: '01.01.2025',
 			title: 'Тренды интерьерного дизайна 2025',
-			href: '/blog/trends-2025'
+			href: '/news/trends-2025'
 		},
 		{
 			image: '/images/blog-rectangle-16.jpg',
 			date: '15.12.2024',
 			title: 'Как выбрать идеальную мебель для гостиной',
-			href: '/blog/choosing-furniture'
+			href: '/news/choosing-furniture'
 		},
 		{
 			image: '/images/blog-rectangle-17.jpg',
 			date: '10.12.2024',
 			title: 'Декор в стиле минимализм: простота и элегантность',
-			href: '/blog/minimalist-decor'
+			href: '/news/minimalist-decor'
 		}
 	];
 </script>
 
 <section
-	class="w-full max-w-[1400px] mx-auto px-5 py-[var(--section-padding-y-fluid)]"
+	class="w-full max-w-[var(--max-width-screen)] mx-auto px-5 py-[var(--section-padding-y-fluid)]"
 	data-layer="Frame 1110"
 	data-node-id="1:946"
 	data-testid="blog"
@@ -61,11 +61,8 @@
 	<div class="w-full border-t border-divider mb-8" data-node-id="1:968"></div>
 
 	<!-- Blog Cards Container - Responsive grid -->
-	<div
-		class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-		data-node-id="1:946-cards"
-	>
-		{#each articles as article}
+	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" data-node-id="1:946-cards">
+		{#each articles as article (article.href)}
 			<a href={article.href} class="block group">
 				<BlogCard
 					imageUrl={article.image}

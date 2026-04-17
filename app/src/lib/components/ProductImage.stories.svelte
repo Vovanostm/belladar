@@ -13,9 +13,9 @@
 	name="Default"
 	args={{
 		images: [
-			'/images/products/chair-01.jpg',
-			'/images/products/chair-01-alt1.jpg',
-			'/images/products/chair-01-alt2.jpg'
+			'/images/catalog/product-1.png',
+			'/images/catalog/product-3.png',
+			'/images/catalog/product-5.png'
 		],
 		productName: 'Современный деревянный стул "Скандинавия"'
 	}}
@@ -24,7 +24,7 @@
 <Story
 	name="SingleImage"
 	args={{
-		images: ['/images/products/chair-01.jpg'],
+		images: ['/images/catalog/product-1.png'],
 		productName: 'Стул с одним изображением'
 	}}
 />

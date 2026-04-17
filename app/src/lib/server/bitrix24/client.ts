@@ -1,20 +1,13 @@
 import { env } from '$env/dynamic/private';
 import { B24Hook } from '@bitrix24/b24jssdk';
-import { callMockMethod } from './mock/mock-client';
-
-function getMode(): string {
-	return env.BITRIX24_MODE ?? 'mock';
-}
+import { withBitrixSpan } from './bitrix-instrumentation';
 
 let sdk: ReturnType<typeof B24Hook.fromWebhookUrl> | null = null;
 
 function getSdk(): ReturnType<typeof B24Hook.fromWebhookUrl> {
-	if (getMode() === 'mock') {
-		throw new Error('Bitrix24 SDK is not available in mock mode');
-	}
-	const url = env.BITRIX24_WEBHOOK_URL ?? '';
+	const url = (env.BITRIX24_WEBHOOK_URL ?? '').trim();
 	if (!url) {
-		throw new Error('BITRIX24_WEBHOOK_URL is required in production mode');
+		throw new Error('BITRIX24_WEBHOOK_URL is required for Bitrix24 REST calls');
 	}
 	if (!sdk) {
 		sdk = B24Hook.fromWebhookUrl(url);
@@ -53,13 +46,11 @@ export async function callWithRetry<T>(
 		const err = error as { status?: number; message?: string };
 		if (err.status === 429 && attempts < 3) {
 			const delay = Math.min(1000 * 2 ** attempts, 10000);
-			console.warn(`Rate limit hit, retrying in ${delay}ms...`);
 			await sleep(delay);
 			return callWithRetry(sdkFn, method, params, attempts + 1);
 		} else if (err.status === 429 && attempts >= 3) {
 			throw new Error('Max retries exceeded', { cause: error });
 		} else if (err.status !== undefined && err.status >= 500 && attempts === 0) {
-			console.warn('Bitrix24 server error, retrying once...');
 			await sleep(1000);
 			return callWithRetry(sdkFn, method, params, attempts + 1);
 		} else {
@@ -68,20 +59,23 @@ export async function callWithRetry<T>(
 	}
 }
 
-export async function callMethod(method: string, params: Record<string, unknown> = {}) {
-	if (getMode() === 'mock') {
-		console.log(`[MOCK] Bitrix24 API call: ${method}`, params);
-		return callMockMethod(method, params);
+export function unwrapSdkEnvelope(raw: unknown): unknown {
+	if (raw === null || typeof raw !== 'object') return raw;
+	if (!('_data' in raw)) return raw;
+	const data = (raw as { _data?: unknown })._data;
+	if (!data || typeof data !== 'object' || !('result' in data)) return raw;
+	const d = data as { result: unknown; total?: unknown };
+	const out: { result: unknown; total?: number } = { result: d.result };
+	if (typeof d.total === 'number' && Number.isFinite(d.total)) {
+		out.total = d.total;
 	}
-
-	const activeSdk = getSdk();
-	return callWithRetry(activeSdk.callMethod.bind(activeSdk), method, params);
+	return out;
 }
 
-export { sdk };
-export function isMockMode(): boolean {
-	return getMode() === 'mock';
+export async function callRestMethod(method: string, params: Record<string, unknown> = {}) {
+	return withBitrixSpan(method, false, async () => {
+		const activeSdk = getSdk();
+		const raw = await callWithRetry(activeSdk.callMethod.bind(activeSdk), method, params);
+		return unwrapSdkEnvelope(raw);
+	});
 }
-
-export { getBrands, getBrandBySlug, getProductsByBrand } from './brands';
-export { getBlogPosts, getBlogPostBySlug } from './blog';

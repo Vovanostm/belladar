@@ -12,10 +12,15 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test": "playwright test",
 		"test:integration": "INTEGRATION_TEST=1 PORT=5679 BITRIX24_MODE=mock playwright test --project=integration",
+		"test:e2e": "PLAYWRIGHT_E2E=1 BITRIX24_MODE=mock playwright test --project=e2e",
+		"test:e2e:links": "PLAYWRIGHT_E2E=1 BITRIX24_MODE=mock playwright test --project=e2e-links",
+		"test:e2e:sweep": "E2E_FULL_BITRIX_SWEEP=1 PLAYWRIGHT_E2E=1 BITRIX24_MODE=mock playwright test --project=e2e",
+		"test:e2e:prod": "E2E_FULL_BITRIX_SWEEP=1 playwright test -c playwright.prod.config.ts --project=prod-e2e",
+		"test:smoke:staging": "E2E_FULL_BITRIX_SWEEP=1 playwright test -c playwright.staging.config.ts --project=staging-e2e",
 		"test:unit": "vitest run",
 		"test:unit:watch": "vitest",
-		"test:regression": "playwright test --project=regression-desktop --project=regression-mobile",
-		"test:figma-validation": "playwright test --project=figma-validation-desktop --project=figma-validation-mobile",
+		"test:regression": "playwright test --workers=1 --project=regression-desktop --project=regression-mobile tests/regression",
+		"test:figma-validation": "playwright test --workers=1 --project=figma-validation-desktop --project=figma-validation-mobile tests/figma-validation",
 		"test:visual": "pnpm run test:regression && pnpm run test:figma-validation",
 		"test:visual:update": "UPDATE_SNAPSHOTS=1 playwright test tests/visual/sections tests/visual/pages tests/visual/components",
 		"verify:components": "node scripts/pixel-perfect/verify-all-components.mjs",
@@ -40,6 +45,8 @@
 		"figma:resize-baselines": "node scripts/pixel-perfect/resize-figma-baselines-to-implementation-height.mjs",
 		"asset-pipeline": "node scripts/utils/asset-pipeline.mjs",
 		"bitrix:test": "node scripts/utils/bitrix-test-connection.mjs",
+		"bitrix:backfill-images": "node scripts/utils/bitrix-backfill-product-detail-pictures.mjs",
+		"bitrix:lead-smoke": "node scripts/utils/bitrix-smoke-lead.mjs",
 		"cache:clear": "node scripts/utils/cache-clear.mjs"
 	},
 	"devDependencies": {
@@ -51,7 +58,7 @@
 		"@storybook/addon-svelte-csf": "^5.0.11",
 		"@storybook/addon-vitest": "^10.2.17",
 		"@storybook/sveltekit": "^10.2.17",
-		"@sveltejs/adapter-auto": "^7.0.0",
+		"@sveltejs/adapter-node": "^5.5.4",
 		"@sveltejs/kit": "^2.50.2",
 		"@sveltejs/vite-plugin-svelte": "^6.2.4",
 		"@tailwindcss/postcss": "^4.2.1",
@@ -103,6 +110,13 @@
 		"@fontsource/inter": "^5.2.8",
 		"@fontsource/onest": "^5.2.11",
 		"@fontsource/zen-antique": "^5.2.8",
-		"ioredis": "^5.10.0"
+		"@opentelemetry/api": "^1.9.1",
+		"@opentelemetry/auto-instrumentations-node": "^0.72.0",
+		"@opentelemetry/exporter-trace-otlp-http": "^0.214.0",
+		"@opentelemetry/resources": "^2.6.1",
+		"@opentelemetry/sdk-node": "^0.214.0",
+		"@opentelemetry/semantic-conventions": "^1.40.0",
+		"ioredis": "^5.10.0",
+		"pino": "^10.3.1"
 	}
 }

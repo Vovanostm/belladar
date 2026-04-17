@@ -1,7 +1,6 @@
 ---
 name: style-migrator
 description: Consolidates extracted CSS into design tokens and Tailwind config, migrating inline styles to utility-first approach for maintainability. Use after component extraction to optimize styling architecture.
-tools: Read, Write, StrReplace, Grep
 model: default
 ---
 

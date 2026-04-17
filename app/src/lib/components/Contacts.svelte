@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { contactData } from '$lib/data/contacts';
-	import Phone from './icons/Phone.svelte';
+	import PhoneLink from '$lib/components/molecules/PhoneLink.svelte';
 	import ArrowRight from './icons/ArrowRight.svelte';
 </script>
 
 <!-- Frame 1109: 1165×333, matches HTML structure exactly -->
 <section
-	class="relative w-full max-w-[1165px] mx-auto py-[var(--section-padding-y-fluid)] px-[var(--container-padding-x)] overflow-x-hidden"
+	class="relative w-full max-w-[var(--max-width-screen)] mx-auto py-[var(--section-padding-y-fluid)] px-[var(--container-padding-x)] overflow-x-hidden"
 	data-testid="contacts"
 	data-layer="Frame 1109"
 >
@@ -47,14 +47,12 @@
 			<!-- Frame 1040: inline-flex, gap 20px (phone links) -->
 			<div class="flex flex-wrap items-center gap-5" data-layer="Frame 1040">
 				{#each contactData.phones as phone (phone.tel)}
-					<a
-						href={`tel:${phone.tel}`}
+					<PhoneLink
+						display={phone.display}
+						tel={phone.tel}
 						class="flex items-center gap-[5px] py-2.5 rounded-[50px] text-[#191E39] text-base font-normal leading-4 tracking-[-0.48px] hover:text-accent transition-colors"
-						data-layer="Frame 21"
-					>
-						<Phone class="w-4 h-4 shrink-0" />
-						<span>{phone.display}</span>
-					</a>
+						dataLayer="Frame 21"
+					/>
 				{/each}
 			</div>
 

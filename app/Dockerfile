@@ -19,6 +19,7 @@ RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 --ingroup
 COPY --from=builder --chown=sveltekit:nodejs /app/build ./build
 COPY --from=builder --chown=sveltekit:nodejs /app/package.json ./
 COPY --from=builder --chown=sveltekit:nodejs /app/node_modules ./node_modules
+COPY --from=builder --chown=sveltekit:nodejs /app/instrumentation.mjs ./instrumentation.mjs
 USER sveltekit
 EXPOSE 8091
-CMD ["node", "build/index.js"]
+CMD ["node", "--import", "./instrumentation.mjs", "build/index.js"]

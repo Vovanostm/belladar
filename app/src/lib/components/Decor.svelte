@@ -1,5 +1,8 @@
 <script lang="ts">
+	import { page } from '$app/stores';
 	import ArrowUpRight from '$lib/components/icons/ArrowUpRight.svelte';
+
+	const decorCatalogHref = $derived($page?.data?.decorCatalogHref ?? '/catalog');
 
 	/** Figma Frame 1098 - Novinky dekora section. Images extracted from index.html. */
 	const products = [
@@ -43,13 +46,13 @@
 </script>
 
 <section
-	class="py-[var(--section-padding-y-fluid)] px-[var(--container-padding-x)] w-full max-w-[1402px] mx-auto"
+	class="py-[var(--section-padding-y-fluid)] px-[var(--container-padding-x)] w-full max-w-[var(--max-width-screen)] mx-auto"
 	data-testid="decor"
 >
 	<!-- Header: Figma Frame 1098 - Декор link + Новинки декора title -->
 	<div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-4">
 		<a
-			href="/catalog/decor"
+			href={decorCatalogHref}
 			class="flex items-end gap-5 text-mid-gray text-footer-title-fluid font-normal leading-none tracking-4xl hover:text-primary transition-colors"
 		>
 			<span>Декор</span>
@@ -65,7 +68,7 @@
 
 	<!-- Product cards: Frame 1098 — 4 columns, 335×527 cards, 20px gap, image 435px -->
 	<div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
-		{#each products as product}
+		{#each products as product (product.id)}
 			<a href="/products/{product.slug}" class="group min-w-0 block">
 				<div class="flex flex-col gap-[11px]">
 					<div

@@ -13,9 +13,10 @@
 		brands: string[];
 		colors: string[];
 		tagsList: string[];
+		categories: { id: string; name: string }[];
 	}
 
-	let { activeFilters, brands, colors, tagsList }: Props = $props();
+	let { activeFilters, brands, colors, tagsList, categories }: Props = $props();
 
 	const sortOptions = [
 		{ value: 'popularity', label: 'По популярности' },
@@ -36,10 +37,12 @@
 	};
 </script>
 
-<div class="flex gap-2.5 items-center">
+<div
+	class="flex flex-nowrap lg:flex-wrap gap-[var(--space-filter-gap)] lg:gap-2.5 items-stretch overflow-x-auto lg:overflow-visible scrollbar-hide -mx-[var(--container-padding-x)] px-[var(--container-padding-x)] lg:mx-0 lg:px-0 snap-x snap-mandatory lg:snap-none pb-0.5 lg:pb-0"
+>
 	<!-- Brand filter -->
 	<select
-		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
+		class="shrink-0 snap-start w-[min(266px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-[266px] min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[var(--color-secondary)] rounded-[var(--radius-md)] text-[var(--color-primary)] text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)] border-0 cursor-pointer"
 		value={activeFilters.brand || ''}
 		onchange={(e) => updateFilter('brand', (e.currentTarget as HTMLSelectElement).value || null)}
 	>
@@ -49,18 +52,21 @@
 		{/each}
 	</select>
 
-	<!-- Category filter (placeholder, actual categories in carousel) -->
+	<!-- Category filter -->
 	<select
-		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
-		disabled
-		aria-label={activeFilters.category ?? 'Мебель'}
+		class="shrink-0 snap-start w-[min(266px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-[266px] min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[var(--color-secondary)] rounded-[var(--radius-md)] text-[var(--color-primary)] text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)] border-0 cursor-pointer"
+		value={activeFilters.category ?? ''}
+		onchange={(e) => updateFilter('category', (e.currentTarget as HTMLSelectElement).value || null)}
 	>
-		<option>Мебель</option>
+		<option value="">Все категории</option>
+		{#each categories as category (category.id)}
+			<option value={category.id}>{category.name}</option>
+		{/each}
 	</select>
 
 	<!-- Color filter -->
 	<select
-		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
+		class="shrink-0 snap-start w-[min(266px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-[266px] min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[var(--color-secondary)] rounded-[var(--radius-md)] text-[var(--color-primary)] text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)] border-0 cursor-pointer"
 		value={activeFilters.color || ''}
 		onchange={(e) => updateFilter('color', (e.currentTarget as HTMLSelectElement).value || null)}
 	>
@@ -72,7 +78,7 @@
 
 	<!-- Tags filter -->
 	<select
-		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
+		class="shrink-0 snap-start w-[min(266px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-[266px] min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[var(--color-secondary)] rounded-[var(--radius-md)] text-[var(--color-primary)] text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)] border-0 cursor-pointer"
 		value={activeFilters.tags || ''}
 		onchange={(e) => updateFilter('tags', (e.currentTarget as HTMLSelectElement).value || null)}
 	>
@@ -84,7 +90,7 @@
 
 	<!-- Sort dropdown -->
 	<select
-		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded text-slate-800 text-base font-normal font-['Inter']"
+		class="shrink-0 snap-start w-[min(266px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-[266px] min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[var(--color-secondary)] rounded-[var(--radius-md)] text-[var(--color-primary)] text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)] border-0 cursor-pointer"
 		value={activeFilters.sort}
 		onchange={(e) => updateFilter('sort', (e.currentTarget as HTMLSelectElement).value)}
 	>
@@ -96,9 +102,13 @@
 	<!-- Clear filters link (progressive enhancement: works without JS) -->
 	<a
 		href={`${base}/catalog`}
-		class="w-[266px] h-[100px] px-5 bg-stone-50 rounded inline-flex items-center justify-center gap-2.5 hover:bg-stone-100 transition-colors"
+		class="shrink-0 snap-start w-[min(266px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-[266px] min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[var(--color-secondary)] rounded-[var(--radius-md)] inline-flex items-center justify-center gap-2.5 text-[var(--color-primary)] transition-colors duration-[var(--duration-normal)] ease-[var(--ease-default)] hover:bg-[var(--color-placeholder-hover)]"
 	>
-		<FilterAlt class="w-6 h-6 text-slate-800" />
-		<span class="text-slate-800 text-base font-normal font-['Inter']">Очистить фильтры</span>
+		<FilterAlt class="w-6 h-6 shrink-0 text-[var(--color-primary)]" />
+		<span
+			class="text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)]"
+		>
+			Очистить фильтры
+		</span>
 	</a>
 </div>

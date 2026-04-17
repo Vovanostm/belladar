@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { PageData } from './$types';
 	import Header from '$lib/components/Header.svelte';
 	import Hero from '$lib/components/Hero.svelte';
 	import AboutUs from '$lib/components/AboutUs.svelte';
@@ -9,12 +10,14 @@
 	import Contacts from '$lib/components/Contacts.svelte';
 	import Blog from '$lib/components/Blog.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+
+	let { data }: { data: PageData } = $props();
 </script>
 
 <Header />
 <Hero />
 <AboutUs />
-<Catalog />
+<Catalog categories={data.catalogCategories} />
 <Novinki />
 <Decor />
 <Portfolio />

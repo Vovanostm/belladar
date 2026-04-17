@@ -4,7 +4,7 @@
 	import ArrowUpRightDiagonal from '$lib/components/icons/ArrowUpRightDiagonal.svelte';
 	import BlogCard from '$lib/components/molecules/BlogCard.svelte';
 	import { contactData } from '$lib/data/contacts';
-	import Phone from '$lib/components/icons/Phone.svelte';
+	import PhoneLink from '$lib/components/molecules/PhoneLink.svelte';
 
 	const portfolioItems = [
 		{
@@ -36,30 +36,30 @@
 	const blogPosts = [
 		{
 			id: '1',
-			slug: 'interior-trends-2026',
-			title: 'Тренды в интерьерном дизайне 2026',
-			heroImage: '/images/blog/trend-2026.jpg',
-			publishedAt: '01.03.2026'
+			slug: 'trends-2025',
+			title: 'Тренды интерьерного дизайна 2025',
+			heroImage: '/images/blog-rectangle-15.jpg',
+			publishedAt: '01.01.2025'
 		},
 		{
 			id: '2',
-			slug: 'furniture-care',
-			title: 'Как ухаживать за деревянной мебелью',
-			heroImage: '/images/blog/furniture-care.jpg',
-			publishedAt: '28.02.2026'
+			slug: 'choosing-furniture',
+			title: 'Как выбрать идеальную мебель для гостиной',
+			heroImage: '/images/blog-rectangle-16.jpg',
+			publishedAt: '15.12.2024'
 		},
 		{
 			id: '3',
 			slug: 'color-psychology',
 			title: 'Психология цвета в интерьере',
-			heroImage: '/images/blog/color-psychology.jpg',
-			publishedAt: '25.02.2026'
+			heroImage: '/images/about-image-1.jpg',
+			publishedAt: '05.12.2024'
 		}
 	];
 </script>
 
 <div
-	class="Complectation relative w-[1440px] min-h-[5100px] bg-white overflow-hidden mx-auto"
+	class="Complectation relative w-full max-w-[var(--max-width-screen)] min-h-[5100px] bg-white overflow-hidden mx-auto"
 	data-layer="complectation"
 	data-testid="complectation-page"
 >
@@ -285,13 +285,11 @@
 			</div>
 			<div data-layer="Frame 1040" class="Frame1040 inline-flex justify-start items-center gap-5">
 				{#each contactData.phones as phone (phone.tel)}
-					<a
-						href={`tel:${phone.tel}`}
+					<PhoneLink
+						display={phone.display}
+						tel={phone.tel}
 						class="py-2.5 rounded-[50px] flex justify-center items-center gap-[5px] text-slate-800 text-base font-normal leading-4 border border-slate-800 hover:text-accent hover:border-accent transition-colors no-underline"
-					>
-						<Phone class="w-4 h-4 shrink-0" />
-						<span>{phone.display}</span>
-					</a>
+					/>
 				{/each}
 			</div>
 			<a

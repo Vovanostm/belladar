@@ -8,14 +8,9 @@
 </script>
 
 <section
-	class="w-[1440px] h-[400px] relative overflow-hidden"
+	class="w-full max-w-[var(--max-width-screen)] mx-auto h-[400px] relative overflow-hidden"
 	data-layer="hero-image"
 	data-testid="news-hero"
 >
-	<img
-		src={imageUrl}
-		alt={imageAlt}
-		class="w-full h-full object-cover"
-		loading="eager"
-	/>
+	<img src={imageUrl} alt={imageAlt} class="w-full h-full object-cover" loading="eager" />
 </section>

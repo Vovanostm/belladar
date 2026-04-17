@@ -24,10 +24,10 @@
 	<meta name="description" content="Каталог брендов Belledar - мебель, декор, освещение" />
 </svelte:head>
 
-<Header />
+<Header theme="light" />
 
-<main class="min-h-screen bg-white" data-testid="brands-page">
-	<div class="w-full max-w-[1400px] mx-auto px-5 lg:px-[30px] py-10 lg:py-20">
+<main class="min-h-screen bg-white pt-[132px] lg:pt-[140px]" data-testid="brands-page">
+	<div class="w-full max-w-[var(--max-width-screen)] mx-auto px-5 lg:px-[30px] py-10 lg:py-20">
 		<h1
 			class="text-slate-800 text-[clamp(40px,10vw,80px)] font-normal font-['Zen_Antique'] leading-tight text-center mb-8"
 		>
@@ -66,7 +66,7 @@
 				<div class="mb-12">
 					<h3 class="text-orange-500 text-xl lg:text-2xl font-semibold mb-4">{letter}</h3>
 
-					<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-4">
+					<div class="grid grid-cols-1 lg:grid-cols-4 gap-x-8 gap-y-4">
 						{#each brands as brand (brand.id)}
 							<a
 								href="/brand/{brand.slug}"

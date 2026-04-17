@@ -10,6 +10,7 @@ const TOKEN_RE = /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$/;
 
 function mediaProxyEnabled(): boolean {
 	return isBitrixMediaProxyEnabled({
+		BITRIX24_MODE: env.BITRIX24_MODE,
 		BITRIX24_MEDIA_PROXY: env.BITRIX24_MEDIA_PROXY
 	});
 }

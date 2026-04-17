@@ -1,8 +1,7 @@
 ---
-tools: Read, Write, Edit, Glob, Grep, mcp__figma__*
 name: correction-loop
-model: sonnet
 description: Recursive correction orchestrator. Reads deviation reports from visual-validator, coordinates with component-builder and figma-analyzer, implements fix cycles until all sections pass (<2% diff). Maximum 5 iterations before escalation.
+mode: subagent
 ---
 
 # Correction Loop Orchestrator

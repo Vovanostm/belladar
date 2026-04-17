@@ -1,0 +1,26 @@
+{
+  "name": "belledar",
+  "version": "1.0.0",
+  "description": "Belledar storefront workspace: SvelteKit 2 and Svelte 5 runes, Bitrix24 catalog and orders, Redis-backed cache, Figma-to-Svelte pipeline, Playwright visual and e2e suites, and orchestration agents for implementation, planning, CI/CD, and visual QA.",
+  "author": {
+    "name": "Belledar"
+  },
+  "license": "MIT",
+  "keywords": [
+    "sveltekit",
+    "svelte-5",
+    "bitrix24",
+    "figma",
+    "playwright",
+    "tailwind-v4",
+    "ssr",
+    "e-commerce",
+    "multi-agent",
+    "visual-regression",
+    "hooks",
+    "mcp"
+  ],
+  "agents": ".cursor/agents",
+  "commands": ".cursor/commands",
+  "mcpServers": ".cursor/mcp.json"
+}

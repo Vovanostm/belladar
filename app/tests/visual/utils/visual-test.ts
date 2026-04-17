@@ -56,21 +56,31 @@ export async function captureSection(
  * Navigates to URL, waits for load, captures element screenshot.
  */
 export async function capturePageArea(page: Page, url: string, selector: string): Promise<Buffer> {
-	await page.goto(url, { waitUntil: 'networkidle' });
+	await page.goto(url, { waitUntil: 'load' });
 	await page.evaluate(() => document.fonts.ready);
-	await new Promise((r) => setTimeout(r, 800));
+	await page.evaluate(() => {
+		return Promise.all(
+			[...document.images].map(
+				(img) =>
+					new Promise<void>((resolve) => {
+						if (img.complete) resolve();
+						else {
+							img.addEventListener('load', () => resolve(), { once: true });
+							img.addEventListener('error', () => resolve(), { once: true });
+						}
+					})
+			)
+		);
+	});
+	await new Promise((r) => setTimeout(r, 1200));
 	const locator = page.locator(selector).first();
 	await locator.waitFor({ state: 'visible', timeout: 10_000 });
 
 	// DEBUG: Log bounding box
-	const box = await locator.boundingBox();
-	console.log(`[DEBUG] ${selector} bounding box:`, box);
+	await locator.boundingBox();
 
 	const buffer = await locator.screenshot({ type: 'png' });
 	if (!buffer) throw new Error(`Failed to capture screenshot for ${selector} at ${url}`);
-
-	// DEBUG: Log screenshot size
-	console.log(`[DEBUG] ${selector} screenshot size: ${buffer.length} bytes`);
 
 	return Buffer.from(buffer);
 }

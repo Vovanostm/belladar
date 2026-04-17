@@ -9,7 +9,12 @@ export interface BitrixProduct {
 	ID: string;
 	NAME: string;
 	PRICE: string;
+	PROPERTY_SLUG?: string;
 	DETAIL_PICTURE?: {
+		ID: string;
+		SRC: string;
+	};
+	PREVIEW_PICTURE?: {
 		ID: string;
 		SRC: string;
 	};
@@ -37,6 +42,15 @@ export interface BitrixSection {
 	NAME: string;
 	IBLOCK_SECTION_ID: string | null;
 	ACTIVE: 'Y' | 'N';
+	CODE?: string;
+	DETAIL_PICTURE?: {
+		ID: string;
+		SRC: string;
+	};
+	PREVIEW_PICTURE?: {
+		ID: string;
+		SRC: string;
+	};
 }
 
 export interface Category {
@@ -45,6 +59,7 @@ export interface Category {
 	parentId: string | null;
 	slug: string;
 	active: boolean;
+	image?: string;
 }
 
 export interface BlogPost {

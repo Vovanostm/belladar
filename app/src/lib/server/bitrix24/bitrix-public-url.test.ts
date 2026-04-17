@@ -39,7 +39,13 @@ describe('bitrix-public-url', () => {
 		expect(isBitrixMediaProxyEnabled({ BITRIX24_MEDIA_PROXY: '1' })).toBe(true);
 		expect(isBitrixMediaProxyEnabled({ BITRIX24_MEDIA_PROXY: 'true' })).toBe(true);
 		expect(isBitrixMediaProxyEnabled({ BITRIX24_MEDIA_PROXY: '0' })).toBe(false);
+		expect(isBitrixMediaProxyEnabled({ BITRIX24_MODE: 'production' })).toBe(true);
+		expect(isBitrixMediaProxyEnabled({ BITRIX24_MODE: 'PRODUCTION' })).toBe(true);
+		expect(
+			isBitrixMediaProxyEnabled({ BITRIX24_MODE: 'production', BITRIX24_MEDIA_PROXY: '0' })
+		).toBe(false);
 		expect(isBitrixMediaProxyEnabled({})).toBe(false);
+		expect(isBitrixMediaProxyEnabled({ BITRIX24_MODE: 'mock' })).toBe(false);
 	});
 
 	it('catalogMediaProxyPath builds query string', () => {

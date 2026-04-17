@@ -37,6 +37,9 @@ export async function callMockMethod(
 		case 'catalog.product.list':
 			return handleProductList(params);
 
+		case 'catalog.price.list':
+			return handlePriceList(params);
+
 		case 'catalog.product.get':
 			return handleProductGet(params);
 
@@ -58,6 +61,45 @@ export async function callMockMethod(
 		default:
 			throw new Error(`Mock method not implemented: ${method}`);
 	}
+}
+
+function handlePriceList(
+	params: Record<string, unknown>
+): BitrixApiResponse<{ prices: unknown[] }> {
+	const { filter = {} } = params as { filter?: Record<string, unknown> };
+	const f = filter as Record<string, unknown>;
+	const want = new Set<string>();
+	const at = f['@productId'];
+	if (Array.isArray(at)) {
+		for (const x of at) want.add(String(x));
+	}
+	const single = f.productId;
+	if (single != null) {
+		if (Array.isArray(single)) {
+			for (const x of single) want.add(String(x));
+		} else {
+			want.add(String(single));
+		}
+	}
+
+	const prices: Array<{
+		productId: number;
+		price: number;
+		currency: string;
+		catalogGroupId: number;
+	}> = [];
+	for (const p of mockProducts) {
+		if (want.size && !want.has(p.ID)) continue;
+		const pr = parseFloat(p.PRICE);
+		if (!Number.isFinite(pr)) continue;
+		prices.push({
+			productId: parseInt(p.ID, 10),
+			price: pr,
+			currency: 'RUB',
+			catalogGroupId: 1
+		});
+	}
+	return { result: { prices } };
 }
 
 function handleProductList(params: Record<string, unknown>): BitrixApiResponse<BitrixProduct[]> {
@@ -152,7 +194,7 @@ function handleProductDownload(params: Record<string, unknown>): { result: strin
 
 function handleSectionList(params: Record<string, unknown>): {
 	result: {
-		sections: Array<{ id: string; name: string; iblockSectionId: string | null; active: string }>;
+		sections: Array<Record<string, unknown>>;
 	};
 } {
 	const { filter = {} } = params as { filter?: Record<string, unknown> };
@@ -163,13 +205,28 @@ function handleSectionList(params: Record<string, unknown>): {
 		return true;
 	});
 
-	const sections = filtered.map((c) => ({
-		id: c.ID,
-		name: c.NAME,
-		iblockSectionId: c.IBLOCK_SECTION_ID,
-		active: c.ACTIVE,
-		code: c.CODE
-	}));
+	const sections = filtered.map((c) => {
+		const row: Record<string, unknown> = {
+			id: c.ID,
+			name: c.NAME,
+			iblockSectionId: c.IBLOCK_SECTION_ID,
+			active: c.ACTIVE,
+			code: c.CODE
+		};
+		if (c.DETAIL_PICTURE) {
+			row.detailPicture = {
+				id: c.DETAIL_PICTURE.ID,
+				src: c.DETAIL_PICTURE.SRC
+			};
+		}
+		if (c.PREVIEW_PICTURE) {
+			row.previewPicture = {
+				id: c.PREVIEW_PICTURE.ID,
+				src: c.PREVIEW_PICTURE.SRC
+			};
+		}
+		return row;
+	});
 	return { result: { sections } };
 }
 

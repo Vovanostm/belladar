@@ -1,8 +1,3 @@
-/* Load fonts first - Inter, Onest, and Zen Antique from Fontsource */
-@import '@fontsource/inter/400.css';
-@import '@fontsource/onest/400.css';
-@import '@fontsource/zen-antique/400.css';
-
 @import 'tailwindcss';
 @import './lib/styles/tokens.css';
 @import './lib/design-system.css';

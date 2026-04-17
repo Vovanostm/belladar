@@ -32,7 +32,7 @@
 </script>
 
 <section data-testid="about-us" data-layer="Frame 1073" class="py-10 lg:py-20 px-5">
-	<div class="max-w-[1400px] mx-auto">
+	<div class="max-w-[var(--max-width-screen)] mx-auto">
 		<!-- Label + Heading -->
 		<div class="mb-8 lg:mb-12">
 			<p class="text-[#d3d3d3] text-base lg:text-[32px] font-[Inter] mb-2">о нас</p>

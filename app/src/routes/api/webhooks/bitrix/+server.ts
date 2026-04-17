@@ -3,6 +3,9 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import * as cache from '$lib/server/cache/redis';
 import { CACHE_KEYS } from '$lib/server/cache/keys';
+import { logger } from '$lib/server/logger';
+
+const webhookLog = logger.child({ component: 'bitrix_webhook' });
 
 interface WebhookEvent {
 	event: string;
@@ -22,7 +25,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		secret.length !== expected.length ||
 		!timingSafeEqual(Buffer.from(secret, 'utf8'), Buffer.from(expected, 'utf8'))
 	) {
-		console.error('Invalid webhook secret');
+		webhookLog.warn('invalid_secret');
 		return json({ error: 'Unauthorized' }, { status: 401 });
 	}
 
@@ -38,13 +41,13 @@ export const POST: RequestHandler = async ({ request }) => {
 		return json({ error: 'Invalid payload' }, { status: 400 });
 	}
 
-	console.log('Webhook received:', event);
+	webhookLog.info({ event: event.event, entityId: event.data?.ID }, 'payload_accepted');
 
 	try {
 		await handleWebhookEvent(event);
 		return json({ success: true });
 	} catch (error: unknown) {
-		console.error('Webhook handler error:', error);
+		webhookLog.error({ err: error }, 'handler_error');
 		return json({ error: 'Internal error' }, { status: 500 });
 	}
 };
@@ -58,12 +61,12 @@ async function handleWebhookEvent(event: WebhookEvent): Promise<void> {
 		if (data.ID) {
 			await cache.invalidate(CACHE_KEYS.products.detail(String(data.ID)));
 		}
-		console.log(`Cache invalidated for product ${data.ID ?? 'all'}`);
+		webhookLog.info({ productId: data.ID ?? 'all' }, 'cache_product_invalidated');
 	}
 
 	// Category events
 	if (eventType.startsWith('CATALOG.SECTION')) {
 		await cache.invalidate(CACHE_KEYS.categories.all());
-		console.log('Cache invalidated for categories');
+		webhookLog.info('cache_categories_invalidated');
 	}
 }

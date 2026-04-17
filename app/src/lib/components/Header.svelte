@@ -5,8 +5,9 @@
 	import FavoriteBorder from '$lib/components/icons/FavoriteBorder.svelte';
 	import ShoppingCart from '$lib/components/icons/ShoppingCart.svelte';
 	import Hamburger from '$lib/components/icons/Hamburger.svelte';
-	import Phone from '$lib/components/icons/Phone.svelte';
+	import PhoneLink from '$lib/components/molecules/PhoneLink.svelte';
 	import MobileMenu from '$lib/components/MobileMenu.svelte';
+	import { contactData } from '$lib/data/contacts';
 
 	interface Props {
 		/** Theme variant for light/dark backgrounds. */
@@ -51,7 +52,7 @@
 
 <!-- Frame 1093: header_01 (top bar) + line-34 + header_02 (main nav) -->
 <header
-	class="absolute left-0 top-0 w-full max-w-[var(--max-width-screen)] flex flex-col z-30 {className}"
+	class="absolute left-1/2 top-0 w-full max-w-[var(--max-width-screen)] -translate-x-1/2 flex flex-col z-30 {className}"
 	data-testid="header"
 	data-layer="Frame 1093"
 >
@@ -62,16 +63,14 @@
 	>
 		<!-- Frame 1040: Phone numbers -->
 		<div data-layer="Frame 1040" class="frame-1040_01 flex justify-start items-center gap-[10px]">
-			<div class="frame-21_01 flex items-center gap-2">
-				<Phone class="w-4 h-4 shrink-0 opacity-70" />
-				<span class="text-xs font-[Inter] font-normal leading-3 {linkColor}">8 (985) 923 90 39</span
-				>
-			</div>
-			<div class="frame-22_01 flex items-center gap-2">
-				<Phone class="w-4 h-4 shrink-0 opacity-70" />
-				<span class="text-xs font-[Inter] font-normal leading-3 {linkColor}">8 (495) 923 90 39</span
-				>
-			</div>
+			{#each contactData.phones as phone (phone.tel)}
+				<PhoneLink
+					display={phone.display}
+					tel={phone.tel}
+					class="frame-21_01 flex items-center gap-2 text-xs font-[Inter] font-normal leading-3 {linkColor} hover:text-accent transition-colors no-underline"
+					iconClass="w-4 h-4 shrink-0 opacity-70"
+				/>
+			{/each}
 		</div>
 		<!-- Frame 1041: Utility links (flex-1, justify-end, gap 20px) -->
 		<div data-layer="Frame 1041" class="frame-1041 flex-1 flex justify-end items-center gap-5">

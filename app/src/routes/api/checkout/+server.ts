@@ -1,9 +1,8 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import * as orders from '$lib/server/bitrix24/orders';
 import { randomUUID } from 'node:crypto';
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, locals }) => {
 	try {
 		const { items, address, phone, email } = await request.json();
 
@@ -28,7 +27,7 @@ export const POST: RequestHandler = async ({ request }) => {
 			}
 		}
 
-		const bitrixOrder = await orders.createOrder({
+		const bitrixOrder = await locals.bitrix.orders.createOrder({
 			items,
 			address,
 			phone,
@@ -43,7 +42,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		});
 	} catch (error: unknown) {
 		const message = error instanceof Error ? error.message : 'Unknown error';
-		console.error('Checkout failed:', error);
+		locals.log.error({ err: error }, 'checkout_failed');
 		return json({ error: message }, { status: 500 });
 	}
 };

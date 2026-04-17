@@ -1,7 +1,6 @@
 ---
 name: storybook-author
 description: Creates Storybook stories for Svelte components, enabling isolated visual development and testing. Use this agent after components are built to create comprehensive stories with all visual variants.
-tools: Read, Write, StrReplace, Glob, Grep, Shell
 model: default
 ---
 

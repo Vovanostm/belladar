@@ -1,7 +1,6 @@
 ---
 name: html-analyzer
 description: Parses raw Figma HTML export to identify component boundaries, extract structure, and create component map for parallel reconstruction. Use when you need to analyze HTML export structure and segment it into Svelte components.
-tools: Read, Write, Shell, Grep
 model: default
 ---
 

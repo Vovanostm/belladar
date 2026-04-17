@@ -2,21 +2,21 @@
 
 E-commerce landing page built with SvelteKit 2.x, Svelte 5 (Runes), and Bitrix24 integration.
 
-**Live Demo**: [belledar.vercel.app](https://belledar.vercel.app) *(coming soon)*  
+**Live Demo**: [belledar.vercel.app](https://belledar.vercel.app) *(coming soon)*
 **Design Source**: [Figma Design](https://www.figma.com/design/DJBC63r2JueF1NbN1TxFzK/Untitled?node-id=1-247)
 
 ---
 
 ## Features
 
-✅ **Server-Side Rendering (SSR)** — Fast initial load, SEO-optimized  
-✅ **Bitrix24 Integration** — Product catalog, orders, real-time sync via webhooks  
-✅ **Redis Caching** — 15-30min TTL for fast page loads  
-✅ **Real-time Updates** — Webhook-based cache invalidation  
-✅ **TypeScript** — Full type safety with `@bitrix24/b24jssdk`  
-✅ **Responsive Design** — Mobile-first (375px-1920px)  
-✅ **Visual Testing** — Dual testing: regression (0.05%) + Figma validation (0.5%)  
-✅ **Component Library** — Storybook for isolated development  
+✅ **Server-Side Rendering (SSR)** — Fast initial load, SEO-optimized
+✅ **Bitrix24 Integration** — Product catalog, orders, real-time sync via webhooks
+✅ **Redis Caching** — 15-30min TTL for fast page loads
+✅ **Real-time Updates** — Webhook-based cache invalidation
+✅ **TypeScript** — Full type safety with `@bitrix24/b24jssdk`
+✅ **Responsive Design** — Mobile-first (375px-1920px)
+✅ **Visual Testing** — Dual testing: regression (0.05%) + Figma validation (0.5%)
+✅ **Component Library** — Storybook for isolated development
 
 ---
 
@@ -31,7 +31,8 @@ E-commerce landing page built with SvelteKit 2.x, Svelte 5 (Runes), and Bitrix24
 | **Backend Integration** | Bitrix24 REST API | SDK 1.x |
 | **Cache** | Redis (Upstash/Vercel KV) | 7+ |
 | **Testing** | Playwright, Vitest, Storybook | Latest |
-| **Deployment** | Vercel / Cloudflare | — |
+| **Production runtime** | `@sveltejs/adapter-node` | 5.x |
+| **Observability** | OpenTelemetry, Grafana, Loki, Tempo, Prometheus | Docker Compose |
 
 ---
 
@@ -40,42 +41,49 @@ E-commerce landing page built with SvelteKit 2.x, Svelte 5 (Runes), and Bitrix24
 ### Prerequisites
 
 - **Node.js** 20+ and pnpm 9+
-- **Bitrix24 account** with REST API access
-- **Redis instance** (Upstash free tier or Vercel KV)
+- **Bitrix24 account** with REST API access (optional if `BITRIX24_MODE=mock`)
+- **Redis** for production-like caching (optional locally; app falls back if unavailable)
 
 ### 1. Clone & Install
 
 ```bash
 git clone https://github.com/yourusername/belledar.git
-cd belledar
+cd belledar/app
 pnpm install
 ```
 
 ### 2. Configure Environment
 
 ```bash
-cp .env.template .env
+cp ../.env.template .env
 ```
 
-Edit `.env` and add your credentials:
+Edit `app/.env` and add your credentials:
+
+**Belledar Bitrix24 portal — incoming REST webhook (scopes + URL):** [DevOps → incoming webhook #6](https://b24-c6qply.bitrix24.ru/devops/edit/in-hook/6/)
 
 ```env
-# Get from Bitrix24: Настройки → Разработчикам → Входящие вебхуки
+# Paste the REST URL from the incoming webhook screen (must include catalog scope for the storefront)
 BITRIX24_WEBHOOK_URL=https://yourcompany.bitrix24.com/rest/123/abc/
 
 # Generate: openssl rand -hex 32
 BITRIX24_WEBHOOK_SECRET=your_secret_here
 
+# Trade catalog iblock passed to catalog.product.list / catalog.section.list (main products + sections).
+# Optional: app defaults to 14 if unset. Must be the product catalog iblock, not the offers (SKU) catalog.
+# BITRIX24_CATALOG_IBLOCK_ID=14
+
 # Get from Upstash console: https://console.upstash.com
 REDIS_URL=redis://default:password@host.upstash.io:6379
 ```
+
+**`BITRIX24_CATALOG_IBLOCK_ID` (product iblock):** Call `catalog.catalog.list` in the portal REST generator (or `pnpm run bitrix:test`). On this project’s Bitrix portal, two trade catalogs appear: **id 14 / iblockId 14** — «Товарный каталог CRM» (main products); **id 16 / iblockId 16** — «Товарный каталог CRM (предложения)» with **`productIblockId: 14`**. For the storefront, `filter.iblockId` must be **14** (the main product catalog). **Do not** set **16** here — that row is the **offers/SKU** catalog tied to products in **14**. If the grid is still empty with `14`, the cause is usually REST filters (`active`, `order`, section id), cache, or data — not the wrong iblock for this portal.
 
 **See [docs/bitrix/SETUP.md](docs/bitrix/SETUP.md) for detailed Bitrix24 setup instructions.**
 
 ### 3. Run Development Server
 
 ```bash
-cd app
 pnpm run dev
 ```
 
@@ -97,6 +105,11 @@ Open http://localhost:5674
 
 ```
 belledar/
+├── docker-compose.yml            # App + observability stack (web 8091, Grafana 8092)
+├── docker-compose.local-otel-ports.yaml  # Optional: expose OTLP on localhost for dev
+├── observability/                # Loki, Tempo, Promtail, Prometheus, Grafana provisioning
+├── scripts/
+│   └── deploy-remote.sh          # rsync + docker compose on a remote host
 ├── app/                          # SvelteKit application
 │   ├── src/
 │   │   ├── routes/              # File-based routing
@@ -141,14 +154,17 @@ belledar/
 ├── prd/                         # Product requirements
 │   ├── ARCHITECTURE.md
 │   ├── SPECS.md
-│   └── REQUIREMENTS.md
-├── .env.template                # Environment variables template
+│   ├── REQUIREMENTS.md
+│   └── LOGGING_AND_OBSERVABILITY_SPEC.md
+├── .env.template                # Environment variables template (copy to app/.env)
 └── README.md                    # This file
 ```
 
 ---
 
 ## Available Commands
+
+Run from `app/`:
 
 ```bash
 # Development
@@ -162,7 +178,14 @@ pnpm run check            # TypeScript + Svelte type check
 # Testing
 pnpm run test:unit        # Run Vitest unit tests
 pnpm run test:integration # Run Playwright integration tests
-pnpm run test:visual      # Run visual regression tests (regression + Figma)
+pnpm run test:e2e         # Fast E2E vs local dev (mock Bitrix); 2s Playwright timeouts; sample Bitrix routes only
+pnpm run test:e2e:sweep   # Full Bitrix matrix (mock), same specs as prod sweep
+pnpm run test:e2e:links   # click-internal-links only (longer timeouts)
+pnpm run test:e2e:prod    # Full sweep vs production URL (sets E2E_FULL_BITRIX_SWEEP=1; see below)
+pnpm run test:smoke:staging # E2E sweep vs staging URL (PLAYWRIGHT_STAGING_BASE_URL; server picks BITRIX24_MODE)
+pnpm run test:regression  # Dev vs dev-baseline screenshots (tests/regression; mobile 375 + desktop 1440)
+pnpm run test:figma-validation # Dev vs Figma export baselines (tests/figma-validation; same viewports)
+pnpm run test:visual      # regression then figma-validation (combined gate)
 pnpm run test:visual:update # Update visual test baselines
 
 # Storybook
@@ -171,9 +194,19 @@ pnpm run build-storybook  # Build Storybook for deployment
 
 # Bitrix24 Utilities
 pnpm run bitrix:test      # Test Bitrix24 connection
-pnpm run bitrix:sync      # Manual catalog sync (debug only)
-pnpm run cache:clear      # Clear Redis cache
+pnpm run cache:clear      # Clear Redis cache (when REDIS_URL is set)
 ```
+
+From the repo root, Docker Compose brings up the app and observability stack:
+
+```bash
+docker compose up -d --build
+```
+
+- App: http://localhost:8091  
+- Grafana: http://localhost:8092  
+
+To send traces from a **local** dev server into the compose collector, use the override file and set `OTEL_EXPORTER_OTLP_ENDPOINT` as described in `.env.template`.
 
 ---
 
@@ -220,10 +253,10 @@ touch app/src/lib/components/atoms/ProductCard.stories.svelte
   });
 </script>
 
-<Story name="Default" args={{ 
-  title: 'Modern Chair', 
-  price: 299, 
-  image: '/images/chair.jpg' 
+<Story name="Default" args={{
+  title: 'Modern Chair',
+  price: 299,
+  image: '/images/chair.jpg'
 }} />
 ```
 
@@ -235,7 +268,7 @@ import { test, expect } from '@playwright/test';
 
 test('ProductCard matches design', async ({ page }) => {
   await page.goto('http://localhost:6006/iframe.html?id=atoms-productcard--default');
-  
+
   await expect(page.locator('article')).toHaveScreenshot('product-card.png', {
     maxDiffPixels: 100, // 0.05% threshold
   });
@@ -249,13 +282,27 @@ pnpm run test:visual        # Visual regression
 pnpm run check              # Type check
 ```
 
+### Screenshot ownership and viewports
+
+| Script | Test dirs | Compared against |
+|--------|-----------|------------------|
+| `pnpm run test:regression` | `tests/regression/` | `tests/visual/fixtures/dev-baseline/{mobile,desktop}/*.png` |
+| `pnpm run test:figma-validation` | `tests/figma-validation/` | `tests/visual/fixtures/figma/{mobile,desktop}/*.png` |
+| `pnpm run test:visual` | both of the above | sequential |
+
+Playwright projects in `playwright.config.ts` use **375×667** (mobile) and **1440×900** (desktop) for these suites. For new Playwright specs, also validate the **1024px** boundary when layout behavior differs (see [AGENTS.md](AGENTS.md) responsive checklist). Update baselines deliberately: `UPDATE_SNAPSHOTS=1` only where your workflow documents it (e.g. `pnpm run test:storybook:update` for Storybook; regression/figma flows may use env on the specific `playwright test` invocation).
+
 ---
 
 ## Bitrix24 Integration
 
+**Incoming REST webhook (this project’s portal):** [b24-c6qply … in-hook/6](https://b24-c6qply.bitrix24.ru/devops/edit/in-hook/6/) — set **catalog** (and other required) permissions, copy the webhook URL into `BITRIX24_WEBHOOK_URL`, redeploy or restart the app, then clear cache if needed.
+
 ### Product Catalog
 
 Products are fetched from Bitrix24 via REST API and cached in Redis.
+
+**Catalog iblock (`BITRIX24_CATALOG_IBLOCK_ID`):** Use the **main product** trade catalog iblock for `catalog.product.list` and `catalog.section.list`. On [b24-c6qply …](https://b24-c6qply.bitrix24.ru/devops/edit/in-hook/6/) that is **14**; the **16** entry is offers (SKU, `productIblockId` → 14) and is not a drop-in substitute for the storefront. Omit the env var to use the code default (**14**).
 
 **Data flow:**
 1. User visits `/products`
@@ -296,62 +343,105 @@ Real-time cache invalidation via Bitrix24 outbound webhooks.
 
 ## Deployment
 
-### Vercel (Recommended)
+Production builds use **`@sveltejs/adapter-node`**. The default path in this repo is **Docker Compose** on your own host (VPS or local).
+
+### Docker Compose (recommended for VPS)
+
+1. Copy `.env.template` to `app/.env` and set production values (`BITRIX24_MODE=production`, `BITRIX24_WEBHOOK_URL`, `REDIS_URL`, etc.).
+2. From the repository root:
 
 ```bash
-# Install Vercel CLI
-pnpm add -g vercel
+docker compose up -d --build
+```
 
-# Login
-vercel login
+Published ports (host): **8091** web, **8092** Grafana. OpenTelemetry export is wired to the in-stack collector; do not expose OTLP ports publicly without TLS and auth.
 
-# Deploy
+### Remote deploy (rsync + compose)
+
+On your machine (SSH key to the server configured):
+
+```bash
+DEPLOY_HOST=<your-server-ip-or-hostname> ./scripts/deploy-remote.sh full
+```
+
+Commands: `sync` (copy `docker-compose.yml`, `observability/`, `app/` without `.env`), `up` (`docker compose up -d --build`), `status` (compose ps + HTTP checks with retries). Override `DEPLOY_USER`, `DEPLOY_REMOTE_SUBDIR` if needed.
+
+### Production smoke (Playwright, real Bitrix)
+
+Use this when the **deployed** app talks to **production** Bitrix (`BITRIX24_MODE=production` on the server). It runs the same route sweep as `tests/e2e/every-page.spec.ts` against your live `baseURL` (no mock, no local `vite`).
+
+```bash
 cd app
-vercel --prod
+PLAYWRIGHT_PROD_BASE_URL='http://YOUR_HOST:8091' pnpm run test:e2e:prod
 ```
 
-**Environment variables:**
-Add to Vercel dashboard → Settings → Environment Variables:
-- `BITRIX24_WEBHOOK_URL`
-- `BITRIX24_WEBHOOK_SECRET`
-- `REDIS_URL` or use Vercel KV
-
-**Adapter:**
-Already configured in `svelte.config.js`:
-```javascript
-import adapter from '@sveltejs/adapter-vercel';
-```
-
-### Cloudflare Pages
+**Staging smoke:** same sweep against a non-prod host; set `PLAYWRIGHT_STAGING_BASE_URL` (trailing slash optional). The server must already run with the intended `BITRIX24_MODE` and credentials — Playwright does not start Vite or override `BITRIX24_MODE`.
 
 ```bash
-# Install adapter
-pnpm add -D @sveltejs/adapter-cloudflare
-
-# Update svelte.config.js
-import adapter from '@sveltejs/adapter-cloudflare';
-
-# Deploy
-pnpm run build
-wrangler pages deploy .svelte-kit/cloudflare
+cd app
+PLAYWRIGHT_STAGING_BASE_URL='https://staging.example.com' pnpm run test:smoke:staging
 ```
 
-**Note:** Use `@upstash/redis` (HTTP-based) instead of `ioredis` for edge compatibility.
+**Blog/news:** if the portal has no active news posts, the default e2e behavior skips per-post `/news/{slug}` checks and does not require a non-empty blog API. To **fail** when there are zero posts (release gate), set `E2E_REQUIRE_BLOG_POSTS=1` for that run.
+
+**Optional internal-link crawl on prod/staging:** set `PLAYWRIGHT_INCLUDE_LINK_SMOKE=1` (second Playwright project in `playwright.prod.config.ts` / `playwright.staging.config.ts`). Locally use `pnpm run test:e2e:links`. Cap entry paths with `PLAYWRIGHT_LINK_SMOKE_MAX_ENTRIES` (positive integer).
+
+Use **HTTPS** and your public hostname when that is what customers use. The suite is long (all categories, brands, products, news); run from a trusted network and only with permission. HTML report: `app/playwright-report-prod/index.html` (production config) or `app/playwright-report-staging/index.html` (staging config).
+
+**Release-grade Bitrix coverage:** see [prd/SDD_BITRIX24_PRODUCTION_TESTING.md](prd/SDD_BITRIX24_PRODUCTION_TESTING.md) (spec-driven gates: staging vs mock, gaps, traceability).
+
+**Cursor / MCP / subagents (supervised passes):** For interactive browser validation, use the **Playwright MCP** server in Cursor (`browser_navigate`, `browser_snapshot`, etc.) or the **browser-visual-tester** / **qa-visual-performance** agents (see [.cursor/agents/orchestrator.md](.cursor/agents/orchestrator.md) — orchestrator sequences QA agents; it does not replace the scripted `test:e2e:prod` sweep). Typical flow: orchestrator classifies as a QA task → `qa-visual-performance` defines what to validate → `browser-visual-tester` or MCP executes against `PLAYWRIGHT_PROD_BASE_URL`.
+
+### Observability, logs, and access (no secrets in git)
+
+| Surface | URL / command | Purpose |
+|--------|----------------|--------|
+| **Web app (compose)** | Host port **8091** (e.g. `http://HOST:8091/`) | Storefront |
+| **Grafana** | Host port **8092** (e.g. `http://HOST:8092/`) | Dashboards, Explore (Loki, Tempo, Prometheus) |
+| **Stream logs** | `ssh USER@HOST` then `cd ~/belledar && docker compose logs -f web` | Live web container logs |
+| **Single container** | `docker logs -f belledar-web-1 --since 30m` | Same, by container name |
+| **Docker log file** | On server: `docker inspect belledar-web-1 --format '{{.LogPath}}'` | Raw JSON log path (read on host only) |
+
+**Grafana Explore → Loki (all web logs):**
+
+```text
+{compose_project="belledar", compose_service="web"}
+```
+
+Refine:
+
+- HTTP: `|= "http_request"` and optionally `| json`
+- Bitrix: `|= "bitrix_request"` or `bitrix_request_error`
+
+**Traces:** Grafana → Explore → **Tempo** — search by `trace_id` copied from JSON log lines when present.
+
+**Metrics:** Open pre-provisioned dashboards (HTTP, Bitrix, overview); series use labels such as `compose_service="web"`.
+
+**Logins and passwords (professional practice):**
+
+- **Nothing** in this repository stores production Grafana or Bitrix secrets. Set them only on the server (or your secret manager).
+- **Grafana:** Configure `GRAFANA_ADMIN_USER` and `GRAFANA_ADMIN_PASSWORD` in the environment used by `docker compose` on the host (see [.env.template](.env.template)). In production, set `GRAFANA_ANONYMOUS_ENABLED=false`. The admin password is chosen when you provision the stack; recover or rotate via your team’s password manager or server access policy — **do not** paste credentials into README, issues, or chat logs.
+- **Bitrix24:** `BITRIX24_WEBHOOK_URL` and related values live in **`app/.env` on the server**; `deploy-remote.sh` **does not** rsync `.env` (see [scripts/deploy-remote.sh](scripts/deploy-remote.sh)). Use Bitrix24’s admin UI to rotate webhooks if needed.
+- **SSH:** Use your normal `ssh USER@HOST` identity (keys), not a repo file.
+
+**Full spec:** [prd/LOGGING_AND_OBSERVABILITY_SPEC.md](prd/LOGGING_AND_OBSERVABILITY_SPEC.md).
+
+### Other hosts (Vercel, Cloudflare, etc.)
+
+The project is configured for **Node** (`adapter-node`). Edge or serverless targets require switching the SvelteKit adapter and often swapping Redis access (e.g. HTTP-based clients). Treat that as a separate integration.
 
 ---
 
 ## Performance
 
-### Benchmarks
+### Targets (tune per environment)
 
-| Metric | Target | Actual |
-|--------|--------|--------|
-| **First Load (SSR)** | < 2s | 1.2s |
-| **Time to Interactive** | < 3s | 2.1s |
-| **Lighthouse Score** | > 90 | 95 |
-| **Bundle Size** | < 100KB | 42KB |
-| **API Response (cached)** | < 100ms | 50ms |
-| **API Response (uncached)** | < 500ms | 280ms |
+| Metric | Target |
+|--------|--------|
+| **First Load (SSR)** | < 2s |
+| **LCP (mobile)** | < 1.5s where measured in CI/visual tests |
+| **API Response (cached)** | < 100ms |
+| **API Response (uncached)** | depends on Bitrix24 |
 
 ### Optimization Tips
 
@@ -418,6 +508,7 @@ Screenshot mismatch: 5.2% diff
 - **[docs/plans/](docs/plans/)** — Design documents and architectural decisions
 - **[prd/ARCHITECTURE.md](prd/ARCHITECTURE.md)** — System architecture
 - **[prd/SPECS.md](prd/SPECS.md)** — Behavioral specifications
+- **[prd/LOGGING_AND_OBSERVABILITY_SPEC.md](prd/LOGGING_AND_OBSERVABILITY_SPEC.md)** — Logging, metrics, traces, Grafana
 
 ---
 
@@ -425,7 +516,7 @@ Screenshot mismatch: 5.2% diff
 
 1. Fork the repository
 2. Create feature branch: `git checkout -b feature/amazing-feature`
-3. Make changes and test: `pnpm run check && pnpm run test:visual`
+3. Make changes and test from `app/`: `pnpm run check && pnpm run test:visual`
 4. Commit: `git commit -m "feat: add amazing feature"`
 5. Push: `git push origin feature/amazing-feature`
 6. Open Pull Request

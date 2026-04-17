@@ -4,7 +4,6 @@ import { createRestBitrixRepository } from './rest-bitrix-repository';
 import { buildPictureDelivery, type BitrixPublicEnv } from './bitrix-public-url';
 
 export type BitrixRepositoryEnv = BitrixPublicEnv & {
-	BITRIX24_MODE?: string;
 	BITRIX24_BLOG_SOURCE?: string;
 	BITRIX24_NEWS_IBLOCK_ID?: string;
 };

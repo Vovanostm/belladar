@@ -24,6 +24,8 @@ build/
 _audit-reports/
 test-results/
 playwright-report/
+playwright-report-prod/
+playwright-report-staging/
 
 # Temporary comparison images
 *-diff.png
@@ -32,3 +34,22 @@ playwright-report/
 
 # Local MCP configuration
 .cursor/mcp.json
+
+# Local AI orchestration scratch
+.ai/memory/
+
+# Local tooling / editor metadata
+.mindmodel/
+.opencode/
+opencode.json
+
+# Ad-hoc local QA captures (repo root)
+.qa-*.png
+
+# Local Docker Compose overrides
+docker-compose.local*.yaml
+
+# Env at repo root (app/.env covered by app/.gitignore)
+.env
+.env.*
+!.env.template

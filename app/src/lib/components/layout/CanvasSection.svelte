@@ -29,7 +29,7 @@
 <!-- Responsive outer container -->
 <div class="w-full {bgColor}">
 	<!-- Centered container with max-width -->
-	<div class="max-w-[1440px] mx-auto px-5 lg:px-0">
+	<div class="max-w-[var(--max-width-screen)] mx-auto">
 		<!-- Fixed canvas with absolute positioning context -->
 		<div class="relative w-full {className}" style={heightStyle}>
 			{@render children()}

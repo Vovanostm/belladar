@@ -12,10 +12,10 @@
 	<meta name="description" content={data.brand.description} />
 </svelte:head>
 
-<Header />
+<Header theme="light" />
 
 <main data-testid="brand-detail-page" class="min-h-screen">
-	<div class="w-full max-w-[1400px] mx-auto px-5 lg:px-[30px] py-10 lg:py-20">
+	<div class="w-full max-w-[var(--max-width-screen)] mx-auto px-5 lg:px-[30px] py-10 lg:py-20">
 		<div class="text-slate-800/50 text-sm lg:text-base mb-8">
 			<a href="/brands" class="hover:text-slate-800">Бренды</a> / {data.brand.name}
 		</div>

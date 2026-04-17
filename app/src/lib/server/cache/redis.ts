@@ -1,4 +1,7 @@
 import Redis from 'ioredis';
+import { logger } from '$lib/server/logger';
+
+const cacheLog = logger.child({ component: 'redis' });
 
 const redisUrl = process.env.REDIS_URL;
 
@@ -9,12 +12,12 @@ const redis = redisUrl
 				const delay = Math.min(times * 50, 2000);
 				return delay;
 			}
-	  })
+		})
 	: null;
 
 if (redis) {
 	redis.on('error', (err) => {
-		console.error('Redis error:', err.message);
+		cacheLog.error({ err }, 'connection_error');
 	});
 }
 
@@ -33,7 +36,7 @@ export async function getCached<T>(
 			return JSON.parse(cached) as T;
 		}
 	} catch (error) {
-		console.error(`Redis GET error for key ${key}:`, error);
+		cacheLog.error({ err: error, key }, 'get_error');
 	}
 
 	const data = await fetcher();
@@ -41,7 +44,7 @@ export async function getCached<T>(
 	try {
 		await redis.setex(key, ttlSeconds, JSON.stringify(data));
 	} catch (error) {
-		console.error(`Redis SET error for key ${key}:`, error);
+		cacheLog.error({ err: error, key }, 'set_error');
 	}
 
 	return data;
@@ -57,14 +60,14 @@ export async function invalidate(pattern: string): Promise<void> {
 			const keys = await redis.keys(pattern);
 			if (keys.length > 0) {
 				await redis.del(...keys);
-				console.log(`Deleted ${keys.length} keys matching ${pattern}`);
+				cacheLog.info({ keyCount: keys.length, pattern }, 'keys_deleted');
 			}
 		} else {
 			await redis.del(pattern);
-			console.log(`Deleted key: ${pattern}`);
+			cacheLog.info({ pattern }, 'key_deleted');
 		}
 	} catch (error) {
-		console.error(`Redis invalidation error for ${pattern}:`, error);
+		cacheLog.error({ err: error, pattern }, 'invalidation_error');
 	}
 }
 

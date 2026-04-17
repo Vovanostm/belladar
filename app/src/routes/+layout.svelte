@@ -1,16 +1,27 @@
 <script lang="ts">
+	import { setContext } from 'svelte';
+	import '@fontsource/inter/400.css';
+	import '@fontsource/onest/400.css';
+	import '@fontsource/zen-antique/400.css';
 	import '../app.css';
+	import CopyNotice from '$lib/components/CopyNotice.svelte';
+	import { COPY_NOTICE, type CopyNoticeFn } from '$lib/copy-notice-context';
 
-	// Font preload URLs — Vite resolves at build time for correct hashed paths
-	import onestFont from '@fontsource/onest/files/onest-cyrillic-400-normal.woff2?url';
-	import interFont from '@fontsource/inter/files/inter-cyrillic-400-normal.woff2?url';
-	import zenAntiqueFont from '@fontsource/zen-antique/files/zen-antique-2-400-normal.woff2?url';
+	let noticeOpen = $state(false);
+	let noticeMessage = $state('');
+	let noticeTimer: ReturnType<typeof setTimeout> | null = null;
+
+	const showCopyNotice: CopyNoticeFn = (message: string) => {
+		noticeMessage = message;
+		noticeOpen = true;
+		if (noticeTimer) clearTimeout(noticeTimer);
+		noticeTimer = setTimeout(() => {
+			noticeOpen = false;
+		}, 2800);
+	};
+
+	setContext(COPY_NOTICE, showCopyNotice);
 </script>
 
-<svelte:head>
-	<link rel="preload" href={onestFont} as="font" type="font/woff2" crossorigin="anonymous" />
-	<link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin="anonymous" />
-	<link rel="preload" href={zenAntiqueFont} as="font" type="font/woff2" crossorigin="anonymous" />
-</svelte:head>
-
+<CopyNotice open={noticeOpen} message={noticeMessage} />
 <slot />
