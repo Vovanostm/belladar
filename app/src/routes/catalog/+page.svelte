@@ -52,15 +52,6 @@
 		<!-- Divider -->
 		<div class="border-t border-[var(--color-divider)] mb-8 lg:mb-10"></div>
 
-		<!-- Categories Label -->
-		<div class="mb-4 lg:mb-6">
-			<span
-				class="text-[length:var(--text-lg)] lg:text-[length:var(--text-xl)] font-normal font-[family-name:var(--font-family-secondary)] text-[var(--color-mid-gray)] tracking-tight lg:tracking-[-0.5px]"
-			>
-				категории
-			</span>
-		</div>
-
 		<!-- Category Carousel (horizontal scroll mobile, grid desktop) -->
 		<div
 			class="mb-6 lg:mb-8 overflow-x-auto lg:overflow-visible scrollbar-hide -mx-[var(--container-padding-x)] px-[var(--container-padding-x)] lg:mx-0 lg:px-0"
@@ -76,6 +67,15 @@
 					</div>
 				{/each}
 			</div>
+		</div>
+
+		<!-- Categories Label (after tiles, before filters per Figma y:326) -->
+		<div class="mb-4 lg:mb-6 mt-2">
+			<span
+				class="text-[length:var(--text-lg)] lg:text-[length:var(--text-xl)] font-normal font-[family-name:var(--font-family-secondary)] text-[var(--color-mid-gray)] tracking-tight lg:tracking-[-0.5px]"
+			>
+				категории
+			</span>
 		</div>
 
 		<!-- Filters Bar -->
