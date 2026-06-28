@@ -2,6 +2,12 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+if [[ -f "${ROOT}/.env.deploy" ]]; then
+	set -a
+	# shellcheck disable=SC1091
+	source "${ROOT}/.env.deploy"
+	set +a
+fi
 DEPLOY_USER="${DEPLOY_USER:-vovanostm}"
 DEPLOY_HOST="${DEPLOY_HOST:-}"
 RDS="${DEPLOY_REMOTE_SUBDIR:-belledar}"

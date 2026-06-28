@@ -29,7 +29,7 @@
 <main class="min-h-screen bg-white pt-[132px] lg:pt-[140px]" data-testid="brands-page">
 	<div class="w-full max-w-[var(--max-width-screen)] mx-auto px-5 lg:px-[30px] py-10 lg:py-20">
 		<h1
-			class="text-slate-800 text-[clamp(40px,10vw,80px)] font-normal font-['Zen_Antique'] leading-tight text-center mb-8"
+			class="text-slate-800 text-[clamp(40px,10vw,80px)] font-normal font-['Zen_Antique'] lg:font-['Onest'] lg:font-semibold leading-tight text-center mb-8"
 		>
 			Бренды
 		</h1>
@@ -83,7 +83,7 @@
 		<div class="mb-20">
 			<div class="mb-8">
 				<h2
-					class="text-slate-800 text-[clamp(40px,10vw,80px)] font-normal font-['Zen_Antique'] leading-tight"
+					class="text-slate-800 text-[clamp(40px,10vw,80px)] font-normal font-['Zen_Antique'] lg:font-['Onest'] lg:font-semibold leading-tight"
 				>
 					Блог
 				</h2>

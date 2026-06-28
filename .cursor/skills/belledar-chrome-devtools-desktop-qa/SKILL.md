@@ -1,10 +1,6 @@
 ---
 name: belledar-chrome-devtools-desktop-qa
-description: >-
-  QA live sites with Chrome DevTools MCP at desktop viewport (multi-column
-  layouts, hover, performance traces, Lighthouse desktop) and cross-check
-  against Figma desktop frames. Use for ≥1024px behavior and wide layouts on
-  Belledar or similar stacks.
+description: "QA live sites with Chrome DevTools MCP at desktop viewport (multi-column layouts, hover, performance traces, Lighthouse desktop) and cross-check against Figma desktop frames. Use for \u22651024px behavior and wide layouts on Belledar or similar stacks."
 ---
 
 # Belledar Chrome DevTools MCP — desktop QA

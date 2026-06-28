@@ -3,25 +3,10 @@
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import ProductCard from '$lib/components/ProductCard.svelte';
-	import CategoryTile from '$lib/components/CategoryTile.svelte';
+	import CategoryTilesGrid from '$lib/components/CategoryTilesGrid.svelte';
 	import CatalogFilters from '$lib/components/CatalogFilters.svelte';
 
 	let { data }: { data: PageData } = $props();
-
-	const getCategoryBreadcrumb = (): string => {
-		if (!data.activeFilters.category) return 'Каталог';
-		const category = data.categories.find((c) => c.id === data.activeFilters.category);
-		if (!category) return 'Каталог';
-
-		const parent = category.parentId
-			? data.categories.find((c) => c.id === category.parentId)
-			: null;
-
-		if (parent) {
-			return `Каталог / ${parent.name} / ${category.name}`;
-		}
-		return `Каталог / ${category.name}`;
-	};
 </script>
 
 <svelte:head>
@@ -36,47 +21,46 @@
 		class="w-full max-w-[var(--max-width-screen)] mx-auto px-[var(--container-padding-x)] lg:px-[30px] py-[var(--section-padding-y-fluid)]"
 	>
 		<!-- Title & Breadcrumb -->
-		<div class="mb-10 lg:mb-16 text-center lg:text-left">
-			<h1
-				class="text-[var(--color-primary-dark)] text-[length:var(--text-h1-fluid)] font-normal font-[family-name:var(--font-family-display)] leading-[var(--leading-tight)] mb-3 lg:mb-4"
-			>
-				Каталог
-			</h1>
-			<div
-				class="text-[var(--color-mid-gray)] text-[length:var(--text-sm)] lg:text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] leading-[var(--leading-relaxed)] tracking-[var(--tracking-xs)]"
-			>
-				{getCategoryBreadcrumb()}
+		<div class="mb-6 lg:mb-10">
+			<div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 lg:gap-8">
+				<div class="text-center lg:text-left">
+					<h1
+						class="text-[var(--color-primary-dark)] text-[length:var(--text-4xl)] font-normal font-[family-name:var(--font-family-display)] leading-[var(--leading-tight)] mb-3 lg:mb-4"
+					>
+						Каталог
+					</h1>
+					<div
+						class="text-[var(--color-mid-gray)] text-[length:var(--text-sm)] lg:text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] leading-[var(--leading-relaxed)] tracking-[var(--tracking-xs)]"
+					>
+						Каталог / Мебель / Этажерки
+					</div>
+				</div>
+				<!-- Categories label top right (Figma y:34) -->
+				<span
+					class="hidden lg:inline-block text-[length:var(--text-xl)] font-normal font-[family-name:var(--font-family-secondary)] text-[var(--color-mid-gray)] tracking-[-0.5px]"
+				>
+					категории
+				</span>
 			</div>
 		</div>
 
 		<!-- Divider -->
 		<div class="border-t border-[var(--color-divider)] mb-8 lg:mb-10"></div>
 
-		<!-- Category Carousel (horizontal scroll mobile, grid desktop) -->
-		<div
-			class="mb-6 lg:mb-8 overflow-x-auto lg:overflow-visible scrollbar-hide -mx-[var(--container-padding-x)] px-[var(--container-padding-x)] lg:mx-0 lg:px-0"
-		>
-			<div
-				class="flex lg:grid lg:grid-cols-5 gap-[var(--space-filter-gap)] lg:gap-5 pb-2 lg:pb-0 snap-x snap-mandatory lg:snap-none"
-			>
-				{#each data.categories as category (category.id)}
-					<div
-						class="shrink-0 lg:shrink w-[min(264px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-auto min-w-0 snap-start"
-					>
-						<CategoryTile {category} active={category.id === data.activeFilters.category} />
-					</div>
-				{/each}
-			</div>
+		<!-- Category Tiles Grid (5x2 visual grid) -->
+		<div class="mb-6 lg:mb-8">
+			<CategoryTilesGrid
+				categories={data.categories}
+				activeCategoryId={data.activeFilters.category}
+			/>
 		</div>
 
-		<!-- Categories Label (after tiles, before filters per Figma y:326) -->
-		<div class="mb-4 lg:mb-6 mt-2">
-			<span
-				class="text-[length:var(--text-lg)] lg:text-[length:var(--text-xl)] font-normal font-[family-name:var(--font-family-secondary)] text-[var(--color-mid-gray)] tracking-tight lg:tracking-[-0.5px]"
-			>
-				категории
-			</span>
-		</div>
+		<!-- Middle "категории" label (Figma y:326) -->
+		<span
+			class="hidden lg:inline-block text-[32px] font-normal font-[family-name:var(--font-family-secondary)] text-[var(--color-mid-gray)] tracking-[-1.28px]"
+		>
+			категории
+		</span>
 
 		<!-- Filters Bar -->
 		<div class="mb-6 lg:mb-8">

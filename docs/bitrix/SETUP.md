@@ -53,6 +53,11 @@ Select the following permissions (checkboxes):
 - ✅ `catalog` — Доступ к каталогу продукции (Product catalog access)
   - Required for: `catalog.product.list`, `catalog.product.get`, `catalog.section.list`
 
+**Iblock (Инфоблоки):**
+- ✅ `iblock` — Доступ к инфоблокам (Iblock access)
+  - Required for: `iblock.element.list`, `iblock.section.list`
+  - Needed for: Blog/news, brands, and other iblock-based content
+
 **Sales (Продажи):**
 - ✅ `sale` — Управление заказами (Order management)
   - Required for: `sale.order.add`, `sale.order.get`
@@ -382,13 +387,129 @@ Product properties allow you to add custom fields like Color, Material, Size.
 - **Тип**: Список (List)
 - **Значения**: IKEA, Mebelshop, Custom, etc.
 
-**Property settings to enable:**
-- ✅ **Обязательное** (Required) — only for critical fields
-- ✅ **Множественное** (Multiple) — if user can select multiple values
-- ✅ **Показать в фильтре каталога товаров** (Show in catalog filter)
-- ✅ **Участвует в поиске** (Participates in search)
+### 4.4 Добавление свойства БРЕНД и значений
 
-### 4.4 Add Products
+Для отображения брендов в каталоге товаров необходимо создать свойство типа "Список" и заполнить его значениями.
+
+#### 4.4.1 Навигация к настройкам свойств товаров
+
+1. **Верхнее меню** → **"Сайты и Магазины"** (Sites and Stores)
+2. **Раздел** → **"Товары и Склады"** (Products and Warehouses)
+3. **Кнопка** → **"Настройки"** (Settings)
+4. **Секция** → **"Товарный каталог"** (Product catalog)
+5. **Пункт** → **"Свойства товаров"** (Product properties)
+
+#### 4.4.2 Создание свойства БРЕНД
+
+Нажмите **"Свойство"** (Create property), затем **"Добавить"** (Add) и заполните форму:
+
+**Основные настройки:**
+- **Название** (Name): `Бренд`
+- **Символьный код** (Symbolic code): `BRAND` (только латиница!)
+- **Тип** (Type): **Список** (List)
+- **Активность** (Active): ✅ установлено
+- **Обязательное** (Required): ⬜ (по желанию)
+
+**Настройки списка:**
+- **Варианты значений** (List values): Перечисляем возможные бренды (один на строке)
+
+#### 4.4.3 Добавление значений брендов
+
+**Вариант А: Через интерфейс**
+
+В поле **"Варианты значений"** введите названия брендов, по одному на строку:
+
+```
+IKEA
+Mebelshop
+Hoff
+Lazurit
+Askona
+Sheffilton
+TetChair
+Duorest
+Duofa
+Comedy
+KULIK SYSTEM
+Nurus
+Vix
+M-Klass
+Mebelesse
+VM Holding
+Mak Martin
+Pulsar
+Doctor Slack
+DUO
+```
+
+**Вариант Б: Через Excel-импорт**
+
+1. Создайте CSV-файл со столбцами:
+```csv
+Название;Символьный код;Сортировка
+IKEA;ikea;100
+Mebelshop;mebelshop;200
+Hoff;hoff;300
+```
+
+2. В настройках свойства перейдите во вкладку **"Значения списка"**
+3. Нажмите **"Импорт из CSV"** и загрузите файл
+
+#### 4.4.4 Дополнительные настройки свойства
+
+Убедитесь, что следующие опции установлены:
+
+- ✅ **Показывать в интернет-магазине** (Show in online store)
+- ✅ **Значения участвуют в поиске** (Values participate in search)
+- ⬜ **Множественное** (Multiple) — установите, если товар может иметь несколько брендов
+- ⬜ **Доступен для фильтра** (Available for filter) — рекомендуется для фильтрации по брендам
+
+#### 4.4.5 Применение брендов к товарам
+
+После создания свойства:
+
+1. Откройте любой товар в каталоге
+2. Перейдите на вкладку **"Свойства"** (Properties)
+3. В поле **"Бренд"** выберите значение из выпадающего списка
+4. Сохраните товар
+
+**Массовое применение:**
+
+Для применения бренда к нескольким товарам:
+1. В каталоге товаров выберите товары чекбоксами
+2. Нажмите **"Действия"** (Actions) → **"Изменить"** (Edit)
+3. Выберите свойство **"Бренд"** и укажите значение
+4. Примените изменения
+
+#### 4.4.6 Проверка через API
+
+После добавления брендов к товарам проверьте, что они возвращаются в API:
+
+```bash
+cd app
+node -e "
+require('dotenv/config');
+const url = process.env.BITRIX24_WEBHOOK_URL + 'catalog.product.list.json';
+fetch(url + '?START=0&FILTER[iblockId]=14&SELECT[]=id&SELECT[]=name&SELECT[]=property_BRAND')
+  .then(r => r.json())
+  .then(d => {
+    d.result.forEach(p => {
+      console.log(p.name, '→ Brand:', p.property_BRAND ? p.property_BRAND.value : 'N/A');
+    });
+  });
+"
+```
+
+**Пример ответа:**
+```
+Современный деревянный стул → Brand: IKEA
+Офисное кресло → Brand: Askona
+Раскладной диван → Brand: Hoff
+```
+
+---
+
+### 4.5 Добавление товаров
 
 Now you can add products to your catalog.
 
@@ -584,6 +705,106 @@ If your team needs updated documentation:
 
 ---
 
+## Step 5a: Create Brands Infoblock (Optional)
+
+**What:** Brands infoblock allows you to manage brand information (name, description, logo, founding year, country) separately from product catalog properties. Useful for richer brand pages with dedicated content.
+
+### 5a.1 Access Infoblocks
+
+**Navigation:**
+1. **Top menu** → **"Сайты и Магазины"** (Sites and Stores)
+2. **Section** → **"Настройки"** (Settings)
+3. **Click** → **"Инфоблоки"** (Iblocks)
+4. **Click** → **"Добавить инфоблок"** (Add iblock)
+
+### 5a.2 Configure Brands Iblock
+
+**General settings:**
+- **Название** (Name): `Бренды` (Brands)
+- **Символьный код** (Symbolic code): `brands` (Latin only, lowercase)
+- **Тип инфоблока** (Iblock type): Select **"Контент"** (Content) or create new type
+- **Активность** (Active): ✅ Check
+
+**Additional settings tab:**
+- **Индексировать элементы для модуля поиска** (Index elements for search): ✅ Check
+- **Показывать разделы инфоблока** (Show iblock sections): ⬜ Uncheck (flat list)
+
+### 5a.3 Add Brand Properties (Optional)
+
+Create custom properties for richer brand data:
+
+**A) Logo (Логотип)**
+- **Название**: Логотип
+- **Символьный код**: `LOGO`
+- **Тип**: Файл (File)
+- ✅ **Показывать в интернет-магазине**
+
+**B) Founding Year (Год основания)**
+- **Название**: Год основания
+- **Символьный код**: `FOUNDED_YEAR`
+- **Тип**: Число (Number)
+
+**C) Country (Страна)**
+- **Название**: Страна
+- **Символьный код**: `COUNTRY`
+- **Тип**: Список (List)
+- **Значения**: Швеция, Италия, Германия, Россия, Китай, США
+
+**D) Featured (Рекомендуемый)**
+- **Название**: Рекомендуемый
+- **Символьный код**: `FEATURED`
+- **Тип**: Да/Нет (Yes/No)
+
+### 5a.4 Add Brands
+
+**Navigation:**
+1. Go to your new **Бренды** iblock
+2. Click **"Добавить элемент"** (Add element)
+
+**Brand fields:**
+- **Название** (Name): e.g., `IKEA`
+- **Символьный код** (Code): `ikea` (auto-generated)
+- **Описание** (Description): Full HTML description of the brand
+- **Детальная картинка** (Detail picture): Brand logo (recommended 200x100px, PNG with transparency)
+- **Активность** (Active): ✅ Check
+
+**Properties:**
+- Fill in Logo, Founding Year, Country as needed
+- Set Featured = Yes for brands to show on homepage
+
+### 5a.5 Find Iblock ID
+
+**Option A: From URL**
+1. Open the brands iblock in edit mode
+2. Look at the URL: `https://yourcompany.bitrix24.ru/bitrix/admin/iblock_edit.php?IBLOCK_ID=42&type=content`
+3. The `IBLOCK_ID=42` is your brands iblock ID
+
+**Option B: From API**
+```bash
+node -e "
+require('dotenv/config');
+const url = process.env.BITRIX24_WEBHOOK_URL + 'iblock.list.json';
+fetch(url).then(r => r.json()).then(d => {
+  d.result.forEach(ib => console.log(ib.ID, '-', ib.NAME, '(', ib.IBLOCK_TYPE_ID, ')'));
+});
+"
+```
+
+### 5a.6 Configure Environment
+
+Add to `.env`:
+
+```env
+# Brands iblock (optional - without this, brands are extracted from product properties)
+BITRIX24_BRANDS_IBLOCK_ID=42
+```
+
+The brands will now be fetched from the dedicated iblock instead of being derived from product brand properties.
+
+**Note:** If `BITRIX24_BRANDS_IBLOCK_ID` is not set, the application falls back to extracting brands from product catalog properties (original behavior).
+
+---
+
 ## Step 6: Verify Complete Setup
 
 ### Checklist
@@ -595,6 +816,7 @@ If your team needs updated documentation:
 - [ ] At least 5 test products added (with images and prices)
 - [ ] Test API call returns products
 - [ ] Webhook test: update product → cache cleared
+- [ ] **Optional:** Brands iblock created and `BITRIX24_BRANDS_IBLOCK_ID` set
 
 ### Environment Variables Summary
 
@@ -607,6 +829,13 @@ BITRIX24_WEBHOOK_SECRET=7f3a9b2c4e1d8f0a...
 
 # Trade catalog product iblock (must match productIblockId from catalog.catalog.list for your store)
 BITRIX24_CATALOG_IBLOCK_ID=23
+
+# Optional: Brands infoblock (uses product properties if not set)
+# BITRIX24_BRANDS_IBLOCK_ID=42
+
+# Blog/news (optional)
+# BITRIX24_BLOG_SOURCE=bitrix
+# BITRIX24_NEWS_IBLOCK_ID=42
 
 # Redis
 REDIS_URL=redis://default:password@host:6379

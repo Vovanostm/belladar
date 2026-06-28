@@ -1,9 +1,6 @@
 ---
 name: belledar-bitrix24-api
-description: >-
-  Work with Belledar’s Bitrix24 REST integration (incoming webhooks, catalog,
-  orders, env, SDK quirks). Use when touching app/src/lib/server/bitrix24,
-  BITRIX24_* env, catalog or order APIs, or debugging empty catalog vs live portal.
+description: "Work with Belledar\u2019s Bitrix24 REST integration (incoming webhooks, catalog, orders, env, SDK quirks). Use when touching app/src/lib/server/bitrix24, BITRIX24_* env, catalog or order APIs, or debugging empty catalog vs live portal."
 ---
 
 # Belledar Bitrix24 REST API

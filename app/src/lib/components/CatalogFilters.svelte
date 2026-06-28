@@ -1,6 +1,16 @@
 <script lang="ts">
 	import { base } from '$app/paths';
+	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	import FilterAlt from './icons/FilterAlt.svelte';
+
+	type OptionValue = string | { id: string; name: string } | { value: string; label: string };
+
+	interface FilterChip {
+		key: string;
+		label: string;
+		options?: OptionValue[];
+		isClear?: boolean;
+	}
 
 	interface Props {
 		activeFilters: {
@@ -24,9 +34,47 @@
 		{ value: 'price_desc', label: 'По убыванию цены' }
 	];
 
+	// Filter chips as per Figma y:419
+	const filterChips: FilterChip[] = [
+		{ key: 'brand', label: 'Бренд', options: brands },
+		{ key: 'category', label: 'Мебель', options: categories },
+		{ key: 'color', label: 'Цвет', options: colors },
+		{ key: 'tags', label: 'Метки', options: tagsList },
+		{ key: 'sort', label: 'По популярности', options: sortOptions },
+		{ key: 'clear', label: 'Очистить фильтры', isClear: true }
+	];
+
+	let expandedChip = $state<string | null>(null);
+
+	const isChipActive = (key: string) => {
+		if (key === 'brand') return !!activeFilters.brand;
+		if (key === 'category') return !!activeFilters.category;
+		if (key === 'color') return !!activeFilters.color;
+		if (key === 'tags') return !!activeFilters.tags;
+		if (key === 'sort') return activeFilters.sort !== 'popularity';
+		return false;
+	};
+
+	const toggleChip = (key: string) => {
+		expandedChip = expandedChip === key ? null : key;
+	};
+
+	const getOptionValue = (option: OptionValue): string => {
+		if (typeof option === 'string') return option;
+		if ('value' in option) return option.value;
+		if ('id' in option) return option.id;
+		return String(option);
+	};
+
+	const getOptionLabel = (option: OptionValue): string => {
+		if (typeof option === 'string') return option;
+		if ('label' in option) return option.label;
+		if ('name' in option) return option.name;
+		return String(option);
+	};
+
 	const updateFilter = (key: string, value: string | null) => {
-		// eslint-disable-next-line svelte/prefer-svelte-reactivity -- progressive enhancement via full page reload
-		const params = new URLSearchParams(window.location.search);
+		const params = new SvelteURLSearchParams(window.location.search);
 		if (value) {
 			params.set(key, value);
 		} else {
@@ -38,77 +86,62 @@
 </script>
 
 <div
-	class="flex flex-nowrap lg:flex-wrap gap-[var(--space-filter-gap)] lg:gap-2.5 items-stretch overflow-x-auto lg:overflow-visible scrollbar-hide -mx-[var(--container-padding-x)] px-[var(--container-padding-x)] lg:mx-0 lg:px-0 snap-x snap-mandatory lg:snap-none pb-0.5 lg:pb-0"
+	class="flex flex-nowrap lg:flex-wrap gap-2.5 items-stretch overflow-x-auto lg:overflow-visible scrollbar-hide -mx-[var(--container-padding-x)] px-[var(--container-padding-x)] lg:mx-0 lg:px-0 snap-x snap-mandatory lg:snap-none pb-0.5 lg:pb-0"
 >
-	<!-- Brand filter -->
-	<select
-		class="shrink-0 snap-start w-[min(266px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-[266px] min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[var(--color-secondary)] rounded-[var(--radius-md)] text-[var(--color-primary)] text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)] border-0 cursor-pointer"
-		value={activeFilters.brand || ''}
-		onchange={(e) => updateFilter('brand', (e.currentTarget as HTMLSelectElement).value || null)}
-	>
-		<option value="">Бренд</option>
-		{#each brands as brand (brand)}
-			<option value={brand}>{brand}</option>
-		{/each}
-	</select>
+	{#each filterChips as chip (chip.key)}
+		{@const isActive = isChipActive(chip.key)}
+		{@const isExpanded = expandedChip === chip.key}
+		{@const isClear = chip.isClear}
 
-	<!-- Category filter -->
-	<select
-		class="shrink-0 snap-start w-[min(266px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-[266px] min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[var(--color-secondary)] rounded-[var(--radius-md)] text-[var(--color-primary)] text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)] border-0 cursor-pointer"
-		value={activeFilters.category ?? ''}
-		onchange={(e) => updateFilter('category', (e.currentTarget as HTMLSelectElement).value || null)}
-	>
-		<option value="">Все категории</option>
-		{#each categories as category (category.id)}
-			<option value={category.id}>{category.name}</option>
-		{/each}
-	</select>
+		<div class="relative shrink-0 snap-start">
+			{#if isClear}
+				<a
+					href={`${base}/catalog`}
+					class="flex items-center justify-center gap-2.5 min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[#f5f5f5] rounded-[var(--radius-md)] text-[var(--color-primary)] transition-colors duration-[var(--duration-normal)] ease-[var(--ease-default)] hover:bg-[#e5e5e5]"
+				>
+					<FilterAlt class="w-6 h-6 shrink-0 text-[var(--color-primary)]" />
+					<span
+						class="text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)]"
+					>
+						{chip.label}
+					</span>
+				</a>
+			{:else}
+				<button
+					type="button"
+					onclick={() => toggleChip(chip.key)}
+					class="flex items-center justify-center gap-2.5 min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 rounded-[var(--radius-md)] transition-colors duration-[var(--duration-normal)] ease-[var(--ease-default)]"
+					class:bg-[#f35613]={isActive}
+					class:text-white={isActive}
+					class:bg-[var(--color-secondary)]={!isActive}
+					class:text-[var(--color-primary)]={!isActive}
+					class:hover:bg-[var(--color-placeholder-hover)]={!isActive}
+				>
+					<span
+						class="text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)]"
+					>
+						{chip.label}
+					</span>
+				</button>
 
-	<!-- Color filter -->
-	<select
-		class="shrink-0 snap-start w-[min(266px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-[266px] min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[var(--color-secondary)] rounded-[var(--radius-md)] text-[var(--color-primary)] text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)] border-0 cursor-pointer"
-		value={activeFilters.color || ''}
-		onchange={(e) => updateFilter('color', (e.currentTarget as HTMLSelectElement).value || null)}
-	>
-		<option value="">Цвет</option>
-		{#each colors as color (color)}
-			<option value={color}>{color}</option>
-		{/each}
-	</select>
-
-	<!-- Tags filter -->
-	<select
-		class="shrink-0 snap-start w-[min(266px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-[266px] min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[var(--color-secondary)] rounded-[var(--radius-md)] text-[var(--color-primary)] text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)] border-0 cursor-pointer"
-		value={activeFilters.tags || ''}
-		onchange={(e) => updateFilter('tags', (e.currentTarget as HTMLSelectElement).value || null)}
-	>
-		<option value="">Метки</option>
-		{#each tagsList as tag (tag)}
-			<option value={tag}>{tag}</option>
-		{/each}
-	</select>
-
-	<!-- Sort dropdown -->
-	<select
-		class="shrink-0 snap-start w-[min(266px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-[266px] min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[var(--color-secondary)] rounded-[var(--radius-md)] text-[var(--color-primary)] text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)] border-0 cursor-pointer"
-		value={activeFilters.sort}
-		onchange={(e) => updateFilter('sort', (e.currentTarget as HTMLSelectElement).value)}
-	>
-		{#each sortOptions as option (option.value)}
-			<option value={option.value}>{option.label}</option>
-		{/each}
-	</select>
-
-	<!-- Clear filters link (progressive enhancement: works without JS) -->
-	<a
-		href={`${base}/catalog`}
-		class="shrink-0 snap-start w-[min(266px,calc(100vw-2*var(--container-padding-x)-24px))] lg:w-[266px] min-h-[72px] h-[72px] lg:min-h-[100px] lg:h-[100px] px-5 bg-[var(--color-secondary)] rounded-[var(--radius-md)] inline-flex items-center justify-center gap-2.5 text-[var(--color-primary)] transition-colors duration-[var(--duration-normal)] ease-[var(--ease-default)] hover:bg-[var(--color-placeholder-hover)]"
-	>
-		<FilterAlt class="w-6 h-6 shrink-0 text-[var(--color-primary)]" />
-		<span
-			class="text-[length:var(--text-base)] font-normal font-[family-name:var(--font-family-secondary)] tracking-[var(--tracking-xs)]"
-		>
-			Очистить фильтры
-		</span>
-	</a>
+				{#if isExpanded && chip.options && Array.isArray(chip.options)}
+					<div
+						class="absolute top-full left-0 mt-2 z-50 bg-white rounded-[var(--radius-md)] shadow-lg border border-[var(--color-placeholder)] min-w-[200px] max-h-[300px] overflow-y-auto"
+					>
+						{#each chip.options as option, idx (getOptionValue(option) + idx)}
+							<button
+								type="button"
+								class="w-full px-4 py-3 text-left text-[var(--color-primary)] hover:bg-[var(--color-placeholder)] transition-colors"
+								onclick={() => {
+									updateFilter(chip.key, getOptionValue(option));
+								}}
+							>
+								{getOptionLabel(option)}
+							</button>
+						{/each}
+					</div>
+				{/if}
+			{/if}
+		</div>
+	{/each}
 </div>

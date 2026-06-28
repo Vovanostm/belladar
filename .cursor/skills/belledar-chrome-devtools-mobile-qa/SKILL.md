@@ -1,10 +1,6 @@
 ---
 name: belledar-chrome-devtools-mobile-qa
-description: >-
-  QA live sites with Chrome DevTools MCP at mobile viewport (touch, throttling,
-  a11y snapshot, screenshots) and cross-check layout against Figma exports.
-  Use for mobile-only passes, ≤1023px responsive behavior, tap targets, and
-  Figma mobile-frame verification on Belledar or similar stacks.
+description: "QA live sites with Chrome DevTools MCP at mobile viewport (touch, throttling, a11y snapshot, screenshots) and cross-check layout against Figma exports. Use for mobile-only passes, \u22641023px responsive behavior, tap targets, and Figma mobile-frame verification on Belledar or similar stacks."
 ---
 
 # Belledar Chrome DevTools MCP — mobile QA

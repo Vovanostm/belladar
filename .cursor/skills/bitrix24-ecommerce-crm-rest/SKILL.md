@@ -1,8 +1,6 @@
 ---
 name: bitrix24-ecommerce-crm-rest
-description: >-
-  Bitrix24 REST for Belledar: single BITRIX24_WEBHOOK_URL (incoming), devops list UI path,
-  catalog/sale/CRM rights, dotenv probes without reading secrets. Bitrix→app cache webhook.
+description: "Bitrix24 REST for Belledar: single BITRIX24_WEBHOOK_URL (incoming), devops list UI path, catalog/sale/CRM rights, dotenv probes without reading secrets. Bitrix\u2192app cache webhook."
 ---
 
 # Bitrix24 e‑commerce + CRM (REST operator)

@@ -1,13 +1,9 @@
 ---
-name: orchestator
-description: >-
-  Orchestrate complex Belledar delivery via mandatory subagent delegation:
-  discover context, plan alternatives, compare with best practices, execute
-  phase gates, and coordinate Figma/Bitrix specialists while persisting shared
-  handoff context in .ai/memory.
+name: orchestrate
+description: "Orchestrate complex Belledar delivery via mandatory subagent delegation: discover context, plan alternatives, compare with best practices, execute phase gates, and coordinate Figma/Bitrix specialists while persisting shared handoff context in .ai/memory."
 ---
 
-# Orchestator Skill
+# Orchestrate skill
 
 ## Mission
 
@@ -82,11 +78,11 @@ Packet quality rules:
 
 Use `.ai/memory` as canonical handoff channel between phases and parallel workers.
 
-- Before first dispatch: write task brief to `.ai/memory/orchestator/<task-slug>/00-brief.md`
-- Before each phase: write phase packet to `.ai/memory/orchestator/<task-slug>/<nn>-phase-packet.md`
-- After each worker result: write normalized summary to `.ai/memory/orchestator/<task-slug>/<nn>-result-<agent>.md`
-- Before next phase: synthesize shared context to `.ai/memory/orchestator/<task-slug>/<nn>-handoff.md`
-- Final: write gate report to `.ai/memory/orchestator/<task-slug>/99-gates.md`
+- Before first dispatch: write task brief to `.ai/memory/orchestrator/<task-slug>/00-brief.md`
+- Before each phase: write phase packet to `.ai/memory/orchestrator/<task-slug>/<nn>-phase-packet.md`
+- After each worker result: write normalized summary to `.ai/memory/orchestrator/<task-slug>/<nn>-result-<agent>.md`
+- Before next phase: synthesize shared context to `.ai/memory/orchestrator/<task-slug>/<nn>-handoff.md`
+- Final: write gate report to `.ai/memory/orchestrator/<task-slug>/99-gates.md`
 
 Required fields inside each memory artifact:
 
@@ -160,7 +156,7 @@ Reducer policy:
 
 - list outputs: concatenate by branch ID order
 - keyed outputs: merge by stable keys, reject duplicate key collisions
-- conflicting conclusions: run arbiter phase (`code-reviewer` or `generalPurpose`) with explicit tie-break rubric
+- conflicting conclusions: run arbiter phase (`code-reviewer` or `general`) with explicit tie-break rubric
 
 ## Required best-practice comparison
 
@@ -186,7 +182,7 @@ When relevant, explicitly load and follow project skills before related dispatch
 - Bitrix work: invoke `belledar-bitrix24-api` and/or `bitrix24-ecommerce-crm-rest` before implementation packets
 - QA/perf critical work: invoke relevant QA skills before gate phases
 
-Record skill usage decisions in `.ai/memory/orchestator/<task-slug>/skills-log.md`.
+Record skill usage decisions in `.ai/memory/orchestrator/<task-slug>/skills-log.md`.
 
 ## Guardrails and safety gates
 
